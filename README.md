@@ -144,7 +144,7 @@ Every diagram reflects the **actual implemented TAANA codebase** (zero invented 
 
 - **Frontend**: Next.js 14 App Router, TypeScript (strict), Tailwind CSS, Lucide icons, bilingual EN/हिन्दी (`Instrument Serif`, `Manrope`, `Noto Sans Devanagari`).
 - **Backend & Database**: Next.js Route Handlers & Server Actions, Drizzle ORM, dual-mode PostgreSQL (**Neon Serverless** in Connected Mode / embedded **PGlite** in zero-credential Demo Mode).
-- **AI**: `@google/genai` server-side only (`GEMINI_API_KEY`, `GEMINI_MODEL`, default `gemini-2.5-flash`) with strict Zod validation and deterministic offline fallbacks.
+- **AI**: `@google/genai` server-side only (`GEMINI_API_KEY`, `GEMINI_MODEL`, default `Gemini`) with strict Zod validation and deterministic offline fallbacks.
 - **Security**: Server-enforced RBAC across 5 roles, SHA-256 hash chain + HMAC-SHA256 provenance signatures, public PII stripping.
 
 ---

@@ -89,11 +89,11 @@ export default function VerifyPage() {
         <p className="text-xs tracking-[0.14em] text-brass font-medium">
           CRAFT PASSPORT VERIFICATION
         </p>
-        <h1 className="font-editorial text-4xl sm:text-5xl text-forest">
+        <h1 className="font-editorial text-4xl sm:text-5xl text-[#2b251f]">
           Verify a handmade piece
         </h1>
         <p className="text-sm text-subdued max-w-xl mx-auto">
-          Scan the TAANA QR hangtag with your camera or enter the public Craft Passport identifier printed on the label.
+          Scan the VIRSA QR hangtag with your camera or enter the public Craft Passport identifier printed on the label.
         </p>
       </div>
 
@@ -177,7 +177,7 @@ export default function VerifyPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <Link
             href="/passport/LKO-CHK-2026-0042"
-            className="p-3.5 rounded-sm bg-white border border-hairline hover:border-forest/40 space-y-1"
+            className="p-3.5 rounded-[20px] bg-[#fffdf6] border border-[#ddcfa9]/80 shadow-xs hover:border-forest/40 space-y-1"
           >
             <p className="font-mono font-semibold text-forest flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" /> LKO-CHK-2026-0042
@@ -195,7 +195,7 @@ export default function VerifyPage() {
           </Link>
           <Link
             href="/passport/FAKE-9999-UNKNOWN"
-            className="p-3.5 rounded-sm bg-white border border-hairline hover:border-forest/40 space-y-1"
+            className="p-3.5 rounded-[20px] bg-[#fffdf6] border border-[#ddcfa9]/80 shadow-xs hover:border-forest/40 space-y-1"
           >
             <p className="font-mono font-semibold text-charcoal">FAKE-9999-UNKNOWN</p>
             <p className="text-subdued">Unknown identifier safe-error handling</p>

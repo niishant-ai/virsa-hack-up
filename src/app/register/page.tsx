@@ -41,8 +41,8 @@ export default function RegisterPage() {
     <div className="max-w-md mx-auto px-4 py-14">
       <div className="bg-white rounded-md border border-hairline p-7 sm:p-8 space-y-6">
         <div className="space-y-1">
-          <p className="text-xs tracking-[0.12em] text-brass font-medium">JOIN TAANA</p>
-          <h1 className="font-editorial text-4xl text-forest">Create an account</h1>
+          <p className="text-xs tracking-[0.12em] text-brass font-medium">JOIN VIRSA</p>
+          <h1 className="font-editorial text-4xl text-[#2b251f]">Create an account</h1>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">

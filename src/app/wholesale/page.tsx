@@ -16,11 +16,11 @@ export default async function WholesalePage() {
         <p className="text-xs tracking-[0.14em] text-brass font-medium">
           CAPACITY-AWARE WHOLESALE INFRASTRUCTURE
         </p>
-        <h1 className="font-editorial text-4xl sm:text-5xl text-forest">
+        <h1 className="font-editorial text-4xl sm:text-5xl text-[#2b251f]">
           Source handmade batches matched to real workshop capacity
         </h1>
         <p className="text-sm sm:text-base text-charcoal/80 leading-relaxed">
-          Request quantities larger than any single Lucknow workshop can craft alone. TAANA deterministically computes free weekly capacity across eligible workshops, respects existing bookings and finishing buffers, and prepares a transparent cooperative allocation before reserving loom time.
+          Request quantities larger than any single Lucknow workshop can craft alone. VIRSA deterministically computes free weekly capacity across eligible workshops, respects existing bookings and finishing buffers, and prepares a transparent cooperative allocation before reserving loom time.
         </p>
       </div>
 

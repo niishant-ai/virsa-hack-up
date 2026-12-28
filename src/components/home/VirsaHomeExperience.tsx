@@ -432,7 +432,7 @@ export function VirsaHomeExperience({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Live Gemini 3.5 Flash Lite wholesale brief parser
+  // Live Gemini wholesale brief parser
   async function runAiParse(briefText: string) {
     if (briefText.trim().length < 6 || aiLoading) return;
     setAiBrief(briefText);
@@ -456,7 +456,7 @@ export function VirsaHomeExperience({
           setMaxPrice(Math.min(5000, Math.max(1500, json.data.maxUnitBudgetInr)));
         }
         setAiNote(
-          `Parsed via ${json.modelUsed || "Gemini AI"}: ${json.data.title || json.data.craftKeyword}`
+          `Parsed with Gemini: ${json.data.title || json.data.craftKeyword}`
         );
       } else {
         setAiNote("Could not parse brief — edit the numbers directly or adjust the sliders.");
@@ -893,7 +893,7 @@ export function VirsaHomeExperience({
               Five days are reserved for finishing and quality checks. Type any numbers directly, drag the sliders, or describe your order to Gemini AI.
             </p>
 
-            {/* Upgraded Gemini 3.5 Flash Lite Brief Box */}
+            {/* Upgraded Gemini Brief Box */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();

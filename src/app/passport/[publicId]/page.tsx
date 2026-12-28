@@ -58,13 +58,13 @@ export default async function CraftPassportPage({
       <div className="max-w-2xl mx-auto px-4 py-16 space-y-6">
         <div className="p-8 rounded-md bg-white border border-terracotta/40 space-y-4">
           <TrustBadge status="UNKNOWN_IDENTIFIER" locale={locale} />
-          <h1 className="font-editorial text-4xl text-forest">
+          <h1 className="font-editorial text-4xl text-[#2b251f]">
             Unknown Craft Passport Identifier
           </h1>
           <p className="text-sm text-charcoal/80 leading-relaxed">
             No record was found for{" "}
             <code className="font-mono bg-linen px-1.5 py-0.5 rounded">{publicId}</code>.
-            A missing record means TAANA cannot verify this piece&apos;s workshop origin. Please double-check the printed code or report a suspicious label below.
+            A missing record means VIRSA cannot verify this piece&apos;s workshop origin. Please double-check the printed code or report a suspicious label below.
           </p>
           <div className="pt-2 flex flex-wrap gap-3">
             <Link
@@ -133,7 +133,7 @@ export default async function CraftPassportPage({
           </div>
 
           {/* Archival QR Seal Card */}
-          <div className="p-5 rounded-sm bg-white border border-hairline flex flex-col items-center text-center space-y-3">
+          <div className="p-5 rounded-[20px] bg-[#fffdf6] border border-[#ddcfa9]/80 shadow-xs flex flex-col items-center text-center space-y-3">
             <p className="text-[10px] uppercase tracking-[0.16em] text-subdued font-medium">
               Scannable Provenance Tag
             </p>
@@ -171,9 +171,9 @@ export default async function CraftPassportPage({
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-hairline pb-5">
                 <div className="space-y-1.5">
                   <p className="text-[11px] uppercase tracking-[0.16em] text-brass font-semibold">
-                    TAANA Craft Passport · Record {row.passport.publicId}
+                    VIRSA Craft Passport · Record {row.passport.publicId}
                   </p>
-                  <h1 className="font-editorial text-3xl sm:text-4xl text-forest-deep leading-tight">
+                  <h1 className="font-editorial text-3xl sm:text-4xl text-[#2b251f]-deep leading-tight">
                     {locale === "hi" ? row.product.nameHi : row.product.name}
                   </h1>
                   <p className="text-sm text-subdued">
@@ -267,7 +267,7 @@ export default async function CraftPassportPage({
                 </p>
                 <p className="leading-relaxed">{row.passport.evidenceSummary}</p>
                 <p className="text-subdued">
-                  A database lookup confirms that this identifier was issued on TAANA; it does not by itself guarantee physical authenticity outside the recorded evidence chain.
+                  A database lookup confirms that this identifier was issued on VIRSA; it does not by itself guarantee physical authenticity outside the recorded evidence chain.
                 </p>
               </div>
             </div>
@@ -279,7 +279,7 @@ export default async function CraftPassportPage({
               <p className="text-[11px] uppercase tracking-[0.14em] text-brass font-semibold">
                 Verified Chain of Custody
               </p>
-              <h2 className="font-editorial text-2xl sm:text-3xl text-forest-deep mt-0.5">
+              <h2 className="font-editorial text-2xl sm:text-3xl text-[#2b251f]-deep mt-0.5">
                 Production &amp; Provenance Timeline
               </h2>
               <p className="text-xs text-subdued mt-1">
@@ -325,7 +325,7 @@ export default async function CraftPassportPage({
 
           {/* Evidence Files & Privacy Boundary */}
           <section id="evidence" className="bg-white rounded-sm border border-hairline p-6 space-y-4">
-            <h2 className="font-editorial text-2xl text-forest-deep">Evidence References</h2>
+            <h2 className="font-editorial text-2xl text-[#2b251f]-deep">Evidence References</h2>
             <ul className="space-y-2 text-xs">
               {files.map((f) => (
                 <li

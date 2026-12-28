@@ -176,7 +176,7 @@ export function WholesalePlannerClient({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-5 bg-white rounded-md border border-hairline p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
-            <h2 className="text-base font-semibold text-forest-deep">Wholesale Specification</h2>
+            <h2 className="text-base font-semibold text-[#2b251f]-deep">Wholesale Specification</h2>
             <div className="flex gap-1.5">
               <button
                 type="button"
@@ -419,7 +419,7 @@ export function WholesalePlannerClient({
                   Ready to Evaluate Cluster Capacity
                 </h3>
                 <p className="text-sm text-subdued leading-relaxed">
-                  TAANA computes distributed multi-workshop allocations in TypeScript against live weekly workshop capacity — never using AI arithmetic.
+                  VIRSA computes distributed multi-workshop allocations in TypeScript against live weekly workshop capacity — never using AI arithmetic.
                 </p>
               </div>
               <ol className="divide-y divide-hairline text-xs">

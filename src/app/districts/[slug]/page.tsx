@@ -4,8 +4,9 @@ import { eq } from "drizzle-orm";
 import { MapPin, ArrowRight } from "lucide-react";
 import { db, districts, workshops, products } from "@/db";
 import { getLocaleFromCookie } from "@/server/auth";
-import { formatInr } from "@/lib/utils";
 import { TrustBadge } from "@/components/ui/TrustBadge";
+import { ProductImageSlideshow } from "@/components/ui/ProductImageSlideshow";
+import { VirsaProductCard } from "@/components/ui/VirsaProductCard";
 
 export const dynamic = "force-dynamic";
 
@@ -28,99 +29,119 @@ export default async function DistrictDetailPage({
     db.select().from(products).where(eq(products.districtId, district.id)),
   ]);
 
-  return (
-    <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 space-y-12">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-6 space-y-4">
-          <p className="text-xs tracking-[0.14em] text-brass font-medium flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5" />
-            {district.region} · ODOP CLUSTER
-          </p>
-          <h1 className="font-editorial text-5xl text-forest">
-            {locale === "hi" ? district.nameHi : district.name} —{" "}
-            <span className="italic">
-              {locale === "hi" ? district.odopProductHi : district.odopProduct}
-            </span>
-          </h1>
-          <p className="text-base text-charcoal/80 leading-relaxed">
-            {district.heritageStory}
-          </p>
-          {district.giNote && (
-            <p className="text-xs text-subdued border-l-2 border-brass pl-3 py-1">
-              {district.giNote}
-            </p>
-          )}
-          <div className="pt-2">
-            <Link
-              href={`/marketplace?district=${district.slug}`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-forest text-ivory text-sm font-medium hover:bg-forest-deep"
-            >
-              Filter Marketplace by {district.name} <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-        <div className="lg:col-span-6">
-          <div className="overflow-hidden rounded-md border border-hairline aspect-[4/3] bg-linen">
-            <img
-              src={district.heroImage}
-              alt={district.name}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </div>
-      </div>
+  const workshopMap = new Map(districtWorkshops.map((w) => [w.id, w.name]));
 
-      {/* Workshops in District */}
-      <section className="space-y-4 pt-6 border-t border-hairline">
-        <h2 className="font-editorial text-3xl text-forest">
-          Registered Workshops in {district.name} ({districtWorkshops.length})
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {districtWorkshops.map((w) => (
-            <div
-              key={w.id}
-              className="p-5 rounded-md bg-white border border-hairline space-y-2.5"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <h3 className="font-medium text-forest">{w.name}</h3>
-                  <p className="text-xs text-subdued">{w.locality}</p>
-                </div>
-                <TrustBadge status={w.verificationStatus} locale={locale} />
-              </div>
-              <p className="text-xs text-charcoal/80 leading-relaxed">{w.story}</p>
-              <p className="text-xs text-subdued tabular-nums">
-                Weekly capacity: {w.weeklyCapacityUnits} pcs · Quality tier: {w.qualityTier}
+  return (
+    <div className="pb-16 space-y-14">
+      {/* Editorial Hero Band */}
+      <section className="virsa-pat p-brocade pt-4 sm:pt-8 pb-10">
+        <div className="virsa-w grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-6 space-y-4">
+            <p className="text-[11px] tracking-[0.16em] text-[#8a6532] font-semibold flex items-center gap-1.5 uppercase">
+              <MapPin className="w-3.5 h-3.5" />
+              {district.region} · ODOP Cluster
+            </p>
+            <h1 className="virsa-disp text-4xl sm:text-5xl lg:text-6xl text-[#2b251f] leading-[1.03]">
+              {locale === "hi" ? district.nameHi : district.name} —{" "}
+              <span className="text-[#8a6532]">
+                {locale === "hi" ? district.odopProductHi : district.odopProduct}
+              </span>
+            </h1>
+            <p className="text-sm sm:text-base text-[#6a6055] leading-relaxed max-w-[56ch]">
+              {district.heritageStory}
+            </p>
+            {district.giNote && (
+              <p className="text-xs text-[#6a6055] border-l-2 border-[#eaa92f] pl-3.5 py-1 bg-[#f3e9cf]/45 rounded-r-xl">
+                {district.giNote}
               </p>
+            )}
+            <div className="pt-2">
+              <Link href={`/marketplace?district=${district.slug}`} className="virsa-btn text-sm">
+                Filter Marketplace by {district.name}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
-          ))}
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="bg-[#fffdf6] p-2.5 rounded-[28px] border border-[#ddcfa9]/80 shadow-[0_18px_48px_rgba(43,37,31,0.08)]">
+              <ProductImageSlideshow
+                primaryImage={district.heroImage}
+                alt={district.name}
+                intervalMs={4200}
+                aspectClass="aspect-[4/3]"
+                roundedClass="rounded-[20px]"
+                showDots
+              />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* District Products */}
-      <section className="space-y-5 pt-6 border-t border-hairline">
-        <h2 className="font-editorial text-3xl text-forest">
+      {/* Workshops in District */}
+      <section className="virsa-band py-12 px-4 sm:px-8">
+        <div className="virsa-w space-y-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="virsa-disp text-2xl sm:text-4xl text-[#2b251f]">
+              Registered Workshops in {district.name} ({districtWorkshops.length})
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            {districtWorkshops.map((w) => (
+              <div
+                key={w.id}
+                className="p-5 rounded-[24px] bg-[#fffdf6] border border-[#ddcfa9]/80 shadow-xs space-y-3"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="virsa-disp text-xl text-[#2b251f]">{w.name}</h3>
+                    <p className="text-xs font-medium text-[#8a6532] mt-0.5">{w.locality}</p>
+                  </div>
+                  <TrustBadge status={w.verificationStatus} locale={locale} />
+                </div>
+                <p className="text-xs sm:text-sm text-[#6a6055] leading-relaxed">{w.story}</p>
+                <div className="pt-2 border-t border-[#ddcfa9]/50 flex items-center justify-between text-xs text-[#6a6055] tabular-nums">
+                  <span>
+                    Weekly capacity:{" "}
+                    <strong className="text-[#2b251f]">{w.weeklyCapacityUnits} pcs</strong>
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#f3e9cf] text-[#2b251f] font-semibold">
+                    {w.qualityTier}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* District Products — 2-Column Mobile Grid with Auto-Sliding Images & Add Button */}
+      <section className="virsa-w space-y-6">
+        <h2 className="virsa-disp text-2xl sm:text-4xl text-[#2b251f]">
           Pieces from {district.name} ({districtProducts.length})
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {districtProducts.map((p) => (
-            <Link key={p.id} href={`/products/${p.slug}`} className="group block space-y-2.5">
-              <div className="overflow-hidden rounded-md border border-hairline bg-linen aspect-[3/4]">
-                <img
-                  src={p.primaryImage}
-                  alt={p.name}
-                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                />
-              </div>
-              <div className="flex items-start justify-between gap-2 pt-1">
-                <h3 className="text-sm font-medium text-charcoal group-hover:text-forest">
-                  {locale === "hi" ? p.nameHi : p.name}
-                </h3>
-                <span className="text-sm font-semibold text-forest tabular-nums">
-                  {formatInr(p.retailPricePaise)}
-                </span>
-              </div>
-            </Link>
+
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
+          {districtProducts.map((p, idx) => (
+            <VirsaProductCard
+              key={p.id}
+              locale={locale}
+              intervalOffsetMs={idx}
+              product={{
+                id: p.id,
+                slug: p.slug,
+                name: p.name,
+                nameHi: p.nameHi,
+                primaryImage: p.primaryImage,
+                districtName: district.name,
+                workshopName: workshopMap.get(p.workshopId) || `${district.name} Workshop`,
+                retailPricePaise: p.retailPricePaise,
+                wholesalePricePaise: p.wholesalePricePaise,
+                evidenceStatus: p.evidenceStatus,
+                wholesaleAvailable: p.wholesaleAvailable,
+              }}
+            />
           ))}
         </div>
       </section>

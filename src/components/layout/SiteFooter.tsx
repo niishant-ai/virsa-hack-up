@@ -36,7 +36,7 @@ export function SiteFooter({ locale }: { locale: "en" | "hi" }) {
           >
             Code on GitHub
           </a>{" "}
-          · Powered by Neon PostgreSQL, Gemini 3.5 Flash Lite &amp; Vercel
+          · Powered by Neon PostgreSQL, Gemini &amp; Vercel
         </p>
 
         <p className="mx-auto text-xs text-subdued/80 max-w-2xl">

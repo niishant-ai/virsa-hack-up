@@ -89,7 +89,7 @@ export default async function BuyerOrderDetailPage({
               {order.status.replace(/_/g, " ")}
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-forest-deep">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#2b251f]-deep">
             {order.orderType === "WHOLESALE" ? "Distributed Wholesale Order" : "Retail Craft Order"}
           </h1>
           <p className="text-sm text-subdued">
@@ -110,9 +110,9 @@ export default async function BuyerOrderDetailPage({
       <BuyerNav activeHref="/buyer/orders" />
 
       {/* Connected 9-Stage Supply Chain Progress Rail */}
-      <section className="p-5 sm:p-6 rounded-md bg-white border border-hairline space-y-4">
+      <section className="p-5 sm:p-6 rounded-[24px] bg-[#fffdf6] border border-[#ddcfa9]/80 shadow-xs space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-base font-semibold text-forest-deep">Supply Chain Stage</h2>
+          <h2 className="text-base font-semibold text-[#2b251f]-deep">Supply Chain Stage</h2>
           <span className="text-xs text-subdued tabular-nums">
             Stage {Math.max(stageIndex + 1, 1)} of {STAGES.length}
           </span>
@@ -163,10 +163,10 @@ export default async function BuyerOrderDetailPage({
 
       {/* Multi-Workshop Fulfilment with Aggregate + Per-Workshop Progress Bars */}
       {allocs.length > 0 ? (
-        <section className="rounded-md bg-white border border-hairline overflow-hidden">
+        <section className="rounded-[24px] bg-[#fffdf6] border border-[#ddcfa9]/80 shadow-xs overflow-hidden">
           <div className="p-5 sm:p-6 border-b border-hairline space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-base font-semibold text-forest-deep">Multi-Workshop Fulfilment</h2>
+              <h2 className="text-base font-semibold text-[#2b251f]-deep">Multi-Workshop Fulfilment</h2>
               <p className="text-xs font-medium text-forest tabular-nums">
                 {totalCompleted} completed · {totalQc} in QC · {totalInProd} in production (of{" "}
                 {totalAssigned} pcs)
@@ -220,8 +220,8 @@ export default async function BuyerOrderDetailPage({
 
       {/* Line Items + Export Commercial Invoice Ledger */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="p-5 sm:p-6 rounded-md bg-white border border-hairline space-y-3">
-          <h2 className="text-base font-semibold text-forest-deep">Line Items</h2>
+        <div className="p-5 sm:p-6 rounded-[24px] bg-[#fffdf6] border border-[#ddcfa9]/80 shadow-xs space-y-3">
+          <h2 className="text-base font-semibold text-[#2b251f]-deep">Line Items</h2>
           <div className="divide-y divide-hairline">
             {items.map(({ item, product }) => (
               <div key={item.id} className="py-3 flex items-center justify-between gap-3 text-sm">
@@ -242,10 +242,10 @@ export default async function BuyerOrderDetailPage({
         <div className="rounded-md bg-linen/80 border border-hairline overflow-hidden flex flex-col justify-between">
           <div className="p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-hairline pb-3">
-              <h2 className="text-base font-semibold text-forest-deep flex items-center gap-2">
+              <h2 className="text-base font-semibold text-[#2b251f]-deep flex items-center gap-2">
                 <FileText className="w-4 h-4 text-brass" /> Export Commercial Invoice
               </h2>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded-sm bg-white border border-hairline text-subdued">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded-[20px] bg-[#fffdf6] border border-[#ddcfa9]/80 shadow-xs text-subdued">
                 PREVIEW
               </span>
             </div>
@@ -253,7 +253,7 @@ export default async function BuyerOrderDetailPage({
               <div className="py-2 flex justify-between gap-4">
                 <dt className="text-subdued shrink-0">Exporter of Record</dt>
                 <dd className="text-charcoal text-right font-medium">
-                  TAANA Cooperative Dispatch Hub, Lucknow, UP, India
+                  VIRSA Cooperative Dispatch Hub, Lucknow, UP, India
                 </dd>
               </div>
               <div className="py-2 flex justify-between gap-4">
@@ -294,8 +294,8 @@ export default async function BuyerOrderDetailPage({
       </div>
 
       {/* Dispatch & Production Timeline */}
-      <section className="p-5 sm:p-6 rounded-md bg-white border border-hairline space-y-4">
-        <h2 className="text-base font-semibold text-forest-deep">Dispatch &amp; Production Timeline</h2>
+      <section className="p-5 sm:p-6 rounded-[24px] bg-[#fffdf6] border border-[#ddcfa9]/80 shadow-xs space-y-4">
+        <h2 className="text-base font-semibold text-[#2b251f]-deep">Dispatch &amp; Production Timeline</h2>
         {updates.length === 0 ? (
           <p className="text-sm text-subdued">Order confirmed; awaiting first workshop milestone.</p>
         ) : (

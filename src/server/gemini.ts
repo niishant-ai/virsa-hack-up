@@ -60,7 +60,7 @@ export interface AiServiceEnvelope<T> {
   warning?: string;
 }
 
-const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+const DEFAULT_GEMINI_MODEL = "gemini-flash-latest";
 
 function getGeminiClient(): { client: GoogleGenAI; model: string } | null {
   const apiKey = process.env.GEMINI_API_KEY?.trim();

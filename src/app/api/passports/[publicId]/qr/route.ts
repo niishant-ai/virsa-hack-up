@@ -24,7 +24,7 @@ export async function GET(
       headers: {
         "Content-Type": "image/svg+xml",
         ...(download
-          ? { "Content-Disposition": `attachment; filename="TAANA-${publicId}.svg"` }
+          ? { "Content-Disposition": `attachment; filename="VIRSA-${publicId}.svg"` }
           : {}),
       },
     });
@@ -41,7 +41,7 @@ export async function GET(
     headers: {
       "Content-Type": "image/png",
       ...(download
-        ? { "Content-Disposition": `attachment; filename="TAANA-${publicId}.png"` }
+        ? { "Content-Disposition": `attachment; filename="VIRSA-${publicId}.png"` }
         : {}),
     },
   });

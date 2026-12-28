@@ -94,7 +94,7 @@ export function ProductActions({
           type="button"
           onClick={buyNow}
           disabled={busy !== null}
-          className="py-3 px-5 rounded-sm bg-terracotta hover:bg-terracotta-dark text-white text-sm font-medium transition-colors disabled:opacity-50"
+          className="py-3 px-5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-sm font-medium transition-colors disabled:opacity-50"
         >
           {busy === "buy" ? "Creating demo order..." : "Buy Now (Demo Checkout)"}
         </button>
@@ -103,7 +103,7 @@ export function ProductActions({
           type="button"
           onClick={addToBag}
           disabled={busy !== null}
-          className="py-3 px-5 rounded-sm border border-forest bg-forest hover:bg-forest-deep text-ivory text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+          className="py-3 px-5 rounded-full border border-forest bg-forest hover:bg-forest-deep text-ivory text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
         >
           <ShoppingBag className="w-4 h-4" />
           {busy === "bag" ? "Adding..." : "Add to Bag"}
@@ -113,7 +113,7 @@ export function ProductActions({
       <div className="flex flex-wrap gap-3">
         <Link
           href={wholesaleHref}
-          className="flex-1 py-2.5 px-4 rounded-sm border border-forest/30 bg-white hover:bg-linen text-forest text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors"
+          className="flex-1 py-2.5 px-4 rounded-full border border-forest/30 bg-white hover:bg-linen text-forest text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors"
         >
           <Layers className="w-3.5 h-3.5" />
           Request Wholesale Quote
@@ -122,7 +122,7 @@ export function ProductActions({
           type="button"
           onClick={toggleWishlist}
           disabled={busy !== null}
-          className="py-2.5 px-4 rounded-sm border border-hairline bg-white hover:bg-linen text-charcoal text-xs font-medium inline-flex items-center justify-center gap-1.5"
+          className="py-2.5 px-4 rounded-full border border-hairline bg-white hover:bg-linen text-charcoal text-xs font-medium inline-flex items-center justify-center gap-1.5"
         >
           <Heart className={`w-3.5 h-3.5 ${saved ? "fill-terracotta text-terracotta" : ""}`} />
           {saved ? "Saved" : "Save"}

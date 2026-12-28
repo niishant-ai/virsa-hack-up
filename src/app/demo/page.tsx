@@ -84,8 +84,8 @@ export default function DemoPage() {
         <p className="text-xs tracking-[0.14em] text-brass font-medium">
           HACK UTTAR PRADESH 2026 · JUDGE DEMONSTRATION PORTAL
         </p>
-        <h1 className="font-editorial text-4xl sm:text-5xl text-forest">
-          Explore TAANA across four isolated roles
+        <h1 className="font-editorial text-4xl sm:text-5xl text-[#2b251f]">
+          Explore VIRSA across four isolated roles
         </h1>
         <p className="text-sm text-charcoal/80 leading-relaxed">
           Switch instantly between Buyer, Artisan, Cooperative Manager, and Verification Reviewer without registering. All demo accounts are restricted exclusively to the clearly labelled sample dataset and never expose real administrative privileges.

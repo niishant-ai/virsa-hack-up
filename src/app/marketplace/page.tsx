@@ -54,10 +54,10 @@ export default async function MarketplacePage() {
   return (
     <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14">
       <div className="max-w-2xl space-y-2 mb-8">
-        <p className="text-xs tracking-[0.14em] text-brass font-medium">
-          TAANA MARKETPLACE · UTTAR PRADESH ODOP
+        <p className="text-xs tracking-[0.14em] text-[#8a6532] font-medium">
+          VIRSA MARKETPLACE · UTTAR PRADESH ODOP
         </p>
-        <h1 className="font-editorial text-4xl sm:text-5xl text-forest">
+        <h1 className="font-editorial text-4xl sm:text-5xl text-[#2b251f]">
           {locale === "hi" ? "हस्तनिर्मित संग्रह" : "Crafted across eight districts"}
         </h1>
         <p className="text-sm text-subdued">

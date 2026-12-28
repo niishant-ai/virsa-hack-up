@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { formatInr } from "@/lib/utils";
+import { VirsaProductCard } from "@/components/ui/VirsaProductCard";
 
 export interface MarketplaceProductItem {
   id: string;
@@ -132,7 +132,7 @@ export function MarketplaceClient({
         <select
           value={district}
           onChange={(e) => updateFilter({ district: e.target.value })}
-          className="w-full px-3 py-2 rounded-sm border border-hairline bg-white text-sm"
+          className="w-full px-3 py-2 rounded-full border border-[#ddcfa9] bg-[#fffdf6] text-sm"
         >
           <option value="">All 8 UP Districts</option>
           {districts.map((d) => (
@@ -148,7 +148,7 @@ export function MarketplaceClient({
         <select
           value={craft}
           onChange={(e) => updateFilter({ craft: e.target.value })}
-          className="w-full px-3 py-2 rounded-sm border border-hairline bg-white text-sm"
+          className="w-full px-3 py-2 rounded-full border border-[#ddcfa9] bg-[#fffdf6] text-sm"
         >
           <option value="">All Craft Categories</option>
           {crafts.map((c) => (
@@ -164,7 +164,7 @@ export function MarketplaceClient({
         <select
           value={material}
           onChange={(e) => updateFilter({ material: e.target.value })}
-          className="w-full px-3 py-2 rounded-sm border border-hairline bg-white text-sm"
+          className="w-full px-3 py-2 rounded-full border border-[#ddcfa9] bg-[#fffdf6] text-sm"
         >
           <option value="">Any Material</option>
           <option value="cotton">Cotton / Mulmul</option>
@@ -182,7 +182,7 @@ export function MarketplaceClient({
         <select
           value={maxPrice}
           onChange={(e) => updateFilter({ maxPrice: e.target.value })}
-          className="w-full px-3 py-2 rounded-sm border border-hairline bg-white text-sm"
+          className="w-full px-3 py-2 rounded-full border border-[#ddcfa9] bg-[#fffdf6] text-sm"
         >
           <option value="">Any Price</option>
           <option value="2500">Up to ₹2,500</option>
@@ -197,7 +197,7 @@ export function MarketplaceClient({
         <select
           value={maxLead}
           onChange={(e) => updateFilter({ maxLead: e.target.value })}
-          className="w-full px-3 py-2 rounded-sm border border-hairline bg-white text-sm"
+          className="w-full px-3 py-2 rounded-full border border-[#ddcfa9] bg-[#fffdf6] text-sm"
         >
           <option value="">Any Lead Time</option>
           <option value="5">Within 5 days</option>
@@ -211,7 +211,7 @@ export function MarketplaceClient({
           type="checkbox"
           checked={wholesaleOnly}
           onChange={(e) => updateFilter({ wholesale: e.target.checked })}
-          className="rounded border-hairline text-forest"
+          className="rounded border-hairline text-[#2b251f]"
         />
         <span className="text-xs font-medium text-charcoal">Wholesale-ready only</span>
       </label>
@@ -238,7 +238,7 @@ export function MarketplaceClient({
             onChange={(e) => updateFilter({ q: e.target.value })}
             placeholder="Search Chikankari, Banarasi silk, brass, Lucknow..."
             aria-label="Search crafts"
-            className="w-full pl-9 pr-3 py-2 rounded-sm border border-hairline bg-white text-sm"
+            className="w-full pl-9 pr-3 py-2 rounded-full border border-[#ddcfa9] bg-[#fffdf6] text-sm"
           />
         </div>
 
@@ -246,7 +246,7 @@ export function MarketplaceClient({
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-hairline bg-white text-xs font-medium"
+            className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#ddcfa9] bg-[#fffdf6] text-xs font-medium"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             Filters
@@ -260,7 +260,7 @@ export function MarketplaceClient({
             value={sort}
             onChange={(e) => updateFilter({ sort: e.target.value })}
             aria-label="Sort products"
-            className="px-3 py-2 rounded-sm border border-hairline bg-white text-xs font-medium"
+            className="px-3 py-2 rounded-full border border-[#ddcfa9] bg-[#fffdf6] text-xs font-medium"
           >
             <option value="featured">Curated Order</option>
             <option value="price_asc">Price: Low to High</option>
@@ -277,7 +277,7 @@ export function MarketplaceClient({
         <div className="lg:col-span-9">
           {displayed.length === 0 ? (
             <div className="py-16 text-center bg-white rounded-md border border-hairline space-y-3">
-              <p className="font-editorial text-2xl text-forest">No matching pieces found</p>
+              <p className="font-editorial text-2xl text-[#2b251f]">No matching pieces found</p>
               <p className="text-sm text-subdued">
                 Try broadening your district, material, or price filters.
               </p>
@@ -291,33 +291,26 @@ export function MarketplaceClient({
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-10">
-                {displayed.map((item) => (
-                  <Link
+              <div className="grid grid-cols-2 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-5">
+                {displayed.map((item, idx) => (
+                  <VirsaProductCard
                     key={item.id}
-                    href={`/products/${item.slug}`}
-                    className="group block space-y-2.5"
-                  >
-                    <div className="overflow-hidden rounded-md border border-hairline bg-linen aspect-[3/4]">
-                      <img
-                        src={item.primaryImage}
-                        alt={item.name}
-                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                      />
-                    </div>
-                    <div className="pt-1 flex items-start justify-between gap-2">
-                      <div>
-                        <p className="text-xs text-subdued">{item.districtName}</p>
-                        <h2 className="text-sm font-medium text-charcoal group-hover:text-forest mt-0.5 leading-snug">
-                          {locale === "hi" ? item.nameHi : item.name}
-                        </h2>
-                        <p className="text-xs text-subdued mt-0.5">{item.workshopName}</p>
-                      </div>
-                      <p className="text-sm font-semibold text-forest tabular-nums shrink-0">
-                        {formatInr(item.retailPricePaise)}
-                      </p>
-                    </div>
-                  </Link>
+                    locale={locale}
+                    intervalOffsetMs={idx}
+                    product={{
+                      id: item.id,
+                      slug: item.slug,
+                      name: item.name,
+                      nameHi: item.nameHi,
+                      primaryImage: item.primaryImage,
+                      districtName: item.districtName,
+                      workshopName: item.workshopName,
+                      retailPricePaise: item.retailPricePaise,
+                      wholesalePricePaise: item.wholesalePricePaise,
+                      evidenceStatus: item.evidenceStatus,
+                      wholesaleAvailable: item.wholesaleAvailable,
+                    }}
+                  />
                 ))}
               </div>
 
@@ -326,7 +319,7 @@ export function MarketplaceClient({
                   <button
                     type="button"
                     onClick={() => setVisibleCount((c) => c + 12)}
-                    className="px-6 py-2.5 rounded-sm border border-forest/30 bg-white hover:bg-linen text-forest text-sm font-medium"
+                    className="px-6 py-2.5 rounded-full border border-[#ddcfa9] bg-[#fffdf6] hover:bg-linen text-[#2b251f] text-sm font-medium"
                   >
                     Load more pieces ({filtered.length - visibleCount} remaining)
                   </button>
@@ -342,7 +335,7 @@ export function MarketplaceClient({
         <div className="fixed inset-0 z-50 bg-forest-deep/40 flex justify-start">
           <div className="w-full max-w-xs bg-ivory h-full p-6 overflow-y-auto border-r border-hairline space-y-5">
             <div className="flex items-center justify-between border-b border-hairline pb-3">
-              <h2 className="font-serif text-2xl text-forest">Filters</h2>
+              <h2 className="font-serif text-2xl text-[#2b251f]">Filters</h2>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
