@@ -174,7 +174,7 @@ export function SiteHeader({ session, locale }: SiteHeaderProps) {
                 type="button"
                 onClick={() => toggleLocale("hi")}
                 disabled={switchingLocale}
-                className={`h-full px-2 rounded-full font-devanagari transition-colors ${
+                className={`h-full px-2.5 pt-[1px] rounded-full font-devanagari leading-none transition-colors ${
                   locale === "hi"
                     ? "bg-[#2b251f] text-[#fffdf6]"
                     : "text-[#6a6055] hover:text-[#2b251f]"

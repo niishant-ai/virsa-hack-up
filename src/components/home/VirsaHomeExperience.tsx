@@ -538,14 +538,14 @@ export function VirsaHomeExperience({
       {/* 1. HERO SECTION */}
       <section className="virsa-pat p-booti pt-28 sm:pt-36 pb-10 sm:pb-12 text-center">
         <div className="virsa-w">
-          <p className="virsa-hero-fade text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#8a6532] mb-4">
+          <p className={`virsa-hero-fade text-xs font-semibold text-[#8a6532] mb-4 ${locale === "hi" ? "tracking-normal" : "uppercase tracking-[0.2em]"}`}>
             {locale === "hi"
               ? "विरासत · उत्तर प्रदेश एक जिला एक उत्पाद (ODOP)"
               : "VIRSA विरासत · Uttar Pradesh One District One Product"}
           </p>
           <h1
             className="virsa-disp text-[#2b251f] mx-auto"
-            style={{ fontSize: "clamp(3.1rem, 11vw, 9rem)", lineHeight: 0.96 }}
+            style={{ fontSize: locale === "hi" ? "clamp(2.55rem, 9.2vw, 7.2rem)" : "clamp(3.1rem, 11vw, 9rem)", lineHeight: locale === "hi" ? 1.24 : 0.96 }}
           >
             <span className="virsa-ln">
               <span>{locale === "hi" ? "हाथ से बना।" : "Made by hand."}</span>
