@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { eq, desc } from "drizzle-orm";
+import { ArrowUpRight } from "lucide-react";
 import {
   db,
   workshops,
@@ -41,30 +42,46 @@ export default async function CooperativeDashboardPage() {
   const completed = londonAllocs.reduce((s, a) => s + a.completedUnits, 0);
   const qc = londonAllocs.reduce((s, a) => s + a.qualityCheckUnits, 0);
   const inProd = londonAllocs.reduce((s, a) => s + a.inProductionUnits, 0);
+  const safeTotal = Math.max(totalOrdered, 1);
+  const pctCompleted = Math.round((completed / safeTotal) * 100);
+  const pctQc = Math.round((qc / safeTotal) * 100);
+  const pctInProd = Math.max(0, 100 - pctCompleted - pctQc);
+
+  const totalFreeCluster = chartData.reduce((s, d) => s + d.free, 0);
+  const totalCommittedCluster = chartData.reduce((s, d) => s + d.committed, 0);
 
   return (
-    <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-5">
-        <div>
-          <p className="text-xs tracking-[0.14em] text-brass font-medium">
-            COOPERATIVE WORKSPACE · LUCKNOW CHIKANKARI CLUSTER
+    <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6">
+      {/* Operational Business Software Header Bar */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-hairline pb-5">
+        <div className="space-y-1">
+          <p className="text-[11px] uppercase tracking-[0.14em] text-brass font-semibold">
+            Cooperative Operations · Lucknow Chikankari Cluster
           </p>
-          <h1 className="font-editorial text-4xl text-forest mt-1">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-forest-deep">
             Cluster Capacity &amp; Allocation Hub
           </h1>
         </div>
-        <nav className="flex flex-wrap gap-2 text-xs">
+        <nav
+          aria-label="Cooperative workspace sections"
+          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-md bg-linen border border-hairline text-xs"
+        >
           {[
-            { href: "/cooperative", label: "Overview" },
-            { href: "/cooperative/allocation", label: "Allocations" },
-            { href: "/cooperative/orders", label: "Distributed Orders" },
-            { href: "/cooperative/artisans", label: "Workshops" },
-            { href: "/cooperative/verification", label: "Verification" },
+            { href: "/cooperative", label: "Overview", active: true },
+            { href: "/cooperative/allocation", label: "Allocations", active: false },
+            { href: "/cooperative/orders", label: "Distributed Orders", active: false },
+            { href: "/cooperative/artisans", label: "Workshops", active: false },
+            { href: "/cooperative/verification", label: "Verification", active: false },
           ].map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="px-3 py-2 rounded-sm border border-hairline bg-white hover:bg-linen font-medium text-forest"
+              aria-current={item.active ? "page" : undefined}
+              className={`px-3 py-1.5 rounded-sm font-medium transition-colors ${
+                item.active
+                  ? "bg-forest text-ivory"
+                  : "text-charcoal/80 hover:text-forest hover:bg-white/70"
+              }`}
             >
               {item.label}
             </Link>
@@ -73,91 +90,160 @@ export default async function CooperativeDashboardPage() {
       </div>
 
       {!session || !["COOPERATIVE", "ADMIN"].includes(session.role) ? (
-        <div className="p-5 rounded-md bg-linen border border-hairline flex flex-wrap items-center justify-between gap-3 text-sm">
-          <p>
-            Viewing cooperative preview. Switch to the Cooperative Manager demo role to adjust allocations or approve verifications.
+        <div className="px-4 py-3 rounded-md bg-linen border border-hairline flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <p className="text-charcoal/85">
+            Read-only cooperative preview. Switch to the Cooperative Manager role to adjust allocations or approve verifications.
           </p>
-          <Link href="/demo" className="px-4 py-2 rounded-sm bg-forest text-ivory text-xs font-medium">
+          <Link
+            href="/demo"
+            className="px-3.5 py-1.5 rounded-sm bg-forest text-ivory text-xs font-medium hover:bg-forest-deep transition-colors"
+          >
             Switch to Cooperative Role
           </Link>
         </div>
       ) : null}
 
-      {/* Distributed 60-piece Order Progress Banner */}
-      <div className="bg-white rounded-md border border-hairline p-6 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <p className="text-xs text-brass font-medium">LIVE DISTRIBUTED ORDER · TNA-2026-1001</p>
-            <h2 className="font-editorial text-2xl text-forest">
-              Mayfair Atelier London — {totalOrdered} Chikankari Kurtas across 4 Workshops
+      {/* Live Distributed Order Operational Strip */}
+      <section className="bg-white rounded-md border border-hairline overflow-hidden">
+        <div className="px-5 py-4 border-b border-hairline flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-forest bg-forest/10 px-2 py-0.5 rounded-sm">
+                TNA-2026-1001
+              </span>
+              <span className="text-[11px] uppercase tracking-[0.12em] text-subdued font-medium">
+                Live Distributed Order · 4 Workshops
+              </span>
+            </div>
+            <h2 className="text-base sm:text-lg font-semibold text-forest-deep">
+              Mayfair Atelier London — {totalOrdered} Chikankari Kurtas
             </h2>
           </div>
           <Link
             href="/cooperative/orders"
-            className="text-xs font-medium text-forest underline underline-offset-4"
+            className="inline-flex items-center gap-1 text-xs font-medium text-forest hover:underline underline-offset-4"
           >
-            Inspect full order breakdown
+            Inspect full order breakdown <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-          <div className="p-3.5 rounded-sm bg-ivory border border-hairline">
-            <p className="text-xs text-subdued">Pieces Ordered</p>
-            <p className="text-2xl font-semibold text-forest tabular-nums">{totalOrdered}</p>
+
+        {/* Hairline 4-Column KPI Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-hairline border-b border-hairline">
+          <div className="px-5 py-4">
+            <p className="text-[11px] uppercase tracking-[0.08em] text-subdued">Pieces Ordered</p>
+            <p className="text-2xl font-semibold text-forest-deep tabular-nums mt-1">{totalOrdered}</p>
+            <p className="text-[11px] text-subdued mt-0.5">4 Lucknow workshops</p>
           </div>
-          <div className="p-3.5 rounded-sm bg-ivory border border-hairline">
-            <p className="text-xs text-subdued">Embroidery Completed</p>
-            <p className="text-2xl font-semibold text-forest tabular-nums">{completed}</p>
+          <div className="px-5 py-4">
+            <p className="text-[11px] uppercase tracking-[0.08em] text-subdued">Embroidery Completed</p>
+            <p className="text-2xl font-semibold text-forest tabular-nums mt-1">{completed}</p>
+            <p className="text-[11px] text-forest mt-0.5 tabular-nums">{pctCompleted}% complete</p>
           </div>
-          <div className="p-3.5 rounded-sm bg-ivory border border-hairline">
-            <p className="text-xs text-subdued">Under Quality Review</p>
-            <p className="text-2xl font-semibold text-brass tabular-nums">{qc}</p>
+          <div className="px-5 py-4">
+            <p className="text-[11px] uppercase tracking-[0.08em] text-subdued">Under Quality Review</p>
+            <p className="text-2xl font-semibold text-brass tabular-nums mt-1">{qc}</p>
+            <p className="text-[11px] text-subdued mt-0.5 tabular-nums">{pctQc}% in QC</p>
           </div>
-          <div className="p-3.5 rounded-sm bg-ivory border border-hairline">
-            <p className="text-xs text-subdued">Currently in Production</p>
-            <p className="text-2xl font-semibold text-charcoal tabular-nums">{inProd}</p>
+          <div className="px-5 py-4">
+            <p className="text-[11px] uppercase tracking-[0.08em] text-subdued">In Production</p>
+            <p className="text-2xl font-semibold text-charcoal tabular-nums mt-1">{inProd}</p>
+            <p className="text-[11px] text-subdued mt-0.5 tabular-nums">{pctInProd}% active loom</p>
           </div>
         </div>
-      </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-6 bg-white rounded-md border border-hairline p-6 space-y-3">
-          <h2 className="font-editorial text-2xl text-forest">
-            4-Week Lucknow Cluster Capacity
-          </h2>
-          <p className="text-xs text-subdued">
-            Committed bookings vs. available free units across the four demonstration Chikankari workshops.
-          </p>
+        {/* Visual Stacked Fulfilment Bar */}
+        <div className="px-5 py-3.5 bg-ivory/60 space-y-2">
+          <div
+            className="h-2.5 w-full rounded-full overflow-hidden bg-hairline flex"
+            role="img"
+            aria-label={`Order progress: ${completed} completed, ${qc} in quality check, ${inProd} in production`}
+          >
+            <div style={{ width: `${pctCompleted}%` }} className="bg-forest h-full transition-all" />
+            <div style={{ width: `${pctQc}%` }} className="bg-brass h-full transition-all" />
+            <div style={{ width: `${pctInProd}%` }} className="bg-charcoal/35 h-full transition-all" />
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] text-subdued">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-forest" /> Completed ({completed})
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-brass" /> Quality Check ({qc})
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-charcoal/35" /> In Production ({inProd})
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Two-Column Operational Panels */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-6 bg-white rounded-md border border-hairline p-5 space-y-4">
+          <div className="flex items-start justify-between gap-3 border-b border-hairline pb-3">
+            <div>
+              <h2 className="text-base font-semibold text-forest-deep">
+                4-Week Lucknow Cluster Capacity
+              </h2>
+              <p className="text-xs text-subdued mt-0.5">
+                Committed vs. open weekly slots across active Chikankari workshops
+              </p>
+            </div>
+            <div className="text-right shrink-0">
+              <p className="text-sm font-semibold text-forest tabular-nums">{totalFreeCluster} free</p>
+              <p className="text-[11px] text-subdued tabular-nums">{totalCommittedCluster} committed</p>
+            </div>
+          </div>
           <CapacityChart data={chartData} />
         </div>
 
-        <div className="lg:col-span-6 bg-white rounded-md border border-hairline p-6 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="font-editorial text-2xl text-forest">Recent Wholesale Requests</h2>
-            <Link href="/cooperative/allocation" className="text-xs text-forest underline">
+        <div className="lg:col-span-6 bg-white rounded-md border border-hairline flex flex-col">
+          <div className="px-5 py-4 border-b border-hairline flex items-center justify-between gap-3">
+            <div>
+              <h2 className="text-base font-semibold text-forest-deep">Recent Wholesale Requests</h2>
+              <p className="text-xs text-subdued mt-0.5">
+                {orderRows.length} active wholesale orders in database
+              </p>
+            </div>
+            <Link
+              href="/cooperative/allocation"
+              className="text-xs font-medium text-forest hover:underline underline-offset-4"
+            >
               Manage allocations
             </Link>
           </div>
-          <div className="divide-y divide-hairline text-xs">
-            {reqRows.map((r) => (
-              <div key={r.id} className="py-3 flex items-center justify-between gap-3">
-                <div>
-                  <p className="font-medium text-charcoal">
-                    {r.referenceCode} · {r.title}
-                  </p>
-                  <p className="text-subdued">
-                    {r.buyerOrganization} · {r.requestedQuantity} pcs · Budget ≤{" "}
-                    {formatInr(r.maxUnitBudgetPaise)}
-                  </p>
-                </div>
-                <span className="px-2 py-1 rounded-sm bg-linen text-forest font-medium shrink-0">
-                  {r.status}
-                </span>
-              </div>
-            ))}
+          <div className="overflow-x-auto flex-1">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr className="border-b border-hairline bg-ivory/70 text-[11px] uppercase tracking-[0.06em] text-subdued">
+                  <th className="py-2.5 px-5 font-medium">Request</th>
+                  <th className="py-2.5 px-3 font-medium text-right">Qty / Cap</th>
+                  <th className="py-2.5 px-5 font-medium text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-hairline">
+                {reqRows.map((r) => (
+                  <tr key={r.id} className="hover:bg-ivory/50 transition-colors">
+                    <td className="py-3 px-5">
+                      <p className="font-medium text-charcoal">
+                        <span className="font-mono text-[11px] text-brass mr-1.5">{r.referenceCode}</span>
+                        {r.title}
+                      </p>
+                      <p className="text-[11px] text-subdued mt-0.5">{r.buyerOrganization}</p>
+                    </td>
+                    <td className="py-3 px-3 text-right tabular-nums whitespace-nowrap">
+                      <p className="font-medium text-charcoal">{r.requestedQuantity} pcs</p>
+                      <p className="text-[11px] text-subdued">≤ {formatInr(r.maxUnitBudgetPaise)}</p>
+                    </td>
+                    <td className="py-3 px-5 text-right">
+                      <span className="inline-block px-2 py-0.5 rounded-sm bg-linen border border-hairline text-forest text-[11px] font-medium">
+                        {r.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          <p className="text-[11px] text-subdued">
-            Active wholesale orders in database: {orderRows.length}
-          </p>
         </div>
       </div>
     </div>

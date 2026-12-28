@@ -101,7 +101,7 @@ export default async function CraftPassportPage({
   const integrity = verifyProvenanceChain(row.passport.publicId, events);
 
   return (
-    <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 space-y-10">
+    <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-8 lg:py-12 space-y-8">
       {/* Revoked Warning Banner */}
       {row.passport.trustStatus === "REVOKED" && (
         <div
@@ -121,10 +121,10 @@ export default async function CraftPassportPage({
         </div>
       )}
 
-      {/* Passport Header Card */}
+      {/* Museum-Certificate Provenance Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-4 space-y-4">
-          <div className="overflow-hidden rounded-md border border-hairline bg-linen aspect-[3/4]">
+        <div className="lg:col-span-4 space-y-5">
+          <div className="overflow-hidden rounded-sm border border-hairline bg-linen aspect-[3/4]">
             <img
               src={row.product.primaryImage}
               alt={row.product.name}
@@ -132,27 +132,30 @@ export default async function CraftPassportPage({
             />
           </div>
 
-          {/* Downloadable QR Box */}
-          <div className="p-5 rounded-md bg-white border border-hairline flex flex-col items-center text-center space-y-3">
+          {/* Archival QR Seal Card */}
+          <div className="p-5 rounded-sm bg-white border border-hairline flex flex-col items-center text-center space-y-3">
+            <p className="text-[10px] uppercase tracking-[0.16em] text-subdued font-medium">
+              Scannable Provenance Tag
+            </p>
             <img
               src={`/api/passports/${encodeURIComponent(row.passport.publicId)}/qr?format=svg`}
               alt={`QR code for ${row.passport.publicId}`}
-              className="w-44 h-44 rounded-sm border border-hairline p-1 bg-ivory"
+              className="w-40 h-40 rounded-sm border border-hairline p-1.5 bg-ivory"
             />
-            <p className="font-mono text-sm font-semibold text-forest">
+            <p className="font-mono text-sm font-semibold text-forest tracking-wide">
               {row.passport.publicId}
             </p>
-            <div className="flex gap-2 w-full">
+            <div className="flex gap-2 w-full pt-1">
               <a
                 href={`/api/passports/${encodeURIComponent(row.passport.publicId)}/qr?format=png&download=1`}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm bg-forest text-ivory text-xs font-medium hover:bg-forest-deep"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm bg-forest text-ivory text-xs font-medium hover:bg-forest-deep transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 PNG QR
               </a>
               <a
                 href={`/api/passports/${encodeURIComponent(row.passport.publicId)}/qr?format=svg&download=1`}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm border border-hairline bg-ivory text-forest text-xs font-medium hover:bg-linen"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm border border-hairline bg-ivory text-forest text-xs font-medium hover:bg-linen transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 SVG QR
@@ -161,105 +164,123 @@ export default async function CraftPassportPage({
           </div>
         </div>
 
-        <div className="lg:col-span-8 space-y-8">
-          <div className="bg-white rounded-md border border-hairline p-6 sm:p-8 space-y-6">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-hairline pb-5">
-              <div className="space-y-1">
-                <p className="text-xs tracking-[0.14em] text-brass font-medium">
-                  TAANA CRAFT PASSPORT · RECORD {row.passport.publicId}
-                </p>
-                <h1 className="font-editorial text-4xl text-forest">
-                  {locale === "hi" ? row.product.nameHi : row.product.name}
-                </h1>
-                <p className="text-sm text-subdued">
-                  {row.craft.name} · {row.district.name}, Uttar Pradesh
-                </p>
+        <div className="lg:col-span-8 space-y-7">
+          {/* Framed Archival Certificate Card */}
+          <div className="bg-white rounded-sm border border-hairline p-1.5">
+            <div className="border border-hairline/80 p-6 sm:p-8 space-y-6">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-hairline pb-5">
+                <div className="space-y-1.5">
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-brass font-semibold">
+                    TAANA Craft Passport · Record {row.passport.publicId}
+                  </p>
+                  <h1 className="font-editorial text-3xl sm:text-4xl text-forest-deep leading-tight">
+                    {locale === "hi" ? row.product.nameHi : row.product.name}
+                  </h1>
+                  <p className="text-sm text-subdued">
+                    {row.craft.name} · {row.district.name}, Uttar Pradesh
+                  </p>
+                </div>
+                <TrustBadge status={row.passport.trustStatus} locale={locale} />
               </div>
-              <TrustBadge status={row.passport.trustStatus} locale={locale} />
-            </div>
 
-            {/* Honest Evidence Disclaimer */}
-            <div className="p-4 rounded-sm bg-linen/70 border border-hairline text-xs text-charcoal/85 space-y-1.5">
-              <p className="font-semibold text-forest flex items-center gap-1.5">
-                <FileCheck2 className="w-4 h-4 text-brass" />
-                What this record supports (and what it does not)
-              </p>
-              <p className="leading-relaxed">{row.passport.evidenceSummary}</p>
-              <p className="text-subdued">
-                A database lookup confirms that this identifier was issued on TAANA; it does not by itself guarantee physical authenticity outside the recorded evidence chain.
-              </p>
-            </div>
-
-            {/* Structured Passport Metadata */}
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 text-sm">
-              <div>
-                <dt className="text-xs text-subdued">Workshop</dt>
-                <dd className="font-medium text-charcoal mt-0.5">
-                  {row.workshop.name} ({row.workshop.locality})
-                </dd>
-              </div>
-              <div>
-                <dt className="text-xs text-subdued">Consented Maker Name</dt>
-                <dd className="font-medium text-charcoal mt-0.5">
-                  <Link
-                    href={`/artisans/${row.artisan.slug}`}
-                    className="text-forest underline underline-offset-4"
-                  >
-                    {row.artisan.publicConsentGranted
-                      ? row.artisan.consentedPublicName
-                      : "Withheld by maker consent"}
-                  </Link>
-                </dd>
-              </div>
-              <div>
-                <dt className="text-xs text-subdued">Material</dt>
-                <dd className="text-charcoal mt-0.5">{row.passport.materialSummary}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-subdued">Production Date</dt>
-                <dd className="text-charcoal mt-0.5">
-                  {formatReadableDate(row.passport.productionDate, locale)}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-xs text-subdued">Issuer</dt>
-                <dd className="text-charcoal mt-0.5">{row.passport.issuerName}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-subdued">Current Status</dt>
-                <dd className="text-charcoal mt-0.5">{row.passport.currentLifecycleStatus}</dd>
-              </div>
-            </dl>
-
-            {/* Cryptographic Integrity Check */}
-            <div className="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3 text-xs">
-              <div className="flex items-center gap-2 text-forest">
-                {integrity.intact ? (
-                  <ShieldCheck className="w-4 h-4 text-forest" />
-                ) : (
-                  <AlertTriangle className="w-4 h-4 text-terracotta" />
-                )}
-                <span className="font-medium">
-                  Append-only SHA-256 hash chain & HMAC check:{" "}
-                  {integrity.intact
-                    ? `Intact (${integrity.verifiedEvents} events verified)`
-                    : `Integrity warning — ${integrity.reason}`}
-                </span>
-              </div>
-              <Link
-                href={`/products/${row.product.slug}`}
-                className="inline-flex items-center gap-1 text-forest underline underline-offset-4"
+              {/* Prominent Cryptographic Integrity Seal Bar */}
+              <div
+                className={`px-4 py-3 rounded-sm border flex flex-wrap items-center justify-between gap-3 text-xs ${
+                  integrity.intact
+                    ? "bg-forest/[0.05] border-forest/25 text-forest-deep"
+                    : "bg-terracotta/10 border-terracotta/30 text-terracotta-dark"
+                }`}
               >
-                View Product Listing <ExternalLink className="w-3.5 h-3.5" />
-              </Link>
+                <div className="flex items-center gap-2">
+                  {integrity.intact ? (
+                    <ShieldCheck className="w-4 h-4 text-forest shrink-0" />
+                  ) : (
+                    <AlertTriangle className="w-4 h-4 text-terracotta shrink-0" />
+                  )}
+                  <span className="font-medium">
+                    Append-only SHA-256 hash chain &amp; HMAC check:{" "}
+                    {integrity.intact
+                      ? `Intact (${integrity.verifiedEvents} events verified)`
+                      : `Integrity warning — ${integrity.reason}`}
+                  </span>
+                </div>
+                <Link
+                  href={`/products/${row.product.slug}`}
+                  className="inline-flex items-center gap-1 text-forest font-medium underline underline-offset-4 shrink-0"
+                >
+                  View Product Listing <ExternalLink className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              {/* Structured Archival Metadata Ledger */}
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 text-sm">
+                <div className="border-t border-hairline pt-3">
+                  <dt className="text-[11px] uppercase tracking-[0.08em] text-subdued">Workshop</dt>
+                  <dd className="font-medium text-charcoal mt-1">
+                    {row.workshop.name} ({row.workshop.locality})
+                  </dd>
+                </div>
+                <div className="border-t border-hairline pt-3">
+                  <dt className="text-[11px] uppercase tracking-[0.08em] text-subdued">
+                    Consented Maker Name
+                  </dt>
+                  <dd className="font-medium text-charcoal mt-1">
+                    <Link
+                      href={`/artisans/${row.artisan.slug}`}
+                      className="text-forest underline underline-offset-4"
+                    >
+                      {row.artisan.publicConsentGranted
+                        ? row.artisan.consentedPublicName
+                        : "Withheld by maker consent"}
+                    </Link>
+                  </dd>
+                </div>
+                <div className="border-t border-hairline pt-3">
+                  <dt className="text-[11px] uppercase tracking-[0.08em] text-subdued">Material</dt>
+                  <dd className="text-charcoal mt-1">{row.passport.materialSummary}</dd>
+                </div>
+                <div className="border-t border-hairline pt-3">
+                  <dt className="text-[11px] uppercase tracking-[0.08em] text-subdued">
+                    Production Date
+                  </dt>
+                  <dd className="text-charcoal mt-1">
+                    {formatReadableDate(row.passport.productionDate, locale)}
+                  </dd>
+                </div>
+                <div className="border-t border-hairline pt-3">
+                  <dt className="text-[11px] uppercase tracking-[0.08em] text-subdued">Issuer</dt>
+                  <dd className="text-charcoal mt-1">{row.passport.issuerName}</dd>
+                </div>
+                <div className="border-t border-hairline pt-3">
+                  <dt className="text-[11px] uppercase tracking-[0.08em] text-subdued">
+                    Current Status
+                  </dt>
+                  <dd className="text-charcoal mt-1">{row.passport.currentLifecycleStatus}</dd>
+                </div>
+              </dl>
+
+              {/* Honest Evidence Scope Note */}
+              <div className="p-4 rounded-sm bg-linen/70 border border-hairline text-xs text-charcoal/85 space-y-1.5">
+                <p className="font-semibold text-forest flex items-center gap-1.5">
+                  <FileCheck2 className="w-4 h-4 text-brass" />
+                  What this record supports (and what it does not)
+                </p>
+                <p className="leading-relaxed">{row.passport.evidenceSummary}</p>
+                <p className="text-subdued">
+                  A database lookup confirms that this identifier was issued on TAANA; it does not by itself guarantee physical authenticity outside the recorded evidence chain.
+                </p>
+              </div>
             </div>
           </div>
 
           {/* Accessible Vertical Production Timeline */}
-          <section className="bg-white rounded-md border border-hairline p-6 sm:p-8 space-y-6">
-            <div>
-              <h2 className="font-editorial text-3xl text-forest">
-                Production & Provenance Timeline
+          <section className="bg-white rounded-sm border border-hairline p-6 sm:p-8 space-y-6">
+            <div className="border-b border-hairline pb-4">
+              <p className="text-[11px] uppercase tracking-[0.14em] text-brass font-semibold">
+                Verified Chain of Custody
+              </p>
+              <h2 className="font-editorial text-2xl sm:text-3xl text-forest-deep mt-0.5">
+                Production &amp; Provenance Timeline
               </h2>
               <p className="text-xs text-subdued mt-1">
                 Append-only sequence of workshop, cooperative, and dispatch events. Original records are preserved if corrections are issued.
@@ -270,14 +291,14 @@ export default async function CraftPassportPage({
               {events.map((ev) => (
                 <li key={ev.id} className="ml-6 space-y-1">
                   <span
-                    className="absolute -left-[9px] w-4 h-4 rounded-full bg-ivory border-2 border-forest flex items-center justify-center"
+                    className="absolute -left-[11px] w-5 h-5 rounded-full bg-ivory border border-forest text-[10px] font-mono font-semibold text-forest flex items-center justify-center"
                     aria-hidden="true"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-brass" />
+                    {ev.sequenceNumber}
                   </span>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-sm font-semibold text-charcoal">
-                      {ev.sequenceNumber}. {locale === "hi" ? ev.titleHi : ev.title}
+                      {locale === "hi" ? ev.titleHi : ev.title}
                       {ev.isCorrection && (
                         <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">
                           Correction Event
@@ -293,7 +314,9 @@ export default async function CraftPassportPage({
                     <span>Recorded by: {ev.actorName}</span>
                     <span>Location: {ev.locationLabel}</span>
                     {ev.evidenceReference && <span>Evidence: {ev.evidenceReference}</span>}
-                    <span className="font-mono">SHA-256: {ev.eventHash.slice(0, 12)}…</span>
+                    <span className="font-mono text-forest/80">
+                      SHA-256: {ev.eventHash.slice(0, 12)}…
+                    </span>
                   </div>
                 </li>
               ))}
@@ -301,8 +324,8 @@ export default async function CraftPassportPage({
           </section>
 
           {/* Evidence Files & Privacy Boundary */}
-          <section id="evidence" className="bg-white rounded-md border border-hairline p-6 space-y-4">
-            <h2 className="font-editorial text-2xl text-forest">Evidence References</h2>
+          <section id="evidence" className="bg-white rounded-sm border border-hairline p-6 space-y-4">
+            <h2 className="font-editorial text-2xl text-forest-deep">Evidence References</h2>
             <ul className="space-y-2 text-xs">
               {files.map((f) => (
                 <li

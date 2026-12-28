@@ -90,48 +90,22 @@ export function SiteHeader({
 
   return (
     <>
-      {runtimeMode === "demo" && (
-        <div className="bg-forest-deep text-ivory/90 text-xs border-b border-forest/60">
-          <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 py-1.5 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-brass" aria-hidden="true" />
-              <span>
-                {locale === "hi"
-                  ? "स्थानीय प्रदर्शन मोड · स्थानीय PostgreSQL · प्रदर्शनात्मक डेटासेट"
-                  : "Local Demonstration Mode · Embedded PostgreSQL · Sample ODOP Dataset"}
-              </span>
-              {geminiMode === "fallback" && (
-                <span className="hidden sm:inline text-ivory/65">
-                  · AI fallback active (set GEMINI_API_KEY for live Gemini)
-                </span>
-              )}
-            </div>
-            <Link
-              href="/demo"
-              className="underline underline-offset-4 text-ivory hover:text-brass transition-colors font-medium"
-            >
-              {locale === "hi" ? "डेमो भूमिका बदलें" : "Switch Demo Role"}
-            </Link>
-          </div>
-        </div>
-      )}
-
-      <header className="sticky top-0 z-40 bg-ivory/95 backdrop-blur-sm border-b border-hairline">
-        <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-hairline">
+        <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-2 sm:gap-4">
           {/* Left: Original TAANA Wordmark */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 shrink-0 group"
+            className="flex items-center gap-2 shrink-0 group min-w-0"
             aria-label="TAANA Home"
           >
             <img
               src="/brand/taana-mark.svg"
               alt=""
-              width={26}
-              height={26}
-              className="w-6 h-6"
+              width={24}
+              height={24}
+              className="w-6 h-6 shrink-0"
             />
-            <span className="font-serif text-2xl tracking-[0.14em] text-forest group-hover:text-forest-deep transition-colors">
+            <span className="font-serif text-xl sm:text-2xl tracking-[0.12em] text-forest group-hover:text-forest-deep transition-colors">
               TAANA
             </span>
           </Link>
@@ -141,15 +115,16 @@ export function SiteHeader({
             {navItems.map((item) => {
               const active =
                 pathname === item.href ||
-                (item.href !== "/" && pathname.startsWith(item.href.split("/").slice(0, 2).join("/")));
+                (item.href !== "/" &&
+                  pathname.startsWith(item.href.split("/").slice(0, 2).join("/")));
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-sm transition-colors ${
+                  className={`text-sm transition-colors py-1 ${
                     active
-                      ? "text-forest font-semibold underline underline-offset-8 decoration-brass"
-                      : "text-charcoal/80 hover:text-forest"
+                      ? "text-forest font-semibold border-b border-brass"
+                      : "text-charcoal/75 hover:text-forest"
                   }`}
                 >
                   {item.label}
@@ -158,9 +133,24 @@ export function SiteHeader({
             })}
           </nav>
 
-          {/* Right Utilities */}
-          <div className="flex items-center gap-3">
-            {/* Language Switcher */}
+          {/* Right Utilities — engineered for zero overflow down to 360px */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            {runtimeMode === "demo" && (
+              <Link
+                href="/demo"
+                title={
+                  geminiMode === "fallback"
+                    ? "Local Demonstration Mode · Embedded PostgreSQL · Deterministic AI Fallback"
+                    : "Local Demonstration Mode · Embedded PostgreSQL"
+                }
+                className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-brass/35 bg-linen/80 text-[11px] font-medium text-forest hover:bg-linen transition-colors"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-brass" aria-hidden="true" />
+                <span>{locale === "hi" ? "डेमो मोड" : "Demo Mode"}</span>
+              </Link>
+            )}
+
+            {/* Compact Bilingual Switcher */}
             <div
               className="inline-flex items-center border border-hairline rounded-sm bg-white p-0.5 text-xs"
               role="group"
@@ -176,7 +166,8 @@ export function SiteHeader({
                     : "text-subdued hover:text-charcoal"
                 }`}
               >
-                English
+                <span className="sm:hidden">EN</span>
+                <span className="hidden sm:inline">English</span>
               </button>
               <button
                 type="button"
@@ -188,19 +179,19 @@ export function SiteHeader({
                     : "text-subdued hover:text-charcoal"
                 }`}
               >
-                हिन्दी
+                <span className="sm:hidden">हि</span>
+                <span className="hidden sm:inline">हिन्दी</span>
               </button>
             </div>
 
             {session ? (
-              <div className="hidden sm:flex items-center gap-2">
+              <div className="hidden sm:flex items-center gap-1.5">
                 <Link
                   href={workspaceHref}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-sm border border-forest/25 bg-linen/70 text-forest hover:bg-linen transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-sm border border-forest/25 bg-linen/70 text-forest hover:bg-linen transition-colors"
                 >
                   <User className="w-3.5 h-3.5" />
-                  <span className="max-w-[120px] truncate">{session.name.split(" ")[0]}</span>
-                  <span className="text-[10px] text-subdued">({session.role})</span>
+                  <span className="max-w-[100px] truncate">{session.name.split(" ")[0]}</span>
                 </Link>
                 <button
                   type="button"
@@ -223,7 +214,7 @@ export function SiteHeader({
             <button
               type="button"
               onClick={() => setBagOpen(true)}
-              className="relative inline-flex items-center gap-1.5 text-sm text-charcoal hover:text-forest px-2.5 py-1.5 rounded-sm border border-hairline bg-white transition-colors"
+              className="relative inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-sm border border-hairline bg-white text-charcoal hover:text-forest hover:border-forest/30 transition-colors"
               aria-label={t.nav.bag}
             >
               <ShoppingBag className="w-4 h-4" />
@@ -238,44 +229,62 @@ export function SiteHeader({
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="lg:hidden p-2 rounded-sm border border-hairline bg-white text-charcoal"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-sm border border-hairline bg-white text-charcoal hover:border-forest/30 transition-colors"
               aria-label="Toggle Menu"
+              aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-hairline bg-ivory px-4 py-4 space-y-3">
-            <nav className="flex flex-col gap-2">
-              {navItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="py-2 px-3 rounded-sm text-sm font-medium text-charcoal hover:bg-linen"
-                >
-                  {item.label}
-                </Link>
-              ))}
+          <div className="lg:hidden border-t border-hairline bg-ivory px-4 py-4 space-y-3 shadow-sm">
+            <nav className="flex flex-col gap-1">
+              {navItems.map((item) => {
+                const active =
+                  pathname === item.href ||
+                  (item.href !== "/" &&
+                    pathname.startsWith(item.href.split("/").slice(0, 2).join("/")));
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`py-2.5 px-3 rounded-sm text-sm font-medium transition-colors ${
+                      active
+                        ? "bg-forest text-ivory"
+                        : "text-charcoal hover:bg-linen"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
               <Link
                 href="/demo"
                 onClick={() => setMobileOpen(false)}
-                className="py-2 px-3 rounded-sm text-sm font-medium text-forest hover:bg-linen flex items-center gap-2"
+                className="py-2.5 px-3 rounded-sm text-sm font-medium text-forest bg-linen/70 hover:bg-linen flex items-center justify-between"
               >
-                <ShieldCheck className="w-4 h-4" />
-                {t.nav.demo}
+                <span className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-brass" />
+                  {t.nav.demo}
+                </span>
+                {runtimeMode === "demo" && (
+                  <span className="text-[11px] text-subdued">
+                    {locale === "hi" ? "स्थानीय डेमो" : "Local Demo"}
+                  </span>
+                )}
               </Link>
             </nav>
-            <div className="pt-2 border-t border-hairline flex items-center justify-between">
+            <div className="pt-3 border-t border-hairline flex items-center justify-between">
               {session ? (
                 <>
                   <Link
                     href={workspaceHref}
                     onClick={() => setMobileOpen(false)}
-                    className="text-sm font-medium text-forest underline"
+                    className="text-sm font-medium text-forest underline underline-offset-4"
                   >
                     {session.name} ({session.role})
                   </Link>
@@ -291,7 +300,7 @@ export function SiteHeader({
                   </button>
                 </>
               ) : (
-                <div className="flex gap-4">
+                <div className="flex gap-5">
                   <Link
                     href="/login"
                     onClick={() => setMobileOpen(false)}

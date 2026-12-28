@@ -17,7 +17,7 @@
     --taana-terracotta: #A44832;
     --taana-brass: #A17A48;
     --taana-charcoal: #202924;
-    --taana-subdued: #626D64;
+    --taana-subdued: #5B665D;
     --taana-border: #DCDDD3;
     --taana-white: #FFFFFF;
   }
@@ -26,6 +26,7 @@
     background-color: var(--taana-ivory);
     color: var(--taana-charcoal);
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
@@ -33,6 +34,12 @@
     color: var(--taana-charcoal);
     font-feature-settings: "kern" 1, "liga" 1;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #173F35;
+    color: #F8F6EF;
   }
 
   *:focus-visible {
@@ -48,6 +55,28 @@
 .font-editorial {
   font-family: var(--font-instrument-serif), Georgia, serif;
   letter-spacing: -0.02em;
+}
+
+/* Devanagari optical adjustment: prevent Latin tight tracking from crowding matras */
+html[lang="hi"] .font-editorial,
+:lang(hi) .font-editorial {
+  font-family: var(--font-noto-devanagari), "Manrope", sans-serif;
+  letter-spacing: 0;
+  line-height: 1.24;
+  font-weight: 600;
+}
+
+html[lang="hi"] body {
+  line-height: 1.65;
+}
+
+/* Clean touch-scroll rails on mobile without visible scrollbar chrome */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
