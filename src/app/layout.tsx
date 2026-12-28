@@ -1,32 +1,9 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Manrope, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { getSession, getLocaleFromCookie } from "@/server/auth";
 import { getRuntimeMode, getGeminiMode } from "@/db";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const notoDevanagari = Noto_Sans_Devanagari({
-  subsets: ["devanagari"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-noto-devanagari",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "TAANA — Made by hand. Known by name.",
@@ -45,10 +22,16 @@ export default async function RootLayout({
   const geminiMode = getGeminiMode();
 
   return (
-    <html
-      lang={locale}
-      className={`${instrumentSerif.variable} ${manrope.variable} ${notoDevanagari.variable}`}
-    >
+    <html lang={locale}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body
         className={`min-h-screen flex flex-col bg-ivory text-charcoal antialiased ${
           locale === "hi" ? "font-devanagari" : "font-sans"

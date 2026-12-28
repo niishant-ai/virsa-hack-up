@@ -31,21 +31,18 @@ export function getGeminiMode(): "connected" | "fallback" {
   return Boolean(process.env.GEMINI_API_KEY?.trim()) ? "connected" : "fallback";
 }
 
-// Keep a single database instance across Next.js dev HMR reloads
+type TaanaDb = ReturnType<typeof drizzlePglite<typeof schema>>;
+
 const globalForDb = globalThis as unknown as {
-  taanaDb?: ReturnType<typeof drizzlePglite<typeof schema>>;
+  taanaDb?: TaanaDb;
   taanaPglite?: PGlite;
 };
 
-function createDatabase() {
+function createDatabase(): TaanaDb {
   const mode = getRuntimeMode();
   if (mode === "connected") {
     const sql = neon(process.env.DATABASE_URL!);
-    // Both drizzle-orm/neon-http and drizzle-orm/pglite share the exact same
-    // PostgreSQL query builder API. Casting keeps unified strict typing.
-    return drizzleNeon(sql, { schema }) as unknown as ReturnType<
-      typeof drizzlePglite<typeof schema>
-    >;
+    return drizzleNeon(sql, { schema }) as unknown as TaanaDb;
   }
 
   if (!globalForDb.taanaPglite) {
@@ -58,7 +55,7 @@ function createDatabase() {
   return drizzlePglite(globalForDb.taanaPglite, { schema });
 }
 
-export function getDb() {
+export function getDb(): TaanaDb {
   if (!globalForDb.taanaDb) {
     globalForDb.taanaDb = createDatabase();
   }
@@ -71,5 +68,13 @@ export function getPgliteClient(): PGlite | null {
   return globalForDb.taanaPglite ?? null;
 }
 
-export const db = getDb();
+// Lazy proxy prevents PGlite from opening file locks during Next.js build-time route collection.
+export const db: TaanaDb = new Proxy({} as TaanaDb, {
+  get(_target, prop, receiver) {
+    const instance = getDb();
+    const value = Reflect.get(instance, prop, receiver);
+    return typeof value === "function" ? value.bind(instance) : value;
+  },
+});
+
 export * from "./schema";

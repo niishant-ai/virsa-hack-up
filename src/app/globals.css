@@ -1,3 +1,9 @@
+:root {
+  --font-instrument-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-manrope: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-noto-devanagari: "Noto Sans Devanagari", "Manrope", sans-serif;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
