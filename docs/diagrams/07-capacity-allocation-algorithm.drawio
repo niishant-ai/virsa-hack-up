@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-28T00:00:00.000Z" agent="TAANA" version="24.0.0">
+  <diagram id="taana_07-capacity-allocation-algorithm" name="07-capacity-allocation-algorithm">
+    <mxGraphModel dx="1320" dy="870" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="870" background="#FAF8F2">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="w1" value="Wholesale Request Input
+qty · craft · material · quality · deadline · budget" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#173F35;strokeColor=#173F35;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="470" y="164" width="380" height="66" as="geometry"/></mxCell>
+        <mxCell id="w2" value="Filter Eligible Workshops
+Match craft, district, material, quality &amp; unitPrice &lt;= budget" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="470" y="262" width="380" height="62" as="geometry"/></mxCell>
+        <mxCell id="w3" value="Compute Net Uncommitted Capacity
+net = total - committed (Mon-Sat, minus 5-day QC buffer)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="470" y="356" width="380" height="66" as="geometry"/></mxCell>
+        <mxCell id="w4" value="Sort &amp; Greedy Split
+Lowest unit price first, then highest available capacity" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="470" y="454" width="380" height="62" as="geometry"/></mxCell>
+        <mxCell id="w5" value="Shortfall == 0?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#F6E7E2;strokeColor=#A44832;fontColor=#A44832;" vertex="1" parent="1"><mxGeometry x="520" y="544" width="280" height="92" as="geometry"/></mxCell>
+        <mxCell id="w6" value="Return Feasible Plan
+Allocations · Weighted avg price · Total INR" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="180" y="676" width="340" height="86" as="geometry"/></mxCell>
+        <mxCell id="w7" value="Scan +180 Days Forward
+Partial plan · Shortfall qty · Earliest feasible date" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#F6E7E2;strokeColor=#A44832;fontColor=#A44832;" vertex="1" parent="1"><mxGeometry x="800" y="676" width="340" height="86" as="geometry"/></mxCell>
+        <mxCell id="cell_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="660" y="230" as="sourcePoint"/><mxPoint x="660" y="262" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="660" y="324" as="sourcePoint"/><mxPoint x="660" y="356" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="660" y="422" as="sourcePoint"/><mxPoint x="660" y="454" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="660" y="516" as="sourcePoint"/><mxPoint x="660" y="544" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_6" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="520" y="590" as="sourcePoint"/><mxPoint x="350" y="676" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_7" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A44832;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="800" y="590" as="sourcePoint"/><mxPoint x="970" y="676" as="targetPoint"/></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

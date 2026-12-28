@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="870" viewBox="0 0 1320 870">
+<defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64756B"/>
+    </marker>
+    <marker id="arrow-primary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#173F35"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A44832"/>
+    </marker>
+  </defs>
+<style>
+    text { font-family: "Inter", "Manrope", "Helvetica Neue", Arial, sans-serif; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; fill: #A44832; }
+    .title { font-size: 28px; font-weight: 700; fill: #1C2924; letter-spacing: -0.015em; }
+    .subtitle { font-size: 13.5px; fill: #516258; }
+    .lane-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; fill: #173F35; }
+    .node-title { font-size: 13px; font-weight: 700; }
+    .node-sub { font-size: 11px; font-weight: 400; }
+    .edge-label { font-size: 10.5px; font-weight: 600; fill: #1C2924; }
+    .step-txt { font-size: 10px; font-weight: 700; fill: #FFFFFF; }
+  </style>
+<rect width="1320" height="870" fill="#FAF8F2"/>
+<rect x="20" y="20" width="1280" height="830" fill="none" stroke="#BFCAC2" stroke-width="1"/>
+<text x="48" y="54" class="eyebrow">TAANA TECHNICAL ARCHITECTURE · DIAGRAM 07</text>
+<text x="48" y="88" class="title">Deterministic Capacity Allocation Algorithm</text>
+<text x="48" y="112" class="subtitle">Pure TypeScript engine (src/lib/allocation-engine.ts) — zero LLM arithmetic, 5-day finishing buffer, shortfall detection, and earliest feasible date.</text>
+<line x1="48" y1="128" x2="1272" y2="128" stroke="#BFCAC2" stroke-width="1"/>
+<polyline points="660,230 660,262" fill="none" stroke="#173F35" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow-primary)"/>
+<polyline points="660,324 660,356" fill="none" stroke="#173F35" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow-primary)"/>
+<polyline points="660,422 660,454" fill="none" stroke="#173F35" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow-primary)"/>
+<polyline points="660,516 660,544" fill="none" stroke="#173F35" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow-primary)"/>
+<polyline points="520,590 350,590 350,676" fill="none" stroke="#173F35" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow-primary)"/>
+<rect x="332" y="580" width="36" height="18" rx="3" fill="#FAF8F2" stroke="#BFCAC2" stroke-width="0.75"/>
+<text x="350" y="593" text-anchor="middle" class="edge-label">Yes</text>
+<polyline points="800,590 970,590 970,676" fill="none" stroke="#A44832" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow-accent)"/>
+<rect x="952" y="580" width="36" height="18" rx="3" fill="#FAF8F2" stroke="#BFCAC2" stroke-width="0.75"/>
+<text x="970" y="593" text-anchor="middle" class="edge-label">No</text>
+<rect x="470" y="164" width="380" height="66" rx="6" fill="#173F35" stroke="#173F35" stroke-width="1.4" />
+<text x="660" y="194" text-anchor="middle" class="node-title" fill="#FFFFFF">Wholesale Request Input</text>
+<text x="660" y="210" text-anchor="middle" class="node-sub" fill="#DDE8DF">qty · craft · material · quality · deadline · budget</text>
+<circle cx="470" cy="164" r="10" fill="#A44832"/>
+<text x="470" y="167.5" text-anchor="middle" class="step-txt">1</text>
+<rect x="470" y="262" width="380" height="62" rx="6" fill="#FFFFFF" stroke="#173F35" stroke-width="1.4" />
+<text x="660" y="290" text-anchor="middle" class="node-title" fill="#1C2924">Filter Eligible Workshops</text>
+<text x="660" y="306" text-anchor="middle" class="node-sub" fill="#516258">Match craft, district, material, quality &amp; unitPrice &lt;= budget</text>
+<circle cx="470" cy="262" r="10" fill="#A44832"/>
+<text x="470" y="265.5" text-anchor="middle" class="step-txt">2</text>
+<rect x="470" y="356" width="380" height="66" rx="6" fill="#DDE8DF" stroke="#173F35" stroke-width="1.4" />
+<text x="660" y="386" text-anchor="middle" class="node-title" fill="#1C2924">Compute Net Uncommitted Capacity</text>
+<text x="660" y="402" text-anchor="middle" class="node-sub" fill="#516258">net = total - committed (Mon-Sat, minus 5-day QC buffer)</text>
+<circle cx="470" cy="356" r="10" fill="#A44832"/>
+<text x="470" y="359.5" text-anchor="middle" class="step-txt">3</text>
+<rect x="470" y="454" width="380" height="62" rx="6" fill="#FFFFFF" stroke="#173F35" stroke-width="1.4" />
+<text x="660" y="482" text-anchor="middle" class="node-title" fill="#1C2924">Sort &amp; Greedy Split</text>
+<text x="660" y="498" text-anchor="middle" class="node-sub" fill="#516258">Lowest unit price first, then highest available capacity</text>
+<circle cx="470" cy="454" r="10" fill="#A44832"/>
+<text x="470" y="457.5" text-anchor="middle" class="step-txt">4</text>
+<polygon points="660,544 800,590 660,636 520,590" fill="#F6E7E2" stroke="#A44832" stroke-width="1.5"/>
+<text x="660" y="594" text-anchor="middle" class="node-title" fill="#A44832">Shortfall == 0?</text>
+<rect x="180" y="676" width="340" height="86" rx="6" fill="#DDE8DF" stroke="#173F35" stroke-width="1.4" />
+<text x="350" y="716" text-anchor="middle" class="node-title" fill="#1C2924">Return Feasible Plan</text>
+<text x="350" y="732" text-anchor="middle" class="node-sub" fill="#516258">Allocations · Weighted avg price · Total INR</text>
+<rect x="800" y="676" width="340" height="86" rx="6" fill="#F6E7E2" stroke="#A44832" stroke-width="1.4" />
+<text x="970" y="716" text-anchor="middle" class="node-title" fill="#A44832">Scan +180 Days Forward</text>
+<text x="970" y="732" text-anchor="middle" class="node-sub" fill="#516258">Partial plan · Shortfall qty · Earliest feasible date</text>
+<line x1="48" y1="812" x2="1272" y2="812" stroke="#BFCAC2" stroke-width="1"/>
+<rect x="48" y="822" width="16" height="12" rx="2" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2" />
+<text x="70" y="832" font-size="11" fill="#516258">Deterministic Calculation</text>
+<rect x="256.5" y="822" width="16" height="12" rx="2" fill="#F6E7E2" stroke="#A44832" stroke-width="1.2" />
+<text x="278.5" y="832" font-size="11" fill="#516258">Shortfall / Decision Branch</text>
+<text x="1272" y="832" text-anchor="end" font-size="10.5" fill="#516258">TAANA · Hack Uttar Pradesh 2026 · Team QUAD</text>
+</svg>

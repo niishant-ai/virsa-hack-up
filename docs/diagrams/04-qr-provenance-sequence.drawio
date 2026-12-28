@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-28T00:00:00.000Z" agent="TAANA" version="24.0.0">
+  <diagram id="taana_04-qr-provenance-sequence" name="04-qr-provenance-sequence">
+    <mxGraphModel dx="1360" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="720" background="#FAF8F2">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="cell_2" value="Buyer / Verifier" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="48" y="152" width="230" height="500" as="geometry"/></mxCell>
+        <mxCell id="cell_3" value="Next.js /verify UI" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="302" y="152" width="240" height="500" as="geometry"/></mxCell>
+        <mxCell id="cell_4" value="Passport API Route" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="566" y="152" width="240" height="500" as="geometry"/></mxCell>
+        <mxCell id="cell_5" value="provenance.ts" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="830" y="152" width="240" height="500" as="geometry"/></mxCell>
+        <mxCell id="cell_6" value="PostgreSQL" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="1094" y="152" width="218" height="500" as="geometry"/></mxCell>
+        <mxCell id="s1" value="Scan QR / Type ID
+e.g. LKO-CHK-2026-0042" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="74" y="210" width="178" height="56" as="geometry"/></mxCell>
+        <mxCell id="s2" value="Camera / Manual
+GET /passport/[id]" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="328" y="210" width="188" height="56" as="geometry"/></mxCell>
+        <mxCell id="s3" value="Load Passport
+GET /api/passports/[id]" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#173F35;strokeColor=#173F35;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="592" y="280" width="188" height="64" as="geometry"/></mxCell>
+        <mxCell id="s4" value="Query Tables
+craft_passports + events" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="1118" y="280" width="170" height="64" as="geometry"/></mxCell>
+        <mxCell id="s5" value="verifyProvenanceChain
+SHA-256 + HMAC Check" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="856" y="382" width="188" height="72" as="geometry"/></mxCell>
+        <mxCell id="s6" value="Log Scan Event
+INSERT qr_scan_events" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="1118" y="478" width="170" height="64" as="geometry"/></mxCell>
+        <mxCell id="s7" value="Render Public Card
+Trust State · Timeline · No PII" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#173F35;strokeColor=#173F35;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="328" y="556" width="188" height="66" as="geometry"/></mxCell>
+        <mxCell id="s8" value="Flag Suspicious
+POST /api/verify/report" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#F6E7E2;strokeColor=#A44832;fontColor=#A44832;" vertex="1" parent="1"><mxGeometry x="74" y="556" width="178" height="66" as="geometry"/></mxCell>
+        <mxCell id="cell_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="252" y="238" as="sourcePoint"/><mxPoint x="328" y="238" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="422" y="266" as="sourcePoint"/><mxPoint x="592" y="312" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="780" y="312" as="sourcePoint"/><mxPoint x="1118" y="312" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1203" y="344" as="sourcePoint"/><mxPoint x="1044" y="418" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="950" y="454" as="sourcePoint"/><mxPoint x="1118" y="510" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="856" y="418" as="sourcePoint"/><mxPoint x="516" y="589" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A44832;fontColor=#1C2924;fontSize=10;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="328" y="589" as="sourcePoint"/><mxPoint x="252" y="589" as="targetPoint"/></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

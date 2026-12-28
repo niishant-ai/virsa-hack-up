@@ -1,27 +1,38 @@
-flowchart TB
-  subgraph Clients["Client Surfaces (Responsive Desktop & Mobile-First Hindi/EN)"]
-    B["Domestic & International Buyers"]
-    A["Artisans (Mobile-First Hindi/EN)"]
-    C["Cooperative Coordinators"]
-    R["Verification Reviewers & Admin"]
+flowchart LR
+  subgraph Roles["User Roles (RBAC)"]
+    Buyer["Buyer"]
+    Artisan["Artisan"]
+    Coop["Cooperative"]
+    Reviewer["Reviewer"]
+    Admin["Administrator"]
   end
-
-  subgraph App["Next.js 14 App Router (TypeScript Strict + Tailwind CSS)"]
-    UI["Editorial Storefront & 4 Role Workspaces"]
-    API["Server Route Handlers & RBAC Guard"]
-    ALLOC["Deterministic Wholesale Allocation Engine"]
-    PROV["SHA-256 Hash-Chained + HMAC Provenance Ledger"]
-    SM["12-Stage Order State Machine"]
-    AI["Gemini AI Service (@google/genai + Zod + Deterministic Fallback)"]
+  subgraph NextApp["Next.js 14 App Router"]
+    Pages["App Router UI (52 Routes)"]
+    API["Route Handlers (/api/*)"]
+    Auth["Auth (HS256 JWT / bcryptjs)"]
+    QR["QR Generator (PNG / SVG)"]
   end
-
-  subgraph Data["Persistence & Services"]
-    DB["PostgreSQL (Neon Production / PGlite Local Demo Mode)"]
-    QR["QR Code Generator (PNG & SVG)"]
-    GEMINI["Google Gemini API (Server-Only)"]
+  subgraph Services["Application Services"]
+    Alloc["Capacity Allocation Engine"]
+    Passport["Craft Passport Service"]
+    OrderSM["Order State Machine"]
+    GeminiSvc["Gemini Service (@google/genai)"]
   end
-
-  B & A & C & R --> UI --> API
-  API --> ALLOC & PROV & SM & AI & QR
-  ALLOC & PROV & SM --> DB
-  AI -.->|Connected Mode| GEMINI
+  subgraph Data["Persistence & AI"]
+    DB[("Neon PostgreSQL / Local PGlite")]
+    GeminiAPI["Google Gemini API"]
+    LocalAssets["public/images & uploads"]
+  end
+  subgraph Future["External / Future Integrations"]
+    R2["Cloud Object Storage (Future)"]
+    Pay["Payment Gateway (Future)"]
+    Ship["Shipping API (Future)"]
+  end
+  Buyer & Artisan & Coop & Reviewer & Admin --> Pages --> API --> Auth
+  API --> Alloc & Passport & OrderSM & GeminiSvc
+  API --> QR
+  Alloc & Passport & OrderSM --> DB
+  GeminiSvc --> GeminiAPI
+  Passport -.-> LocalAssets
+  OrderSM -.-> Pay & Ship
+  Passport -.-> R2

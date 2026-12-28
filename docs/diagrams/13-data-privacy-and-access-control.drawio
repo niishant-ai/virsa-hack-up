@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-28T00:00:00.000Z" agent="TAANA" version="24.0.0">
+  <diagram id="taana_13-data-privacy-and-access-control" name="13-data-privacy-and-access-control">
+    <mxGraphModel dx="1360" dy="660" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="660" background="#FAF8F2">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="cell_2" value="Request &amp; Role Verification" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="48" y="152" width="300" height="440" as="geometry"/></mxCell>
+        <mxCell id="cell_3" value="RBAC Permission Matrix (Server-Enforced)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="378" y="152" width="470" height="440" as="geometry"/></mxCell>
+        <mxCell id="cell_4" value="Public QR PII Firewall" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="878" y="152" width="434" height="440" as="geometry"/></mxCell>
+        <mxCell id="r1" value="taana_session Cookie
+HttpOnly · SameSite=Lax · 7d
+HS256 JWT (jose)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="76" y="214" width="244" height="90" as="geometry"/></mxCell>
+        <mxCell id="r2" value="requireRole(allowedRoles)
+401 if unauthenticated
+403 if role mismatch" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="76" y="334" width="244" height="90" as="geometry"/></mxCell>
+        <mxCell id="r3" value="requireWorkshopAccess()
+Verifies workshop_members
+row for ARTISAN mutations" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#173F35;strokeColor=#173F35;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="76" y="454" width="244" height="96" as="geometry"/></mxCell>
+        <mxCell id="m1" value="BUYER -&gt; /buyer · /wholesale · /api/orders
+Own quotes, orders &amp; simulated checkout" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="406" y="204" width="414" height="62" as="geometry"/></mxCell>
+        <mxCell id="m2" value="ARTISAN -&gt; /artisan/* · /api/artisan/capacity
+Own workshop products, offers &amp; QR tags" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="406" y="278" width="414" height="62" as="geometry"/></mxCell>
+        <mxCell id="m3" value="COOPERATIVE -&gt; /cooperative/* · /api/wholesale
+Cluster allocation, order oversight &amp; review" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="406" y="352" width="414" height="62" as="geometry"/></mxCell>
+        <mxCell id="m4" value="REVIEWER -&gt; /admin/verifications · /api/verifications
+Approve, hold, or revoke Craft Passports" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="406" y="426" width="414" height="62" as="geometry"/></mxCell>
+        <mxCell id="m5" value="ADMIN -&gt; /admin/* (Excluded from /demo)
+Full platform governance &amp; audit_logs" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#F6E7E2;strokeColor=#A44832;fontColor=#A44832;" vertex="1" parent="1"><mxGeometry x="406" y="500" width="414" height="62" as="geometry"/></mxCell>
+        <mxCell id="pPub" value="Exposed on Public /passport/[id]
+Passport publicId &amp; trust_state
+Workshop name, district &amp; craft
+Hash-chained event stages &amp; timestamps
+HMAC integrity check boolean" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="908" y="214" width="374" height="136" as="geometry"/></mxCell>
+        <mxCell id="pStrip" value="Strictly Stripped (Never Public)
+Artisan phone numbers &amp; personal emails
+Exact residential home addresses
+Password hashes &amp; session tokens
+Internal buyer quotes &amp; unit margins" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#F6E7E2;strokeColor=#A44832;fontColor=#A44832;" vertex="1" parent="1"><mxGeometry x="908" y="388" width="374" height="162" as="geometry"/></mxCell>
+        <mxCell id="cell_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="198" y="304" as="sourcePoint"/><mxPoint x="198" y="334" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="198" y="424" as="sourcePoint"/><mxPoint x="198" y="454" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="320" y="379" as="sourcePoint"/><mxPoint x="406" y="309" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="320" y="379" as="sourcePoint"/><mxPoint x="406" y="383" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="820" y="383" as="sourcePoint"/><mxPoint x="908" y="282" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A44832;fontColor=#1C2924;fontSize=10;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="820" y="383" as="sourcePoint"/><mxPoint x="908" y="469" as="targetPoint"/></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

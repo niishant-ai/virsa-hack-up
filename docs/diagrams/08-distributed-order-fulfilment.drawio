@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-28T00:00:00.000Z" agent="TAANA" version="24.0.0">
+  <diagram id="taana_08-distributed-order-fulfilment" name="08-distributed-order-fulfilment">
+    <mxGraphModel dx="1360" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="680" background="#FAF8F2">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="cell_2" value="International Buyer Order" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="48" y="152" width="300" height="460" as="geometry"/></mxCell>
+        <mxCell id="cell_3" value="Cooperative Hub" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="378" y="152" width="310" height="460" as="geometry"/></mxCell>
+        <mxCell id="cell_4" value="4 Lucknow Workshops" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="718" y="152" width="320" height="460" as="geometry"/></mxCell>
+        <mxCell id="cell_5" value="Consolidated Export" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="1068" y="152" width="244" height="460" as="geometry"/></mxCell>
+        <mxCell id="o1" value="Order TNA-2026-1001
+Mayfair Atelier (London, UK)
+60 Chikankari Kurtas
+₹1,45,300 INR (~$1,729 est.)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#173F35;strokeColor=#173F35;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="78" y="316" width="240" height="120" as="geometry"/></mxCell>
+        <mxCell id="o2" value="acceptAllocationAndReserve
+db.transaction() lock
+Prevents double-booking" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="408" y="266" width="250" height="96" as="geometry"/></mxCell>
+        <mxCell id="o3" value="Live Aggregate Rollup
+42 Completed (70%)
+12 QC (20%) · 6 Active (10%)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="408" y="400" width="250" height="96" as="geometry"/></mxCell>
+        <mxCell id="ws1" value="Nazaakat Collective
+22 pcs · COMPLETED" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#173F35;strokeColor=#173F35;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="744" y="204" width="268" height="78" as="geometry"/></mxCell>
+        <mxCell id="ws2" value="Amina Zardozi Atelier
+20 pcs · COMPLETED" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#173F35;strokeColor=#173F35;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="744" y="300" width="268" height="78" as="geometry"/></mxCell>
+        <mxCell id="ws3" value="Gomti Heritage Guild
+12 pcs · QUALITY_CHECK" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="744" y="396" width="268" height="78" as="geometry"/></mxCell>
+        <mxCell id="ws4" value="Chowk Fine Mulmul
+6 pcs · IN_PRODUCTION" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#F6E7E2;strokeColor=#A44832;fontColor=#A44832;" vertex="1" parent="1"><mxGeometry x="744" y="492" width="268" height="78" as="geometry"/></mxCell>
+        <mxCell id="exp" value="INV-TNA-2026-1001
+HSN 6206 30 00
+FOB New Delhi (DEL)
+60 QR Passports" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="1094" y="316" width="192" height="120" as="geometry"/></mxCell>
+        <mxCell id="cell_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="318" y="376" as="sourcePoint"/><mxPoint x="408" y="314" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="658" y="314" as="sourcePoint"/><mxPoint x="744" y="243" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="658" y="314" as="sourcePoint"/><mxPoint x="744" y="339" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="658" y="314" as="sourcePoint"/><mxPoint x="744" y="435" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="658" y="314" as="sourcePoint"/><mxPoint x="744" y="531" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1012" y="243" as="sourcePoint"/><mxPoint x="1094" y="376" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1012" y="339" as="sourcePoint"/><mxPoint x="1094" y="376" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1012" y="435" as="sourcePoint"/><mxPoint x="1094" y="376" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1012" y="531" as="sourcePoint"/><mxPoint x="1094" y="376" as="targetPoint"/></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

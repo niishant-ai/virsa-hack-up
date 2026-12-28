@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="640" viewBox="0 0 1360 640">
+<defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64756B"/>
+    </marker>
+    <marker id="arrow-primary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#173F35"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A44832"/>
+    </marker>
+  </defs>
+<style>
+    text { font-family: "Inter", "Manrope", "Helvetica Neue", Arial, sans-serif; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; fill: #A44832; }
+    .title { font-size: 28px; font-weight: 700; fill: #1C2924; letter-spacing: -0.015em; }
+    .subtitle { font-size: 13.5px; fill: #516258; }
+    .lane-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; fill: #173F35; }
+    .node-title { font-size: 13px; font-weight: 700; }
+    .node-sub { font-size: 11px; font-weight: 400; }
+    .edge-label { font-size: 10.5px; font-weight: 600; fill: #1C2924; }
+    .step-txt { font-size: 10px; font-weight: 700; fill: #FFFFFF; }
+  </style>
+<rect width="1360" height="640" fill="#FAF8F2"/>
+<rect x="20" y="20" width="1320" height="600" fill="none" stroke="#BFCAC2" stroke-width="1"/>
+<text x="48" y="54" class="eyebrow">TAANA TECHNICAL ARCHITECTURE · DIAGRAM 11</text>
+<text x="48" y="88" class="title">Server-Side Gemini AI &amp; Deterministic Fallback</text>
+<text x="48" y="112" class="subtitle">Official @google/genai SDK isolated exclusively on the server (src/server/gemini.ts) with strict Zod output validation.</text>
+<line x1="48" y1="128" x2="1312" y2="128" stroke="#BFCAC2" stroke-width="1"/>
+<rect x="48" y="152" width="300" height="420" rx="6" fill="#F3F0E7" stroke="#BFCAC2" stroke-width="1.25" />
+<text x="62" y="174" class="lane-label" fill="#173F35">API ROUTE HANDLERS</text>
+<rect x="378" y="152" width="340" height="420" rx="6" fill="#F3F0E7" stroke="#BFCAC2" stroke-width="1.25" />
+<text x="392" y="174" class="lane-label" fill="#173F35">SRC/SERVER/GEMINI.TS</text>
+<rect x="748" y="152" width="290" height="420" rx="6" fill="#F3F0E7" stroke="#BFCAC2" stroke-width="1.25" />
+<text x="762" y="174" class="lane-label" fill="#173F35">INFERENCE PATH</text>
+<rect x="1068" y="152" width="244" height="420" rx="6" fill="#F3F0E7" stroke="#BFCAC2" stroke-width="1.25" />
+<text x="1082" y="174" class="lane-label" fill="#173F35">SAFE TYPED OUTPUT</text>
+<polyline points="320,250 365,250 365,310 410,310" fill="none" stroke="#64756B" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<polyline points="320,354 410,310" fill="none" stroke="#64756B" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<polyline points="320,458 365,458 365,310 410,310" fill="none" stroke="#64756B" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<polyline points="686,290 778,272" fill="none" stroke="#A44832" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow-accent)"/>
+<rect x="737.9" y="262" width="80.2" height="18" rx="3" fill="#FAF8F2" stroke="#BFCAC2" stroke-width="0.75"/>
+<text x="778" y="275" text-anchor="middle" class="edge-label">Key Present</text>
+<polyline points="686,332 778,442" fill="none" stroke="#173F35" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow-primary)"/>
+<rect x="753.4" y="432" width="49.2" height="18" rx="3" fill="#FAF8F2" stroke="#BFCAC2" stroke-width="0.75"/>
+<text x="778" y="445" text-anchor="middle" class="edge-label">No Key</text>
+<polyline points="893,320 893,352 548,352 548,404" fill="none" stroke="#64756B" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<polyline points="686,452 730,452 730,360 1094,360" fill="none" stroke="#173F35" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow-primary)"/>
+<polyline points="1008,442 1050,442 1050,360 1094,360" fill="none" stroke="#173F35" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow-primary)"/>
+<rect x="76" y="214" width="244" height="72" rx="6" fill="#FFFFFF" stroke="#173F35" stroke-width="1.4" />
+<text x="198" y="247" text-anchor="middle" class="node-title" fill="#1C2924">/api/ai/listing-assist</text>
+<text x="198" y="263" text-anchor="middle" class="node-sub" fill="#516258">generateProductListingDraft</text>
+<rect x="76" y="318" width="244" height="72" rx="6" fill="#FFFFFF" stroke="#173F35" stroke-width="1.4" />
+<text x="198" y="351" text-anchor="middle" class="node-title" fill="#1C2924">/api/ai/wholesale-interpret</text>
+<text x="198" y="367" text-anchor="middle" class="node-sub" fill="#516258">interpretWholesaleRequest</text>
+<rect x="76" y="422" width="244" height="72" rx="6" fill="#FFFFFF" stroke="#173F35" stroke-width="1.4" />
+<text x="198" y="455" text-anchor="middle" class="node-title" fill="#1C2924">/api/ai/translate</text>
+<text x="198" y="471" text-anchor="middle" class="node-sub" fill="#516258">translateArtisanMessage (EN/HI)</text>
+<rect x="410" y="254" width="276" height="112" rx="6" fill="#173F35" stroke="#173F35" stroke-width="1.4" />
+<text x="548" y="293" text-anchor="middle" class="node-title" fill="#FFFFFF">Server-Only Guard</text>
+<text x="548" y="309" text-anchor="middle" class="node-sub" fill="#DDE8DF">Reads GEMINI_API_KEY</text>
+<text x="548" y="323" text-anchor="middle" class="node-sub" fill="#DDE8DF">Reads GEMINI_MODEL</text>
+<text x="548" y="337" text-anchor="middle" class="node-sub" fill="#DDE8DF">Default: gemini-2.5-flash</text>
+<rect x="410" y="404" width="276" height="96" rx="6" fill="#DDE8DF" stroke="#173F35" stroke-width="1.4" />
+<text x="548" y="442" text-anchor="middle" class="node-title" fill="#1C2924">Zod Schema Validation</text>
+<text x="548" y="458" text-anchor="middle" class="node-sub" fill="#516258">Rejects malformed JSON</text>
+<text x="548" y="472" text-anchor="middle" class="node-sub" fill="#516258">Never computes pricing/capacity</text>
+<rect x="778" y="224" width="230" height="96" rx="6" fill="#F6E7E2" stroke="#A44832" stroke-width="1.4" />
+<text x="893" y="262" text-anchor="middle" class="node-title" fill="#A44832">Google Gemini API</text>
+<text x="893" y="278" text-anchor="middle" class="node-sub" fill="#516258">When GEMINI_API_KEY set</text>
+<text x="893" y="292" text-anchor="middle" class="node-sub" fill="#516258">Returns source: 'gemini'</text>
+<rect x="778" y="394" width="230" height="96" rx="6" fill="#DDE8DF" stroke="#173F35" stroke-width="1.4" />
+<text x="893" y="432" text-anchor="middle" class="node-title" fill="#1C2924">Deterministic Fallback</text>
+<text x="893" y="448" text-anchor="middle" class="node-sub" fill="#516258">Zero-credential Demo Mode</text>
+<text x="893" y="462" text-anchor="middle" class="node-sub" fill="#516258">Returns source: 'fallback'</text>
+<rect x="1094" y="300" width="192" height="120" rx="6" fill="#173F35" stroke="#173F35" stroke-width="1.4" />
+<text x="1190" y="343" text-anchor="middle" class="node-title" fill="#FFFFFF">Verified UI Payload</text>
+<text x="1190" y="359" text-anchor="middle" class="node-sub" fill="#DDE8DF">Bilingual draft JSON</text>
+<text x="1190" y="373" text-anchor="middle" class="node-sub" fill="#DDE8DF">Parsed wholesale params</text>
+<text x="1190" y="387" text-anchor="middle" class="node-sub" fill="#DDE8DF">Never leaks API key</text>
+<line x1="48" y1="582" x2="1312" y2="582" stroke="#BFCAC2" stroke-width="1"/>
+<rect x="48" y="592" width="16" height="12" rx="2" fill="#F6E7E2" stroke="#A44832" stroke-width="1.2" />
+<text x="70" y="602" font-size="11" fill="#516258">AI Endpoint / External LLM</text>
+<rect x="263" y="592" width="16" height="12" rx="2" fill="#DDE8DF" stroke="#173F35" stroke-width="1.2" />
+<text x="285" y="602" font-size="11" fill="#516258">Deterministic Validation / Fallback</text>
+<text x="1312" y="602" text-anchor="end" font-size="10.5" fill="#516258">TAANA · Hack Uttar Pradesh 2026 · Team QUAD</text>
+</svg>

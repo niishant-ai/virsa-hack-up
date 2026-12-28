@@ -1,0 +1,7 @@
+flowchart LR
+  R1["/api/ai/listing-assist"] & R2["/api/ai/wholesale-interpret"] & R3["/api/ai/translate"] --> Guard["Server-Only Guard (gemini.ts)"]
+  Guard -->|Key Present| Live["Google Gemini API (gemini-2.5-flash)"]
+  Guard -->|No Key| FB["Deterministic Fallback"]
+  Live --> Zod["Zod Schema Validation"]
+  FB --> Out["Typed JSON Output"]
+  Zod --> Out

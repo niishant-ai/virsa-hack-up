@@ -1,0 +1,7 @@
+flowchart TD
+  W1["Wholesale Request Input"] --> W2["Filter Eligible Workshops"]
+  W2 --> W3["Compute Net Capacity (minus 5-day QC buffer)"]
+  W3 --> W4["Sort by Lowest Price & Split"]
+  W4 --> W5{"Shortfall == 0?"}
+  W5 -->|Yes| W6["Return Feasible Plan"]
+  W5 -->|No| W7["Scan +180 Days & Return Earliest Date"]

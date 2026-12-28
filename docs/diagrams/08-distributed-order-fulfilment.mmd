@@ -1,0 +1,7 @@
+flowchart LR
+  O["Order TNA-2026-1001 (60 pcs)"] --> Tx["Cooperative Reservation Tx"]
+  Tx --> W1["Nazaakat (22 · Completed)"]
+  Tx --> W2["Amina (20 · Completed)"]
+  Tx --> W3["Gomti (12 · QC)"]
+  Tx --> W4["Chowk (6 · Active)"]
+  W1 & W2 & W3 & W4 --> Exp["Consolidated Export Invoice (FOB DEL)"]

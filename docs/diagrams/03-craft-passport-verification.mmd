@@ -1,0 +1,8 @@
+stateDiagram-v2
+  [*] --> SELF_DECLARED
+  SELF_DECLARED --> COOPERATIVE_REVIEWED : Cluster check
+  COOPERATIVE_REVIEWED --> INDEPENDENTLY_VERIFIED : Reviewer audit
+  INDEPENDENTLY_VERIFIED --> UNDER_REVIEW : Suspicious scan
+  UNDER_REVIEW --> INDEPENDENTLY_VERIFIED : Cleared
+  UNDER_REVIEW --> REVOKED : Confirmed discrepancy
+  REVOKED --> [*]

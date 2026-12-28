@@ -74,29 +74,56 @@
 
 ---
 
-## Architecture & System Diagrams
+## Enterprise Architecture & System Diagrams (3840px PNG · SVG · Mermaid · draw.io)
 
-### 1. Deterministic Wholesale Allocation Algorithm
-![Deterministic Wholesale Allocation Flow](docs/diagrams/05-wholesale-allocation-flow.png)
+Every diagram reflects the **actual implemented TAANA codebase** (zero invented services; dashed terracotta boundaries mark future/planned integrations). Each diagram is provided in four formats inside [`docs/diagrams/`](docs/diagrams/): **3840px PNG**, **vector SVG**, **validated Mermaid (`.mmd`)**, and **editable draw.io XML (`.drawio`)**.
 
-### 2. Full-Stack System Architecture
-![System Architecture](docs/diagrams/01-system-architecture.png)
+### 01 — System Architecture
+![01 System Architecture](docs/diagrams/01-system-architecture.png)
+[`mmd`](docs/diagrams/01-system-architecture.mmd) · [`drawio`](docs/diagrams/01-system-architecture.drawio) · [`svg`](docs/diagrams/01-system-architecture.svg)
 
-### 3. Craft Passport Provenance Pipeline
-![Craft Passport Provenance](docs/diagrams/03-craft-passport-provenance.png)
+### 02 — Entity Relationship Diagram (33 Tables)
+![02 Entity Relationship Diagram](docs/diagrams/02-entity-relationship-diagram.png)
+[`mmd`](docs/diagrams/02-entity-relationship-diagram.mmd) · [`drawio`](docs/diagrams/02-entity-relationship-diagram.drawio) · [`svg`](docs/diagrams/02-entity-relationship-diagram.svg)
 
-### 4. 33-Table PostgreSQL ER Diagram
-![Database ER Diagram](docs/diagrams/02-database-er-diagram.png)
+### 03 — Craft Passport Verification & Trust States
+![03 Craft Passport Verification](docs/diagrams/03-craft-passport-verification.png)
+[`mmd`](docs/diagrams/03-craft-passport-verification.mmd) · [`drawio`](docs/diagrams/03-craft-passport-verification.drawio) · [`svg`](docs/diagrams/03-craft-passport-verification.svg)
 
-### 5. 12-Stage Order Lifecycle State Machine
-![Order Lifecycle State Machine](docs/diagrams/06-order-lifecycle-state-machine.png)
+### 04 — QR Provenance Verification Sequence
+![04 QR Provenance Sequence](docs/diagrams/04-qr-provenance-sequence.png)
+[`mmd`](docs/diagrams/04-qr-provenance-sequence.mmd) · [`drawio`](docs/diagrams/04-qr-provenance-sequence.drawio) · [`svg`](docs/diagrams/04-qr-provenance-sequence.svg)
 
-### 6. Server-Side Gemini AI & Fallback Architecture
-![Gemini AI Architecture](docs/diagrams/09-gemini-ai-architecture.png)
+### 07 — Deterministic Capacity Allocation Algorithm
+![07 Capacity Allocation Algorithm](docs/diagrams/07-capacity-allocation-algorithm.png)
+[`mmd`](docs/diagrams/07-capacity-allocation-algorithm.mmd) · [`drawio`](docs/diagrams/07-capacity-allocation-algorithm.drawio) · [`svg`](docs/diagrams/07-capacity-allocation-algorithm.svg)
 
-> Additional diagrams in [`docs/diagrams/`](docs/diagrams/): [Trust State Model](docs/diagrams/04-trust-state-model.png) · [Multi-Workshop Fulfilment](docs/diagrams/07-multi-workshop-fulfilment.png) · [Artisan Low-Literacy Journey](docs/diagrams/08-artisan-low-literacy-journey.png) · [RBAC & PII Privacy](docs/diagrams/10-rbac-security-privacy.png) · [Capacity Reservation Sequence](docs/diagrams/11-capacity-reservation-sequence.png) · [CI/CD Deployment Pipeline](docs/diagrams/12-deployment-ci-pipeline.png)
+### 08 — Distributed Multi-Workshop Fulfilment (`TNA-2026-1001`)
+![08 Distributed Order Fulfilment](docs/diagrams/08-distributed-order-fulfilment.png)
+[`mmd`](docs/diagrams/08-distributed-order-fulfilment.mmd) · [`drawio`](docs/diagrams/08-distributed-order-fulfilment.drawio) · [`svg`](docs/diagrams/08-distributed-order-fulfilment.svg)
 
----
+### 10 — 12-Stage Role-Governed Order State Machine
+![10 Order State Machine](docs/diagrams/10-order-state-machine.png)
+[`mmd`](docs/diagrams/10-order-state-machine.mmd) · [`drawio`](docs/diagrams/10-order-state-machine.drawio) · [`svg`](docs/diagrams/10-order-state-machine.svg)
+
+### 11 — Server-Side Gemini AI & Deterministic Fallback
+![11 Gemini AI Integration](docs/diagrams/11-gemini-ai-integration.png)
+[`mmd`](docs/diagrams/11-gemini-ai-integration.mmd) · [`drawio`](docs/diagrams/11-gemini-ai-integration.drawio) · [`svg`](docs/diagrams/11-gemini-ai-integration.svg)
+
+### 12 — CI/CD & Dual-Mode Deployment Architecture
+![12 Deployment Architecture](docs/diagrams/12-deployment-architecture.png)
+[`mmd`](docs/diagrams/12-deployment-architecture.mmd) · [`drawio`](docs/diagrams/12-deployment-architecture.drawio) · [`svg`](docs/diagrams/12-deployment-architecture.svg)
+
+### 13 — Data Privacy, RBAC Matrix & Public PII Isolation
+![13 Data Privacy and Access Control](docs/diagrams/13-data-privacy-and-access-control.png)
+[`mmd`](docs/diagrams/13-data-privacy-and-access-control.mmd) · [`drawio`](docs/diagrams/13-data-privacy-and-access-control.drawio) · [`svg`](docs/diagrams/13-data-privacy-and-access-control.svg)
+
+| Additional Process Diagrams | Formats |
+| :--- | :--- |
+| **05 — Artisan Onboarding** | [`png`](docs/diagrams/05-artisan-onboarding.png) · [`svg`](docs/diagrams/05-artisan-onboarding.svg) · [`mmd`](docs/diagrams/05-artisan-onboarding.mmd) · [`drawio`](docs/diagrams/05-artisan-onboarding.drawio) |
+| **06 — Buyer Journey** | [`png`](docs/diagrams/06-buyer-journey.png) · [`svg`](docs/diagrams/06-buyer-journey.svg) · [`mmd`](docs/diagrams/06-buyer-journey.mmd) · [`drawio`](docs/diagrams/06-buyer-journey.drawio) |
+| **09 — Production Lifecycle** | [`png`](docs/diagrams/09-production-lifecycle.png) · [`svg`](docs/diagrams/09-production-lifecycle.svg) · [`mmd`](docs/diagrams/09-production-lifecycle.mmd) · [`drawio`](docs/diagrams/09-production-lifecycle.drawio) |
+
 
 ## Verified UP ODOP Districts
 
@@ -143,7 +170,7 @@ Open `http://localhost:3000` (or `/demo` for one-click role switching). All seed
 
 **Key Passport IDs**: `LKO-CHK-2026-0042` (`INDEPENDENTLY_VERIFIED`), `LKO-CHK-2026-0099` (`REVOKED`), `LKO-CHK-2026-0050` (`UNDER_REVIEW`), `LKO-CHK-2026-0046` (`SELF_DECLARED`).
 
-**Deploy Full-Stack**: Import `niishant-ai/taana-hack-up` into **Vercel**, attach a free **Neon** PostgreSQL database (`DATABASE_URL`), add `AUTH_SECRET` and `PROVENANCE_HMAC_SECRET`, and run `DATABASE_URL="<url>" npm run db:seed` once.
+**Deploy Full-Stack**: Import `niishant-ai/taana-hack-up` into **Vercel**, attach a free **Neon** PostgreSQL database (`DATABASE_URL`), add `AUTH_SECRET` and `PROVENANCE_SIGNING_SECRET`, and run `DATABASE_URL="<url>" npm run db:seed` once.
 
 ---
 

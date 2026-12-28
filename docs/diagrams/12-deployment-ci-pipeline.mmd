@@ -1,6 +1,0 @@
-flowchart LR
-  DEV["Developer Commit (main)"] --> CI["GitHub Actions CI<br/>npm ci -> typecheck -> lint -> vitest -> next build"]
-  CI --> VERCEL["Vercel Production Deployment"]
-  VERCEL --> NEON["Neon Serverless PostgreSQL<br/>(Connected Mode via DATABASE_URL)"]
-  VERCEL --> GEM["Google Gemini API<br/>(Server-Only GEMINI_API_KEY)"]
-  DEV --> DEMO["Zero-Credential Local Demo Mode<br/>Embedded PGlite + Deterministic AI Fallback"]

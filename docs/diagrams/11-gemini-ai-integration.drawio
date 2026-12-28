@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-28T00:00:00.000Z" agent="TAANA" version="24.0.0">
+  <diagram id="taana_11-gemini-ai-integration" name="11-gemini-ai-integration">
+    <mxGraphModel dx="1360" dy="640" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="640" background="#FAF8F2">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="cell_2" value="API Route Handlers" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="48" y="152" width="300" height="420" as="geometry"/></mxCell>
+        <mxCell id="cell_3" value="src/server/gemini.ts" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="378" y="152" width="340" height="420" as="geometry"/></mxCell>
+        <mxCell id="cell_4" value="Inference Path" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="748" y="152" width="290" height="420" as="geometry"/></mxCell>
+        <mxCell id="cell_5" value="Safe Typed Output" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="1068" y="152" width="244" height="420" as="geometry"/></mxCell>
+        <mxCell id="g1" value="/api/ai/listing-assist
+generateProductListingDraft" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="76" y="214" width="244" height="72" as="geometry"/></mxCell>
+        <mxCell id="g2" value="/api/ai/wholesale-interpret
+interpretWholesaleRequest" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="76" y="318" width="244" height="72" as="geometry"/></mxCell>
+        <mxCell id="g3" value="/api/ai/translate
+translateArtisanMessage (EN/HI)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="76" y="422" width="244" height="72" as="geometry"/></mxCell>
+        <mxCell id="gs" value="Server-Only Guard
+Reads GEMINI_API_KEY
+Reads GEMINI_MODEL
+Default: gemini-2.5-flash" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#173F35;strokeColor=#173F35;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="410" y="254" width="276" height="112" as="geometry"/></mxCell>
+        <mxCell id="gz" value="Zod Schema Validation
+Rejects malformed JSON
+Never computes pricing/capacity" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="410" y="404" width="276" height="96" as="geometry"/></mxCell>
+        <mxCell id="glive" value="Google Gemini API
+When GEMINI_API_KEY set
+Returns source: 'gemini'" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#F6E7E2;strokeColor=#A44832;fontColor=#A44832;" vertex="1" parent="1"><mxGeometry x="778" y="224" width="230" height="96" as="geometry"/></mxCell>
+        <mxCell id="gfb" value="Deterministic Fallback
+Zero-credential Demo Mode
+Returns source: 'fallback'" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="778" y="394" width="230" height="96" as="geometry"/></mxCell>
+        <mxCell id="gout" value="Verified UI Payload
+Bilingual draft JSON
+Parsed wholesale params
+Never leaks API key" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#173F35;strokeColor=#173F35;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="1094" y="300" width="192" height="120" as="geometry"/></mxCell>
+        <mxCell id="cell_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="320" y="250" as="sourcePoint"/><mxPoint x="410" y="310" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="320" y="354" as="sourcePoint"/><mxPoint x="410" y="310" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="320" y="458" as="sourcePoint"/><mxPoint x="410" y="310" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_9" value="Key Present" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A44832;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="686" y="290" as="sourcePoint"/><mxPoint x="778" y="272" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_10" value="No Key" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="686" y="332" as="sourcePoint"/><mxPoint x="778" y="442" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="893" y="320" as="sourcePoint"/><mxPoint x="548" y="404" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="686" y="452" as="sourcePoint"/><mxPoint x="1094" y="360" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1008" y="442" as="sourcePoint"/><mxPoint x="1094" y="360" as="targetPoint"/></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

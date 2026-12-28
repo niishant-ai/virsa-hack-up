@@ -1,0 +1,16 @@
+erDiagram
+  users ||--o{ workshop_members : joins
+  workshops ||--o{ workshop_members : has
+  districts ||--o{ crafts : defines
+  districts ||--o{ workshops : hosts
+  workshops ||--o{ products : produces
+  products ||--o{ product_instances : tracks
+  product_instances ||--|| craft_passports : issues
+  craft_passports ||--o{ provenance_events : chains
+  craft_passports ||--o{ verification_requests : audited_by
+  craft_passports ||--o{ qr_scan_events : scanned
+  workshops ||--o{ workshop_capacity : tracks
+  users ||--o{ wholesale_requests : submits
+  wholesale_requests ||--o{ quotes : generates
+  orders ||--o{ order_allocations : splits
+  order_allocations ||--o{ capacity_reservations : locks

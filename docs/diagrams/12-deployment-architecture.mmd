@@ -1,0 +1,7 @@
+flowchart LR
+  Repo["GitHub Repo (main / gh-pages)"] --> CI["GitHub Actions CI (typecheck, lint, test, build)"]
+  CI --> Vercel["Vercel (bom1) — Full-Stack Next.js"]
+  Repo --> GHP["GitHub Pages — Static Interactive Preview"]
+  Vercel --> Neon[("Neon Serverless PostgreSQL")]
+  Vercel -.-> PGlite[("Local PGlite Demo Mode")]
+  Vercel -.-> R2["Managed Object Storage (Future)"]

@@ -1,0 +1,6 @@
+flowchart LR
+  Cookie["taana_session (HS256 JWT)"] --> Role["requireRole() -> 401/403"]
+  Role --> Ws["requireWorkshopAccess()"]
+  Ws --> Matrix["5-Role Matrix (BUYER / ARTISAN / COOP / REVIEWER / ADMIN)"]
+  Matrix --> Pub["Public /passport/[id]: Workshop & Chain Only"]
+  Matrix -.->|Stripped| Priv["Blocked: Phone, Address, Secrets, Margins"]

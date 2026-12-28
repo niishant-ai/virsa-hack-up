@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-28T00:00:00.000Z" agent="TAANA" version="24.0.0">
+  <diagram id="taana_09-production-lifecycle" name="09-production-lifecycle">
+    <mxGraphModel dx="1360" dy="540" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="540" background="#FAF8F2">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="cell_2" value="Logged Provenance Events (SHA-256 Hash Chained)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="48" y="152" width="1264" height="330" as="geometry"/></mxCell>
+        <mxCell id="p1" value="Fabric Sourcing
+Cotton mulmul logged
+Workshop batch ref" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="76" y="266" width="176" height="100" as="geometry"/></mxCell>
+        <mxCell id="p2" value="Chhapai Printing
+Washable block motifs
+Chowk printer unit" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="284" y="266" width="176" height="100" as="geometry"/></mxCell>
+        <mxCell id="p3" value="Hand Embroidery
+Bakhiya, Phanda, Jaali
+Maker attributed" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="492" y="266" width="176" height="100" as="geometry"/></mxCell>
+        <mxCell id="p4" value="Wash &amp; Finishing
+Starch, press &amp; trim
+5-day buffer stage" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="700" y="266" width="176" height="100" as="geometry"/></mxCell>
+        <mxCell id="p5" value="Quality Check
+Cooperative audit
+Reviewer sign-off" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="908" y="266" width="176" height="100" as="geometry"/></mxCell>
+        <mxCell id="p6" value="QR Tag &amp; Pack
+LKO-CHK-2026-xxxx
+Ready for dispatch" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#173F35;strokeColor=#173F35;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="1116" y="266" width="176" height="100" as="geometry"/></mxCell>
+        <mxCell id="cell_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="252" y="316" as="sourcePoint"/><mxPoint x="284" y="316" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="460" y="316" as="sourcePoint"/><mxPoint x="492" y="316" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="668" y="316" as="sourcePoint"/><mxPoint x="700" y="316" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="876" y="316" as="sourcePoint"/><mxPoint x="908" y="316" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1084" y="316" as="sourcePoint"/><mxPoint x="1116" y="316" as="targetPoint"/></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

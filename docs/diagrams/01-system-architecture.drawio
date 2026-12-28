@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-28T00:00:00.000Z" agent="TAANA" version="24.0.0">
+  <diagram id="taana_01-system-architecture" name="01-system-architecture">
+    <mxGraphModel dx="1440" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="860" background="#FAF8F2">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="cell_2" value="User Roles (5 RBAC)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="48" y="152" width="220" height="630" as="geometry"/></mxCell>
+        <mxCell id="cell_3" value="Next.js 14 App Router" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="296" y="152" width="300" height="630" as="geometry"/></mxCell>
+        <mxCell id="cell_4" value="Application Services &amp; Engines" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="624" y="152" width="340" height="630" as="geometry"/></mxCell>
+        <mxCell id="cell_5" value="Persistence &amp; AI (Implemented)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#F3F0E7;strokeColor=#BFCAC2;fontColor=#173F35;" vertex="1" parent="1"><mxGeometry x="992" y="152" width="400" height="360" as="geometry"/></mxCell>
+        <mxCell id="cell_6" value="External / Future Integrations" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fillColor=#FAF8F2;strokeColor=#A44832;fontColor=#A44832;dashed=1;" vertex="1" parent="1"><mxGeometry x="992" y="534" width="400" height="248" as="geometry"/></mxCell>
+        <mxCell id="buyer" value="Buyer
+Domestic &amp; Export
+/buyer · /wholesale" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="72" y="204" width="172" height="72" as="geometry"/></mxCell>
+        <mxCell id="artisan" value="Artisan
+EN / हिन्दी Mobile
+/artisan/*" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="72" y="306" width="172" height="72" as="geometry"/></mxCell>
+        <mxCell id="coop" value="Cooperative
+Cluster Manager
+/cooperative/*" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="72" y="408" width="172" height="72" as="geometry"/></mxCell>
+        <mxCell id="reviewer" value="Reviewer
+Craft Auditor
+/admin/verifications" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="72" y="510" width="172" height="72" as="geometry"/></mxCell>
+        <mxCell id="admin" value="Administrator
+Internal Oversight
+/admin/* (no /demo)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="72" y="612" width="172" height="72" as="geometry"/></mxCell>
+        <mxCell id="pages" value="Next.js App Router UI
+52 Compiled Routes
+Public + 4 Workspaces
+EN / हिन्दी Cookie Locale" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#173F35;strokeColor=#173F35;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="324" y="204" width="244" height="112" as="geometry"/></mxCell>
+        <mxCell id="api" value="Route Handlers (/api/*)
+21 REST Endpoints
+Zod Input Validation
+Public QR &amp; Passport APIs" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#173F35;strokeColor=#173F35;fontColor=#FFFFFF;" vertex="1" parent="1"><mxGeometry x="324" y="354" width="244" height="132" as="geometry"/></mxCell>
+        <mxCell id="auth" value="Authentication (auth.ts)
+HS256 JWT (jose) · 7d Cookie
+bcryptjs (10 rounds)
+requireRole · requireWorkshopAccess" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="324" y="526" width="244" height="116" as="geometry"/></mxCell>
+        <mxCell id="qr" value="QR Label Generator
+PNG &amp; SVG Dynamic Output
+/api/passports/[id]/qr" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="324" y="676" width="244" height="80" as="geometry"/></mxCell>
+        <mxCell id="alloc" value="Capacity Allocation Engine
+allocation-engine.ts (pure TS)
+capacity-service.ts (DB tx)
+5-Day QC Buffer · Shortfall Date" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="652" y="204" width="284" height="98" as="geometry"/></mxCell>
+        <mxCell id="passport" value="Craft Passport Service
+provenance.ts (Node crypto)
+SHA-256 Chain + HMAC-SHA256
+Strict Public PII Stripping" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="652" y="332" width="284" height="98" as="geometry"/></mxCell>
+        <mxCell id="order" value="Order State Machine
+order-state-machine.ts
+12 States · Role-Guarded
+60-pc Multi-Workshop Split" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="652" y="460" width="284" height="96" as="geometry"/></mxCell>
+        <mxCell id="geminiSvc" value="Gemini Service (gemini.ts)
+@google/genai Server-Only SDK
+GEMINI_MODEL (gemini-2.5-flash)
+Deterministic Offline Fallback" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#F6E7E2;strokeColor=#A44832;fontColor=#A44832;" vertex="1" parent="1"><mxGeometry x="652" y="586" width="284" height="110" as="geometry"/></mxCell>
+        <mxCell id="db" value="Neon PostgreSQL (Connected)
+drizzle-orm/neon-http · 33 Tables
+Local Demo Mode: Embedded PGlite" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#DDE8DF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="1020" y="204" width="344" height="100" as="geometry"/></mxCell>
+        <mxCell id="geminiExt" value="Google Gemini API
+Optional via GEMINI_API_KEY" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="1020" y="332" width="344" height="74" as="geometry"/></mxCell>
+        <mxCell id="localStore" value="Local Static / Upload Assets
+public/images/ &amp; public/uploads/" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FFFFFF;strokeColor=#173F35;fontColor=#1C2924;" vertex="1" parent="1"><mxGeometry x="1020" y="428" width="344" height="64" as="geometry"/></mxCell>
+        <mxCell id="cloudStore" value="Cloud Object Storage
+R2 / S3 / Blob (Future)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FAF8F2;strokeColor=#A44832;fontColor=#A44832;dashed=1;" vertex="1" parent="1"><mxGeometry x="1020" y="580" width="164" height="76" as="geometry"/></mxCell>
+        <mxCell id="pay" value="Payment Gateway
+Razorpay / Stripe (Future)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FAF8F2;strokeColor=#A44832;fontColor=#A44832;dashed=1;" vertex="1" parent="1"><mxGeometry x="1200" y="580" width="164" height="76" as="geometry"/></mxCell>
+        <mxCell id="ship" value="Shipping / Customs API
+Live Tracking (Future)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FAF8F2;strokeColor=#A44832;fontColor=#A44832;dashed=1;" vertex="1" parent="1"><mxGeometry x="1020" y="676" width="164" height="76" as="geometry"/></mxCell>
+        <mxCell id="email" value="SMS / WhatsApp / Mail
+Artisan Alerts (Future)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#FAF8F2;strokeColor=#A44832;fontColor=#A44832;dashed=1;" vertex="1" parent="1"><mxGeometry x="1200" y="676" width="164" height="76" as="geometry"/></mxCell>
+        <mxCell id="cell_7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="244" y="240" as="sourcePoint"/><mxPoint x="324" y="240" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="244" y="342" as="sourcePoint"/><mxPoint x="324" y="260" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="244" y="444" as="sourcePoint"/><mxPoint x="324" y="420" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="244" y="546" as="sourcePoint"/><mxPoint x="324" y="440" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="244" y="648" as="sourcePoint"/><mxPoint x="324" y="584" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="446" y="316" as="sourcePoint"/><mxPoint x="446" y="354" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="446" y="486" as="sourcePoint"/><mxPoint x="446" y="526" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="568" y="385" as="sourcePoint"/><mxPoint x="652" y="253" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="568" y="410" as="sourcePoint"/><mxPoint x="652" y="381" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="568" y="435" as="sourcePoint"/><mxPoint x="652" y="508" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A44832;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="568" y="460" as="sourcePoint"/><mxPoint x="652" y="641" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="446" y="642" as="sourcePoint"/><mxPoint x="446" y="676" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_19" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#173F35;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="936" y="253" as="sourcePoint"/><mxPoint x="1020" y="253" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="936" y="381" as="sourcePoint"/><mxPoint x="1020" y="270" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="936" y="508" as="sourcePoint"/><mxPoint x="1020" y="286" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A44832;fontColor=#1C2924;fontSize=10;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="936" y="641" as="sourcePoint"/><mxPoint x="1020" y="369" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64756B;fontColor=#1C2924;fontSize=10;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="936" y="405" as="sourcePoint"/><mxPoint x="1020" y="460" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="cell_24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#A44832;fontColor=#1C2924;fontSize=10;dashed=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="936" y="530" as="sourcePoint"/><mxPoint x="1020" y="618" as="targetPoint"/></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,15 @@
+sequenceDiagram
+  actor Buyer
+  participant UI as /verify UI
+  participant API as /api/passports/[publicId]
+  participant Crypto as provenance.ts
+  participant DB as PostgreSQL
+  Buyer->>UI: Scan QR or enter ID
+  UI->>API: GET /api/passports/{publicId}
+  API->>DB: Fetch passport & provenance_events
+  DB-->>API: Ordered events
+  API->>Crypto: verifyProvenanceChain()
+  Crypto-->>API: intact, verifiedEvents, HMAC status
+  API->>DB: INSERT qr_scan_events
+  API-->>UI: Public payload (PII stripped)
+  UI-->>Buyer: Trust badge & timeline

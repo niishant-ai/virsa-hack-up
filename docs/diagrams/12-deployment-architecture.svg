@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="640" viewBox="0 0 1360 640">
+<defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64756B"/>
+    </marker>
+    <marker id="arrow-primary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#173F35"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A44832"/>
+    </marker>
+  </defs>
+<style>
+    text { font-family: "Inter", "Manrope", "Helvetica Neue", Arial, sans-serif; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; fill: #A44832; }
+    .title { font-size: 28px; font-weight: 700; fill: #1C2924; letter-spacing: -0.015em; }
+    .subtitle { font-size: 13.5px; fill: #516258; }
+    .lane-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; fill: #173F35; }
+    .node-title { font-size: 13px; font-weight: 700; }
+    .node-sub { font-size: 11px; font-weight: 400; }
+    .edge-label { font-size: 10.5px; font-weight: 600; fill: #1C2924; }
+    .step-txt { font-size: 10px; font-weight: 700; fill: #FFFFFF; }
+  </style>
+<rect width="1360" height="640" fill="#FAF8F2"/>
+<rect x="20" y="20" width="1320" height="600" fill="none" stroke="#BFCAC2" stroke-width="1"/>
+<text x="48" y="54" class="eyebrow">TAANA TECHNICAL ARCHITECTURE · DIAGRAM 12</text>
+<text x="48" y="88" class="title">CI/CD &amp; Dual-Mode Deployment Architecture</text>
+<text x="48" y="112" class="subtitle">Verified GitHub Actions pipeline (.github/workflows/ci.yml), Vercel region bom1 deployment, GitHub Pages static preview, and Neon/PGlite modes.</text>
+<line x1="48" y1="128" x2="1312" y2="128" stroke="#BFCAC2" stroke-width="1"/>
+<rect x="48" y="152" width="340" height="420" rx="6" fill="#F3F0E7" stroke="#BFCAC2" stroke-width="1.25" />
+<text x="62" y="174" class="lane-label" fill="#173F35">GITHUB REPOSITORY &amp; CI</text>
+<rect x="418" y="152" width="410" height="420" rx="6" fill="#F3F0E7" stroke="#BFCAC2" stroke-width="1.25" />
+<text x="432" y="174" class="lane-label" fill="#173F35">ACTIVE DEPLOYMENT TARGETS</text>
+<rect x="858" y="152" width="454" height="420" rx="6" fill="#F3F0E7" stroke="#BFCAC2" stroke-width="1.25" />
+<text x="872" y="174" class="lane-label" fill="#173F35">RUNTIME DATA &amp; FUTURE BACKING SERVICES</text>
+<polyline points="218,300 218,330" fill="none" stroke="#173F35" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow-primary)"/>
+<polyline points="360,415 404,415 404,281 448,281" fill="none" stroke="#173F35" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow-primary)"/>
+<rect x="376.3" y="271" width="55.4" height="18" rx="3" fill="#FAF8F2" stroke="#BFCAC2" stroke-width="0.75"/>
+<text x="404" y="284" text-anchor="middle" class="edge-label">CI Pass</text>
+<polyline points="360,257 404,257 404,444 448,444" fill="none" stroke="#64756B" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow)"/>
+<polyline points="798,260 888,260" fill="none" stroke="#173F35" stroke-width="1.6" stroke-linejoin="round"  marker-end="url(#arrow-primary)"/>
+<polyline points="798,300 842,300 842,365 888,365" fill="none" stroke="#64756B" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<polyline points="798,330 826,330 826,467 888,467" fill="none" stroke="#A44832" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow-accent)"/>
+<rect x="76" y="214" width="284" height="86" rx="6" fill="#FFFFFF" stroke="#173F35" stroke-width="1.4" />
+<text x="218" y="254" text-anchor="middle" class="node-title" fill="#1C2924">niishant-ai/taana-hack-up</text>
+<text x="218" y="270" text-anchor="middle" class="node-sub" fill="#516258">main (Next.js App) · gh-pages (Preview)</text>
+<rect x="76" y="330" width="284" height="170" rx="6" fill="#DDE8DF" stroke="#173F35" stroke-width="1.4" />
+<text x="218" y="384" text-anchor="middle" class="node-title" fill="#1C2924">GitHub Actions CI (Node 20)</text>
+<text x="218" y="400" text-anchor="middle" class="node-sub" fill="#516258">1. npm ci</text>
+<text x="218" y="414" text-anchor="middle" class="node-sub" fill="#516258">2. npm run typecheck (0 errors)</text>
+<text x="218" y="428" text-anchor="middle" class="node-sub" fill="#516258">3. npm run lint (0 errors)</text>
+<text x="218" y="442" text-anchor="middle" class="node-sub" fill="#516258">4. npm test (20/20 Vitest)</text>
+<text x="218" y="456" text-anchor="middle" class="node-sub" fill="#516258">5. npm run build (52/52 routes)</text>
+<rect x="448" y="214" width="350" height="134" rx="6" fill="#173F35" stroke="#173F35" stroke-width="1.4" />
+<text x="623" y="264" text-anchor="middle" class="node-title" fill="#FFFFFF">Vercel (vercel.json · bom1)</text>
+<text x="623" y="280" text-anchor="middle" class="node-sub" fill="#DDE8DF">Full-Stack Next.js 14 Runtime</text>
+<text x="623" y="294" text-anchor="middle" class="node-sub" fill="#DDE8DF">Server Actions + 21 API Routes</text>
+<text x="623" y="308" text-anchor="middle" class="node-sub" fill="#DDE8DF">Mumbai Edge/Region (bom1)</text>
+<rect x="448" y="388" width="350" height="112" rx="6" fill="#DDE8DF" stroke="#173F35" stroke-width="1.4" />
+<text x="623" y="427" text-anchor="middle" class="node-title" fill="#1C2924">GitHub Pages (gh-pages branch)</text>
+<text x="623" y="443" text-anchor="middle" class="node-sub" fill="#516258">Static Interactive Showcase</text>
+<text x="623" y="457" text-anchor="middle" class="node-sub" fill="#516258">niishant-ai.github.io/taana-hack-up</text>
+<text x="623" y="471" text-anchor="middle" class="node-sub" fill="#516258">No server / no secrets required</text>
+<rect x="888" y="214" width="394" height="92" rx="6" fill="#DDE8DF" stroke="#173F35" stroke-width="1.4" />
+<text x="1085" y="250" text-anchor="middle" class="node-title" fill="#1C2924">Neon Serverless PostgreSQL</text>
+<text x="1085" y="266" text-anchor="middle" class="node-sub" fill="#516258">Connected Mode via DATABASE_URL</text>
+<text x="1085" y="280" text-anchor="middle" class="node-sub" fill="#516258">drizzle-orm/neon-http</text>
+<rect x="888" y="326" width="394" height="78" rx="6" fill="#FFFFFF" stroke="#173F35" stroke-width="1.4" />
+<text x="1085" y="362" text-anchor="middle" class="node-title" fill="#1C2924">Local Embedded PGlite</text>
+<text x="1085" y="378" text-anchor="middle" class="node-sub" fill="#516258">Zero-credential Demo Mode (.taana-demo-pg)</text>
+<rect x="888" y="428" width="394" height="78" rx="6" fill="#FAF8F2" stroke="#A44832" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="1085" y="464" text-anchor="middle" class="node-title" fill="#A44832">Managed CDN / R2 Storage &amp; Observability</text>
+<text x="1085" y="480" text-anchor="middle" class="node-sub" fill="#516258">Future production hardening</text>
+<line x1="48" y1="582" x2="1312" y2="582" stroke="#BFCAC2" stroke-width="1"/>
+<rect x="48" y="592" width="16" height="12" rx="2" fill="#173F35" stroke="#173F35" stroke-width="1.2" />
+<text x="70" y="602" font-size="11" fill="#516258">Production Target</text>
+<rect x="204.5" y="592" width="16" height="12" rx="2" fill="#FAF8F2" stroke="#A44832" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="226.5" y="602" font-size="11" fill="#516258">Planned / Future Infra</text>
+<text x="1312" y="602" text-anchor="end" font-size="10.5" fill="#516258">TAANA · Hack Uttar Pradesh 2026 · Team QUAD</text>
+</svg>
