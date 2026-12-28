@@ -415,3 +415,7 @@ html[lang="hi"] body {
     animation: none !important;
   }
 }
+
+/* Hero kinetic line mask */
+.virsa-ln { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.virsa-ln span { display: inline-block; }

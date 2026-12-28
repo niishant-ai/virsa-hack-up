@@ -4,6 +4,9 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Sparkles, QrCode, ExternalLink, Loader2 } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
 
 export interface HomeProductItem {
   id: string;
@@ -58,6 +61,11 @@ const WORKSHOPS_PLANNER = [
   { name: "Amina Zardozi & Chikan Atelier", weeklyCap: 8, unitPrice: 2200 },
   { name: "Gomti Heritage Handwork Guild", weeklyCap: 6, unitPrice: 2300 },
   { name: "Chowk Fine Mulmul Artisans", weeklyCap: 4, unitPrice: 2450 },
+];
+
+const QUICK_AI_PROMPTS = [
+  "90 Lucknow chikankari kurtas in 35 days under ₹2350",
+  "120 pure silk stoles in 45 days under ₹2500",
 ];
 
 const COLLAGE_COL_1 = [
@@ -140,8 +148,10 @@ export function VirsaHomeExperience({
   totalProductCount,
 }: VirsaHomeExperienceProps) {
   const router = useRouter();
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const threadRef = useRef<SVGSVGElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
+  const statusDispRef = useRef<HTMLDivElement | null>(null);
 
   // Live Craft Passport verifier state
   const [passportInput, setPassportInput] = useState("LKO-CHK-2026-0042");
@@ -157,7 +167,7 @@ export function VirsaHomeExperience({
     source: "live",
   });
 
-  // Wholesale capacity planner sliders + Gemini AI brief
+  // Wholesale capacity planner sliders + direct editable values + Gemini AI brief
   const [qty, setQty] = useState(60);
   const [days, setDays] = useState(30);
   const [maxPrice, setMaxPrice] = useState(2500);
@@ -168,8 +178,16 @@ export function VirsaHomeExperience({
   // Live role switcher state
   const [launchingRole, setLaunchingRole] = useState<string | null>(null);
 
-  // Golden scroll-progress stitched thread on wide screens
+  const manifestoText =
+    locale === "hi"
+      ? "हर कृति का एक निर्माता है। विरासत नाम, कारखाना और इतिहास को पहली सिलाई से आपके द्वार तक साथ रखती है।"
+      : "Every piece has a maker. VIRSA keeps the name, the workshop and the history together, from the first stitch to your door.";
+  const manifestoWords = manifestoText.split(" ");
+
+  // GSAP + ScrollTrigger + Lenis smooth scroll & kinetic editorial animations (matching GitHub Pages)
   useEffect(() => {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     function updateThread() {
       if (!threadRef.current) return;
       const maxScroll = Math.max(1, document.body.scrollHeight - window.innerHeight);
@@ -178,8 +196,180 @@ export function VirsaHomeExperience({
     }
     updateThread();
     window.addEventListener("scroll", updateThread, { passive: true });
-    return () => window.removeEventListener("scroll", updateThread);
-  }, []);
+
+    if (prefersReduced || !rootRef.current) {
+      return () => window.removeEventListener("scroll", updateThread);
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Smooth Lenis scroll synced to GSAP ticker
+    const lenis = new Lenis({
+      duration: 1.1,
+      smoothWheel: true,
+    });
+    lenis.on("scroll", () => {
+      ScrollTrigger.update();
+      updateThread();
+    });
+    const rafFn = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(rafFn);
+    gsap.ticker.lagSmoothing(0);
+
+    const ctx = gsap.context(() => {
+      // 1. Hero headline kinetic line reveal
+      gsap.from(".virsa-ln span", {
+        yPercent: 115,
+        rotate: 3,
+        duration: 1.25,
+        stagger: 0.14,
+        ease: "expo.out",
+      });
+
+      // 2. Hero subcopy & buttons rise
+      gsap.from(".virsa-hero-fade", {
+        y: 24,
+        opacity: 0,
+        delay: 0.42,
+        duration: 0.95,
+        stagger: 0.1,
+        ease: "expo.out",
+      });
+
+      // 3. Expanding hero photo arch clip-path & image parallax
+      gsap.fromTo(
+        ".virsa-expand",
+        { clipPath: "inset(0% 10% 6% 10% round 160px)" },
+        {
+          clipPath: "inset(0% 0% 0% 0% round 28px)",
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".virsa-expand",
+            start: "top 80%",
+            end: "top 15%",
+            scrub: true,
+          },
+        }
+      );
+      gsap.fromTo(
+        ".virsa-expand img",
+        { yPercent: -10, scale: 1.08 },
+        {
+          yPercent: 0,
+          scale: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".virsa-expand",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        }
+      );
+
+      // 4. Manifesto word-by-word scroll-scrubbed reveal
+      gsap.from(".virsa-say-word", {
+        opacity: 0.14,
+        stagger: 0.08,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#virsa-say",
+          start: "top 85%",
+          end: "bottom 45%",
+          scrub: true,
+        },
+      });
+
+      // 5. Scroll-scrubbed craft marquee
+      gsap.fromTo(
+        "#virsa-mq-track",
+        { xPercent: 0 },
+        {
+          xPercent: -35,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".virsa-mq",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.5,
+          },
+        }
+      );
+
+      // 6. Squarish 1:1 3-column collage scroll parallax
+      gsap.utils.toArray<HTMLElement>(".virsa-col-parallax").forEach((col, i) => {
+        gsap.fromTo(
+          col,
+          { y: i % 2 ? -110 : 20 },
+          {
+            y: i % 2 ? 20 : -120,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".virsa-cols",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.5,
+            },
+          }
+        );
+      });
+
+      // 7. Order progress bar fill on scroll
+      gsap.from(".virsa-bar-big i", {
+        width: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".virsa-bar-big",
+          start: "top 90%",
+          end: "top 45%",
+          scrub: true,
+        },
+      });
+
+      // 8. Editorial section heading reveals
+      gsap.utils.toArray<HTMLElement>(".virsa-reveal-h2").forEach((h) => {
+        gsap.from(h, {
+          y: 36,
+          opacity: 0,
+          duration: 0.95,
+          ease: "expo.out",
+          scrollTrigger: {
+            trigger: h,
+            start: "top 88%",
+          },
+        });
+      });
+
+      // 9. Giant footer VIRSA wordmark parallax rise
+      const footerDisp = document.querySelector("footer .virsa-disp");
+      if (footerDisp) {
+        gsap.fromTo(
+          footerDisp,
+          { yPercent: 45 },
+          {
+            yPercent: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "footer",
+              start: "top bottom",
+              end: "bottom bottom",
+              scrub: true,
+            },
+          }
+        );
+      }
+    }, rootRef);
+
+    const refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 300);
+
+    return () => {
+      clearTimeout(refreshTimer);
+      window.removeEventListener("scroll", updateThread);
+      gsap.ticker.remove(rafFn);
+      lenis.destroy();
+      ctx.revert();
+    };
+  }, [locale]);
 
   // Live Neon PostgreSQL Craft Passport lookup
   async function runPassportVerify(rawId?: string) {
@@ -201,7 +391,11 @@ export function VirsaHomeExperience({
       }
       const data = await res.json();
       const passport = data.passport ?? data;
-      const state = passport?.trustStatus ?? passport?.verificationState ?? data?.trustStatus ?? data?.verificationState;
+      const state =
+        passport?.trustStatus ??
+        passport?.verificationState ??
+        data?.trustStatus ??
+        data?.verificationState;
       const mapped = formatStateLabel(state);
       setPassportResult({
         found: true,
@@ -209,10 +403,17 @@ export function VirsaHomeExperience({
         label: mapped.label,
         summary: mapped.summary,
         workshopName: data.workshop?.name ?? data.product?.workshopName,
-        districtName: data.district?.nameEn ?? data.district?.name,
+        districtName: data.district?.name ?? data.district?.nameEn,
         eventCount: Array.isArray(data.events) ? data.events.length : undefined,
         source: "live",
       });
+      if (statusDispRef.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.fromTo(
+          statusDispRef.current,
+          { scale: 1.35, rotate: -5, opacity: 0 },
+          { scale: 1, rotate: 0, opacity: 1, duration: 0.55, ease: "expo.out" }
+        );
+      }
     } catch {
       setPassportResult({
         found: false,
@@ -226,41 +427,39 @@ export function VirsaHomeExperience({
     }
   }
 
-  // Initial live verify on mount
   useEffect(() => {
     runPassportVerify("LKO-CHK-2026-0042");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Live Gemini 3.5 Flash Lite wholesale brief parser
-  async function handleAiParse(e: React.FormEvent) {
-    e.preventDefault();
-    if (aiBrief.trim().length < 6 || aiLoading) return;
+  async function runAiParse(briefText: string) {
+    if (briefText.trim().length < 6 || aiLoading) return;
+    setAiBrief(briefText);
     setAiLoading(true);
     setAiNote(null);
     try {
       const res = await fetch("/api/ai/wholesale-interpret", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: aiBrief.trim() }),
+        body: JSON.stringify({ text: briefText.trim() }),
       });
       const json = await res.json();
       if (json.ok && json.data) {
         if (typeof json.data.requestedQuantity === "number") {
-          setQty(Math.min(150, Math.max(10, json.data.requestedQuantity)));
+          setQty(Math.min(200, Math.max(10, json.data.requestedQuantity)));
         }
         if (typeof json.data.deliveryWindowDays === "number") {
-          setDays(Math.min(60, Math.max(10, json.data.deliveryWindowDays)));
+          setDays(Math.min(90, Math.max(10, json.data.deliveryWindowDays)));
         }
         if (typeof json.data.maxUnitBudgetInr === "number") {
-          const snapped = Math.round(json.data.maxUnitBudgetInr / 50) * 50;
-          setMaxPrice(Math.min(2600, Math.max(2100, snapped)));
+          setMaxPrice(Math.min(5000, Math.max(1500, json.data.maxUnitBudgetInr)));
         }
         setAiNote(
           `Parsed via ${json.modelUsed || "Gemini AI"}: ${json.data.title || json.data.craftKeyword}`
         );
       } else {
-        setAiNote("Could not parse brief — adjust the sliders or open the full Wholesale Planner.");
+        setAiNote("Could not parse brief — edit the numbers directly or adjust the sliders.");
       }
     } catch {
       setAiNote("Network error reaching Gemini AI.");
@@ -274,7 +473,7 @@ export function VirsaHomeExperience({
     let left = qty;
     let sum = 0;
     const rows = WORKSHOPS_PLANNER.map((w) => {
-      const cap = w.unitPrice <= maxPrice ? Math.floor((w.weeklyCap * (days - 5)) / 7) : 0;
+      const cap = w.unitPrice <= maxPrice ? Math.floor((w.weeklyCap * Math.max(0, days - 5)) / 7) : 0;
       const assigned = Math.min(cap, left);
       left -= assigned;
       sum += assigned * w.unitPrice;
@@ -303,7 +502,6 @@ export function VirsaHomeExperience({
     }
   }
 
-  // 3D tilt interaction on passport card
   function handleCardMove(e: React.PointerEvent<HTMLDivElement>) {
     if (!cardRef.current) return;
     const r = cardRef.current.getBoundingClientRect();
@@ -317,7 +515,7 @@ export function VirsaHomeExperience({
   }
 
   return (
-    <div className="bg-ivory text-charcoal overflow-x-clip">
+    <div ref={rootRef} className="bg-[#fbf6e9] text-[#2b251f] overflow-x-clip">
       {/* Golden stitched scroll thread (desktop wide screens) */}
       <svg
         ref={threadRef}
@@ -338,26 +536,30 @@ export function VirsaHomeExperience({
       </svg>
 
       {/* 1. HERO SECTION */}
-      <section className="virsa-pat p-booti pt-32 sm:pt-36 pb-12 text-center">
+      <section className="virsa-pat p-booti pt-28 sm:pt-36 pb-10 sm:pb-12 text-center">
         <div className="virsa-w">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-forest/80 mb-4">
+          <p className="virsa-hero-fade text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#8a6532] mb-4">
             {locale === "hi"
               ? "विरासत · उत्तर प्रदेश एक जिला एक उत्पाद (ODOP)"
               : "VIRSA विरासत · Uttar Pradesh One District One Product"}
           </p>
           <h1
-            className="virsa-disp text-charcoal mx-auto"
-            style={{ fontSize: "clamp(3rem, 10.5vw, 8.8rem)", lineHeight: 0.96 }}
+            className="virsa-disp text-[#2b251f] mx-auto"
+            style={{ fontSize: "clamp(3.1rem, 11vw, 9rem)", lineHeight: 0.96 }}
           >
-            <span className="block">{locale === "hi" ? "हाथ से बना।" : "Made by hand."}</span>
-            <span className="block">{locale === "hi" ? "नाम से पहचाना।" : "Known by name."}</span>
+            <span className="virsa-ln">
+              <span>{locale === "hi" ? "हाथ से बना।" : "Made by hand."}</span>
+            </span>
+            <span className="virsa-ln">
+              <span>{locale === "hi" ? "नाम से पहचाना।" : "Known by name."}</span>
+            </span>
           </h1>
-          <p className="mx-auto mt-6 mb-7 text-base sm:text-lg text-subdued max-w-[54ch] leading-relaxed">
+          <p className="virsa-hero-fade mx-auto mt-6 mb-7 text-base sm:text-lg text-[#6a6055] max-w-[54ch] leading-relaxed">
             {locale === "hi"
               ? "उत्तर प्रदेश के शिल्प कारखानों से मिलें, हर कृति का क्राफ्ट पासपोर्ट सत्यापित करें और वास्तविक कारीगर क्षमता के अनुसार थोक ऑर्डर करें।"
               : "Meet the workshops behind Uttar Pradesh’s crafts, check each piece’s live Craft Passport and order what artisans can really make."}
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="virsa-hero-fade flex flex-wrap items-center justify-center gap-3">
             <Link href="/marketplace" className="virsa-btn">
               {locale === "hi" ? "शिल्प देखें" : "Explore crafts"}
               <ArrowRight className="w-4 h-4" />
@@ -369,36 +571,39 @@ export function VirsaHomeExperience({
         </div>
       </section>
 
-      {/* FULL-BLEED HERO PHOTO */}
+      {/* FULL-BLEED EXPANDING HERO PHOTO */}
       <div className="virsa-w">
-        <div className="relative h-[46vh] sm:h-[68vh] lg:h-[78vh] max-h-[800px] rounded-[28px] sm:rounded-[40px] overflow-hidden bg-linen shadow-[0_24px_60px_rgba(43,37,31,0.12)]">
+        <div className="virsa-expand relative h-[48vh] sm:h-[70vh] lg:h-[82vh] max-h-[820px] rounded-[28px] overflow-hidden bg-[#f3e9cf]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/hero-chikankari.webp"
             alt="Lucknow artisan embroidering white chikankari on sage-green cotton"
-            className="w-full h-full object-cover"
+            className="w-full h-[116%] object-cover"
           />
         </div>
       </div>
 
-      {/* 2. EDITORIAL MANIFESTO */}
+      {/* 2. EDITORIAL MANIFESTO — WORD-BY-WORD SCROLL REVEAL */}
       <section className="virsa-pat p-jaali py-20 sm:py-28">
         <div className="virsa-w">
           <h2
-            className="virsa-disp text-center mx-auto text-charcoal"
-            style={{ fontSize: "clamp(1.9rem, 4.8vw, 3.8rem)", lineHeight: 1.15, maxWidth: "22ch" }}
+            id="virsa-say"
+            className="virsa-disp text-center mx-auto text-[#2b251f]"
+            style={{ fontSize: "clamp(1.95rem, 5vw, 4rem)", lineHeight: 1.15, maxWidth: "22ch" }}
           >
-            {locale === "hi"
-              ? "हर कृति का एक निर्माता है। विरासत नाम, कारखाना और इतिहास को पहली सिलाई से आपके द्वार तक साथ रखती है।"
-              : "Every piece has a maker. VIRSA keeps the name, the workshop and the history together, from the first stitch to your door."}
+            {manifestoWords.map((word, idx) => (
+              <span key={idx} className="virsa-say-word inline-block mr-[0.26em]">
+                {word}
+              </span>
+            ))}
           </h2>
         </div>
       </section>
 
-      {/* SCROLLING CRAFT MARQUEE */}
+      {/* SCROLL-SCRUBBED CRAFT MARQUEE */}
       <div className="virsa-mq virsa-disp" aria-hidden="true">
-        <div className="virsa-mq-inner">
-          Chikankari · Banarasi silk · Brass · Carpets · Glass · Attar · Wood carving · Terracotta · Chikankari · Banarasi silk · Brass · Carpets · Glass · Attar · Wood carving · Terracotta ·
+        <div id="virsa-mq-track" className="inline-block will-change-transform">
+          Chikankari, Banarasi silk, brass, carpets, glass, attar, wood carving, terracotta, chikankari, Banarasi silk, brass, carpets
         </div>
       </div>
 
@@ -407,15 +612,15 @@ export function VirsaHomeExperience({
         <div className="virsa-w flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <h2
-              className="virsa-disp text-charcoal mb-3"
+              className="virsa-disp virsa-reveal-h2 text-[#2b251f] mb-3"
               style={{ fontSize: "clamp(2.1rem, 5.5vw, 4.4rem)" }}
             >
               {locale === "hi" ? "कारखाने से सीधे" : "From the workshop floor"}
             </h2>
-            <p className="text-subdued max-w-[52ch]">
+            <p className="text-[#6a6055] max-w-[52ch]">
               {locale === "hi"
-                ? "हर कृति पर उसके निर्माता का नाम, खुदरा मूल्य और थोक मूल्य दर्ज है — लाइव Neon PostgreSQL डेटाबेस से।"
-                : `Each piece carries its maker’s name, a verified Craft Passport, a retail price and a wholesale price — served live from Neon PostgreSQL (${totalProductCount} catalog pieces).`}
+                ? `हर कृति पर उसके निर्माता का नाम, खुदरा मूल्य और थोक मूल्य दर्ज है (${totalProductCount} शिल्प)।`
+                : `Each piece carries its maker’s name, a verified Craft Passport, a retail price and a wholesale price (${totalProductCount} live catalog pieces).`}
             </p>
           </div>
           <Link href="/marketplace" className="virsa-btn virsa-btn-alt shrink-0">
@@ -428,12 +633,12 @@ export function VirsaHomeExperience({
           {products.map((p) => (
             <article
               key={p.id}
-              className="flex-none w-[84vw] sm:w-[440px] lg:w-[500px] snap-center bg-paper rounded-[28px] p-3 pb-5 border border-hairline/70 shadow-sm group flex flex-col justify-between"
+              className="flex-none w-[84vw] sm:w-[440px] lg:w-[500px] snap-center bg-[#fffdf6] rounded-[28px] p-3 pb-5 border border-[#ddcfa9]/75 shadow-sm group flex flex-col justify-between"
             >
               <div>
                 <Link
                   href={`/products/${p.slug}`}
-                  className="block h-[260px] sm:h-[320px] rounded-[20px] overflow-hidden mb-4 bg-linen"
+                  className="block h-[260px] sm:h-[320px] rounded-[20px] overflow-hidden mb-4 bg-[#f3e9cf]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -443,25 +648,25 @@ export function VirsaHomeExperience({
                   />
                 </Link>
                 <div className="px-2">
-                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-forest mb-1.5">
-                    <span>{p.districtName}</span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-linen text-charcoal">
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold mb-1.5">
+                    <span className="text-[#8a6532] uppercase tracking-wider">{p.districtName}</span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#f3e9cf] text-[#2b251f]">
                       {formatStateLabel(p.verificationState).label}
                     </span>
                   </div>
                   <Link href={`/products/${p.slug}`}>
-                    <h3 className="virsa-disp text-2xl text-charcoal group-hover:text-forest transition-colors mb-1.5">
+                    <h3 className="virsa-disp text-2xl text-[#2b251f] group-hover:text-[#14594a] transition-colors mb-1.5">
                       {locale === "hi" ? p.titleHi : p.titleEn}
                     </h3>
                   </Link>
-                  <p className="text-sm text-subdued">{p.workshopName}</p>
+                  <p className="text-sm text-[#6a6055]">{p.workshopName}</p>
                 </div>
               </div>
 
-              <div className="px-2 pt-4 mt-3 border-t border-hairline/50 flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-forest tabular-nums">
+              <div className="px-2 pt-4 mt-3 border-t border-[#ddcfa9]/50 flex items-center justify-between gap-3">
+                <p className="text-sm font-semibold text-[#2b251f] tabular-nums">
                   ₹{p.retailPriceInr.toLocaleString("en-IN")}{" "}
-                  <span className="text-subdued font-normal">
+                  <span className="text-[#6a6055] font-normal">
                     · wholesale ₹{p.wholesalePriceInr.toLocaleString("en-IN")}
                   </span>
                 </p>
@@ -469,14 +674,14 @@ export function VirsaHomeExperience({
                   {p.passportPublicId && (
                     <Link
                       href={`/passport/${p.passportPublicId}`}
-                      className="text-xs font-semibold px-3 py-1.5 rounded-full bg-linen text-charcoal hover:bg-forest hover:text-paper transition-colors"
+                      className="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#f3e9cf] text-[#2b251f] hover:bg-[#2b251f] hover:text-[#fffdf6] transition-colors"
                     >
                       Passport
                     </Link>
                   )}
                   <Link
                     href={`/products/${p.slug}`}
-                    className="text-xs font-semibold px-3 py-1.5 rounded-full bg-forest text-paper hover:bg-charcoal transition-colors"
+                    className="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#14594a] text-[#fffdf6] hover:bg-[#2b251f] transition-colors"
                   >
                     View
                   </Link>
@@ -487,27 +692,23 @@ export function VirsaHomeExperience({
         </div>
       </section>
 
-      {/* 4. INSIDE LUCKNOW CHIKANKARI — SQUARISH 1:1 TOP/BOTTOM-FADED ANIMATED COLLAGE */}
+      {/* 4. INSIDE LUCKNOW CHIKANKARI — SQUARISH 1:1 TOP/BOTTOM-FADED SCROLL PARALLAX COLLAGE */}
       <section className="virsa-pat p-jaali py-20 sm:py-24">
         <div className="virsa-w">
           <h2
-            className="virsa-disp text-charcoal mb-3"
+            className="virsa-disp virsa-reveal-h2 text-[#2b251f] mb-3"
             style={{ fontSize: "clamp(2.1rem, 5.5vw, 4.4rem)" }}
           >
             {locale === "hi" ? "लखनऊ चिकनकारी के भीतर" : "Inside Lucknow chikankari"}
           </h2>
-          <p className="text-subdued max-w-[56ch]">
+          <p className="text-[#6a6055] max-w-[56ch]">
             Bakhiya works from the reverse to leave a soft shadow, phanda builds small raised knots, and jaali opens the weave into a lattice.
           </p>
 
           <div className="virsa-cols" aria-label="Lucknow chikankari and Uttar Pradesh craft visual gallery">
-            {[
-              { items: COLLAGE_COL_1, cls: "virsa-cols-track virsa-cols-track-up" },
-              { items: COLLAGE_COL_2, cls: "virsa-cols-track virsa-cols-track-down" },
-              { items: COLLAGE_COL_3, cls: "virsa-cols-track virsa-cols-track-up" },
-            ].map((col, colIdx) => (
-              <div key={colIdx} className={col.cls}>
-                {[...col.items, ...col.items].map((img, idx) => (
+            {[COLLAGE_COL_1, COLLAGE_COL_2, COLLAGE_COL_3].map((items, colIdx) => (
+              <div key={colIdx} className="virsa-col-parallax flex flex-col gap-2 sm:gap-5 will-change-transform">
+                {[...items, ...items].map((img, idx) => (
                   <figure key={`${colIdx}-${idx}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -534,12 +735,12 @@ export function VirsaHomeExperience({
         <div className="virsa-w">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <h2
-              className="virsa-disp text-charcoal"
+              className="virsa-disp virsa-reveal-h2 text-[#2b251f]"
               style={{ fontSize: "clamp(2.1rem, 5.5vw, 4.4rem)" }}
             >
               {locale === "hi" ? "आठ जिले, आठ शिल्प" : "Eight districts, eight crafts"}
             </h2>
-            <Link href="/districts" className="text-sm font-semibold text-forest hover:underline">
+            <Link href="/districts" className="text-sm font-semibold text-[#8a6532] hover:text-[#2b251f] transition-colors">
               Explore district atlas →
             </Link>
           </div>
@@ -547,12 +748,12 @@ export function VirsaHomeExperience({
             {districts.map((d) => (
               <Link key={d.slug} href={`/districts/${d.slug}`} className="virsa-row">
                 <b
-                  className="virsa-disp text-charcoal"
+                  className="virsa-disp text-[#2b251f]"
                   style={{ fontSize: "clamp(1.85rem, 5.2vw, 4rem)" }}
                 >
                   {locale === "hi" ? d.nameHi : d.nameEn}
                 </b>
-                <span className="text-sm sm:text-base text-charcoal/80">
+                <span className="text-sm sm:text-base text-[#6a6055]">
                   {d.primaryCraft} · {d.tagline}
                 </span>
               </Link>
@@ -566,12 +767,12 @@ export function VirsaHomeExperience({
         <div className="virsa-w grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 items-center">
           <div>
             <h2
-              className="virsa-disp text-charcoal mb-3"
+              className="virsa-disp virsa-reveal-h2 text-[#2b251f] mb-3"
               style={{ fontSize: "clamp(2.1rem, 5.5vw, 4.4rem)" }}
             >
               {locale === "hi" ? "इसे किसने बनाया?" : "Who made this?"}
             </h2>
-            <p className="text-subdued max-w-[50ch]">
+            <p className="text-[#6a6055] max-w-[50ch]">
               Enter any Craft Passport ID to query its live trust state on Neon PostgreSQL. Public checks hide phone numbers and home addresses.
             </p>
 
@@ -588,7 +789,7 @@ export function VirsaHomeExperience({
                 onChange={(e) => setPassportInput(e.target.value)}
                 aria-label="Passport ID"
                 placeholder="LKO-CHK-2026-0042"
-                className="flex-1 px-5 py-3.5 rounded-full border border-hairline bg-paper text-charcoal text-sm font-medium focus:outline-none focus:border-forest"
+                className="flex-1 px-5 py-3.5 rounded-full border border-[#ddcfa9] bg-[#fffdf6] text-[#2b251f] text-sm font-medium focus:outline-none focus:border-[#2b251f]"
               />
               <button type="submit" disabled={verifying} className="virsa-btn">
                 {verifying ? <Loader2 className="w-4 h-4 animate-spin" /> : <QrCode className="w-4 h-4" />}
@@ -604,8 +805,8 @@ export function VirsaHomeExperience({
                   onClick={() => runPassportVerify(pid)}
                   className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                     passportInput === pid
-                      ? "bg-forest text-paper"
-                      : "bg-linen text-charcoal hover:bg-charcoal hover:text-paper"
+                      ? "bg-[#2b251f] text-[#fffdf6]"
+                      : "bg-[#f3e9cf] text-[#2b251f] hover:bg-[#2b251f] hover:text-[#fffdf6]"
                   }`}
                 >
                   {pid}
@@ -628,7 +829,8 @@ export function VirsaHomeExperience({
                   Live Craft Passport · Neon Ledger
                 </p>
                 <div
-                  className="virsa-disp text-gold mt-3"
+                  ref={statusDispRef}
+                  className="virsa-disp text-[#eaa92f] mt-3"
                   style={{ fontSize: "clamp(2.2rem, 5vw, 3.8rem)" }}
                 >
                   {verifying ? "Checking..." : passportResult.label}
@@ -636,7 +838,7 @@ export function VirsaHomeExperience({
               </div>
 
               {passportResult.found && (
-                <div className="bg-paper p-2 rounded-2xl shrink-0 shadow-md">
+                <div className="bg-[#fffdf6] p-2 rounded-2xl shrink-0 shadow-md">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`/api/passports/${encodeURIComponent(passportResult.publicId)}/qr`}
@@ -653,19 +855,19 @@ export function VirsaHomeExperience({
               <p className="text-sm sm:text-base text-[#e9f2ec]">{passportResult.summary}</p>
               {passportResult.workshopName && (
                 <p className="text-xs text-[#c7ddd0]">
-                  Workshop: <strong className="text-paper">{passportResult.workshopName}</strong>
+                  Workshop: <strong className="text-[#fffdf6]">{passportResult.workshopName}</strong>
                   {passportResult.districtName ? ` · ${passportResult.districtName}` : ""}
                   {typeof passportResult.eventCount === "number"
                     ? ` · ${passportResult.eventCount} signed events`
                     : ""}
                 </p>
               )}
-              <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-paper/15">
-                <span className="font-mono text-xs text-gold">{passportResult.publicId}</span>
+              <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[#fffdf6]/15">
+                <span className="font-mono text-xs text-[#eaa92f]">{passportResult.publicId}</span>
                 {passportResult.found && (
                   <Link
                     href={`/passport/${encodeURIComponent(passportResult.publicId)}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-paper text-forest hover:bg-gold hover:text-charcoal transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-[#fffdf6] text-[#2b251f] hover:bg-[#eaa92f] transition-colors"
                   >
                     Open full ledger
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -677,90 +879,186 @@ export function VirsaHomeExperience({
         </div>
       </section>
 
-      {/* 7. ORDER WHAT CAN BE MADE — LIVE CAPACITY PLANNER + GEMINI 3.5 FLASH LITE AI */}
-      <section id="wholesale" className="virsa-band virsa-pat p-booti py-16 sm:py-24 px-5 sm:px-10">
+      {/* 7. ORDER WHAT CAN BE MADE — DIRECT EDITABLE INPUTS + SLIDERS + GEMINI AI */}
+      <section id="wholesale" className="virsa-band virsa-pat p-booti py-16 sm:py-24 px-4 sm:px-10">
         <div className="virsa-w grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
           <div>
             <h2
-              className="virsa-disp text-charcoal mb-3"
+              className="virsa-disp virsa-reveal-h2 text-[#2b251f] mb-3"
               style={{ fontSize: "clamp(2.1rem, 5.5vw, 4.2rem)" }}
             >
               {locale === "hi" ? "उतना ऑर्डर करें जितना बन सके" : "Order what can be made"}
             </h2>
-            <p className="text-subdued max-w-[52ch]">
-              Five days are reserved for finishing and quality checks. Describe your bulk order to live Gemini AI or adjust the sliders below.
+            <p className="text-[#6a6055] max-w-[52ch]">
+              Five days are reserved for finishing and quality checks. Type any numbers directly, drag the sliders, or describe your order to Gemini AI.
             </p>
 
-            {/* Live Gemini 3.5 Flash Lite AI Requirement Parser */}
-            <form onSubmit={handleAiParse} className="mt-5 p-4 rounded-[22px] bg-paper border border-hairline">
-              <label className="flex items-center gap-1.5 text-xs font-semibold text-forest uppercase tracking-wider mb-2">
-                <Sparkles className="w-3.5 h-3.5 text-gold" />
-                Live Gemini 3.5 Flash Lite · Wholesale Brief Parser
-              </label>
-              <div className="flex flex-col sm:flex-row gap-2">
-                <input
-                  type="text"
-                  value={aiBrief}
-                  onChange={(e) => setAiBrief(e.target.value)}
-                  placeholder="e.g. 90 chikankari kurtas in 35 days under ₹2350 each"
-                  className="flex-1 px-4 py-2.5 rounded-full border border-hairline bg-ivory text-sm text-charcoal focus:outline-none focus:border-forest"
-                />
-                <button type="submit" disabled={aiLoading} className="virsa-btn text-xs !py-2.5 !px-4">
+            {/* Upgraded Gemini 3.5 Flash Lite Brief Box */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                runAiParse(aiBrief);
+              }}
+              className="mt-6 p-4 sm:p-5 rounded-[24px] bg-[#fffdf6] border border-[#ddcfa9] shadow-sm"
+            >
+              <div className="flex items-center justify-between gap-2 mb-2.5">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#8a6532] uppercase tracking-[0.12em]">
+                  <Sparkles className="w-3.5 h-3.5 text-[#eaa92f]" />
+                  Gemini AI · Wholesale Brief Parser
+                </span>
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#f3e9cf] text-[#6a6055]">
+                  Live
+                </span>
+              </div>
+
+              <textarea
+                rows={2}
+                value={aiBrief}
+                onChange={(e) => setAiBrief(e.target.value)}
+                placeholder="Describe your bulk order, e.g. 90 Lucknow chikankari kurtas in 35 days under ₹2350 each..."
+                className="w-full px-4 py-3 rounded-[18px] border border-[#ddcfa9] bg-[#fbf6e9] text-sm text-[#2b251f] placeholder:text-[#6a6055]/75 resize-none focus:outline-none focus:border-[#2b251f]"
+              />
+
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap gap-1.5">
+                  {QUICK_AI_PROMPTS.map((sample) => (
+                    <button
+                      key={sample}
+                      type="button"
+                      onClick={() => runAiParse(sample)}
+                      className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#f3e9cf]/80 text-[#6a6055] hover:bg-[#2b251f] hover:text-[#fffdf6] transition-colors"
+                    >
+                      {sample.slice(0, 32)}…
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="submit"
+                  disabled={aiLoading || aiBrief.trim().length < 6}
+                  className="virsa-btn text-xs !py-2 !px-4 w-full sm:w-auto disabled:opacity-60"
+                >
                   {aiLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
                   Ask Gemini
                 </button>
               </div>
-              {aiNote && <p className="text-xs text-forest font-medium mt-2">{aiNote}</p>}
+              {aiNote && <p className="text-xs text-[#8a6532] font-semibold mt-2.5">{aiNote}</p>}
             </form>
 
-            {/* Sliders */}
-            <div className="mt-5 space-y-4">
-              <label className="block text-sm font-medium text-charcoal">
-                Quantity: <strong className="tabular-nums">{qty}</strong> pieces
+            {/* Directly Editable Numeric Inputs + Synced Sliders */}
+            <div className="mt-6 space-y-5">
+              {/* Quantity */}
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-1.5">
+                  <label htmlFor="qty-input" className="text-sm font-medium text-[#2b251f]">
+                    Quantity
+                  </label>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fffdf6] border border-[#ddcfa9] focus-within:border-[#2b251f]">
+                    <input
+                      id="qty-input"
+                      type="number"
+                      inputMode="numeric"
+                      min={1}
+                      max={500}
+                      value={qty}
+                      onChange={(e) => {
+                        const val = Number(e.target.value);
+                        if (!Number.isNaN(val)) setQty(Math.max(1, Math.min(500, val)));
+                      }}
+                      className="w-14 bg-transparent text-right text-sm font-bold text-[#2b251f] tabular-nums focus:outline-none"
+                    />
+                    <span className="text-xs font-medium text-[#6a6055]">pieces</span>
+                  </div>
+                </div>
                 <input
                   type="range"
                   min={10}
                   max={150}
-                  value={qty}
+                  value={Math.min(150, Math.max(10, qty))}
                   onChange={(e) => setQty(Number(e.target.value))}
-                  className="w-full accent-forest mt-1.5"
+                  aria-label="Quantity slider"
+                  className="w-full accent-[#14594a]"
                 />
-              </label>
+              </div>
 
-              <label className="block text-sm font-medium text-charcoal">
-                Delivery window: <strong className="tabular-nums">{days}</strong> days
+              {/* Delivery window */}
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-1.5">
+                  <label htmlFor="days-input" className="text-sm font-medium text-[#2b251f]">
+                    Delivery window
+                  </label>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fffdf6] border border-[#ddcfa9] focus-within:border-[#2b251f]">
+                    <input
+                      id="days-input"
+                      type="number"
+                      inputMode="numeric"
+                      min={7}
+                      max={180}
+                      value={days}
+                      onChange={(e) => {
+                        const val = Number(e.target.value);
+                        if (!Number.isNaN(val)) setDays(Math.max(7, Math.min(180, val)));
+                      }}
+                      className="w-14 bg-transparent text-right text-sm font-bold text-[#2b251f] tabular-nums focus:outline-none"
+                    />
+                    <span className="text-xs font-medium text-[#6a6055]">days</span>
+                  </div>
+                </div>
                 <input
                   type="range"
                   min={10}
                   max={60}
-                  value={days}
+                  value={Math.min(60, Math.max(10, days))}
                   onChange={(e) => setDays(Number(e.target.value))}
-                  className="w-full accent-forest mt-1.5"
+                  aria-label="Delivery window slider"
+                  className="w-full accent-[#14594a]"
                 />
-              </label>
+              </div>
 
-              <label className="block text-sm font-medium text-charcoal">
-                Maximum unit price: <strong className="tabular-nums">₹{maxPrice.toLocaleString("en-IN")}</strong>
+              {/* Maximum unit price */}
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-1.5">
+                  <label htmlFor="price-input" className="text-sm font-medium text-[#2b251f]">
+                    Maximum unit price
+                  </label>
+                  <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#fffdf6] border border-[#ddcfa9] focus-within:border-[#2b251f]">
+                    <span className="text-xs font-semibold text-[#6a6055]">₹</span>
+                    <input
+                      id="price-input"
+                      type="number"
+                      inputMode="numeric"
+                      min={500}
+                      max={25000}
+                      step={50}
+                      value={maxPrice}
+                      onChange={(e) => {
+                        const val = Number(e.target.value);
+                        if (!Number.isNaN(val)) setMaxPrice(Math.max(500, Math.min(25000, val)));
+                      }}
+                      className="w-16 bg-transparent text-right text-sm font-bold text-[#2b251f] tabular-nums focus:outline-none"
+                    />
+                  </div>
+                </div>
                 <input
                   type="range"
                   min={2100}
                   max={2600}
                   step={50}
-                  value={maxPrice}
+                  value={Math.min(2600, Math.max(2100, maxPrice))}
                   onChange={(e) => setMaxPrice(Number(e.target.value))}
-                  className="w-full accent-forest mt-1.5"
+                  aria-label="Maximum unit price slider"
+                  className="w-full accent-[#14594a]"
                 />
-              </label>
+              </div>
             </div>
           </div>
 
           <div className="space-y-3">
             {allocationRows.rows.map((w) => (
-              <div key={w.name} className="bg-paper rounded-[18px] p-4 border border-hairline/60">
-                <div className="flex items-center justify-between gap-2 text-sm">
-                  <span className="font-medium text-charcoal">{w.name}</span>
-                  <span className="font-bold text-forest tabular-nums">
-                    {w.assigned} / {w.cap} pcs
+              <div key={w.name} className="bg-[#fffdf6] rounded-[18px] p-4 border border-[#ddcfa9]/70">
+                <div className="flex items-center justify-between gap-3 text-sm">
+                  <span className="font-medium text-[#2b251f]">{w.name}</span>
+                  <span className="font-bold text-[#2b251f] tabular-nums whitespace-nowrap shrink-0">
+                    {w.assigned} <span className="text-[#6a6055] font-normal">/ {w.cap} pcs</span>
                   </span>
                 </div>
                 <div className="virsa-bar">
@@ -770,7 +1068,7 @@ export function VirsaHomeExperience({
             ))}
 
             <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <h3 className="virsa-disp text-2xl text-charcoal tabular-nums" aria-live="polite">
+              <h3 className="virsa-disp text-2xl text-[#2b251f] tabular-nums" aria-live="polite">
                 {allocationRows.left > 0
                   ? `${allocationRows.left} pieces short. Add days or raise the price.`
                   : `All ${qty} allocated for ₹${allocationRows.sum.toLocaleString("en-IN")}`}
@@ -788,12 +1086,12 @@ export function VirsaHomeExperience({
       <section id="order" className="virsa-pat p-waves py-20 sm:py-24">
         <div className="virsa-w">
           <h2
-            className="virsa-disp text-charcoal mb-3"
+            className="virsa-disp virsa-reveal-h2 text-[#2b251f] mb-3"
             style={{ fontSize: "clamp(2.1rem, 5.5vw, 4.4rem)" }}
           >
             One order, four workshops
           </h2>
-          <p className="text-subdued max-w-[56ch]">
+          <p className="text-[#6a6055] max-w-[56ch]">
             VRS-2026-1001: 60 chikankari kurtas for Mayfair Atelier, London. Invoice value ₹1,45,300.
           </p>
           <div className="virsa-bar virsa-bar-big">
@@ -802,13 +1100,13 @@ export function VirsaHomeExperience({
             <i style={{ width: "10%" }} />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="text-sm sm:text-base text-subdued font-medium">
+            <p className="text-sm sm:text-base text-[#6a6055] font-medium">
               42 completed · 12 in quality check · 6 in production
             </p>
             <button
               type="button"
               onClick={() => launchRole("buyer")}
-              className="text-sm font-semibold text-forest hover:underline"
+              className="text-sm font-semibold text-[#8a6532] hover:text-[#2b251f] transition-colors"
             >
               Inspect live order in Buyer Portal →
             </button>
@@ -820,7 +1118,7 @@ export function VirsaHomeExperience({
       <section className="virsa-pat p-weave py-20 sm:py-24">
         <div className="virsa-w virsa-stack">
           <h2
-            className="virsa-disp text-charcoal mb-8"
+            className="virsa-disp virsa-reveal-h2 text-[#2b251f] mb-8"
             style={{ fontSize: "clamp(2.1rem, 5.5vw, 4.4rem)" }}
           >
             From workshop to your door
@@ -845,12 +1143,12 @@ export function VirsaHomeExperience({
           ].map((step) => (
             <article key={step.title}>
               <h3
-                className="virsa-disp text-charcoal mb-3"
+                className="virsa-disp text-[#2b251f] mb-3"
                 style={{ fontSize: "clamp(1.9rem, 4vw, 3.1rem)" }}
               >
                 {step.title}
               </h3>
-              <p className="text-subdued text-base sm:text-lg max-w-[54ch]">{step.desc}</p>
+              <p className="text-[#6a6055] text-base sm:text-lg max-w-[54ch]">{step.desc}</p>
             </article>
           ))}
         </div>
@@ -860,12 +1158,12 @@ export function VirsaHomeExperience({
       <section className="virsa-band py-16 sm:py-24 px-5 sm:px-10">
         <div className="virsa-w">
           <h2
-            className="virsa-disp text-charcoal mb-3"
+            className="virsa-disp virsa-reveal-h2 text-[#2b251f] mb-3"
             style={{ fontSize: "clamp(2.1rem, 5.5vw, 4.2rem)" }}
           >
             Run from the artisan’s phone
           </h2>
-          <p className="text-subdued max-w-[58ch] mb-8">
+          <p className="text-[#6a6055] max-w-[58ch] mb-8">
             Master artisans such as Shabana Begum manage weekly capacity, answer wholesale offers and print passport QR labels in Hindi or English. Launch any live role workspace right now:
           </p>
 
@@ -898,11 +1196,11 @@ export function VirsaHomeExperience({
             ].map((portal) => (
               <div
                 key={portal.roleKey}
-                className="bg-paper rounded-[24px] p-5 border border-hairline/80 flex flex-col justify-between gap-5"
+                className="bg-[#fffdf6] rounded-[24px] p-5 border border-[#ddcfa9]/80 flex flex-col justify-between gap-5"
               >
                 <div>
-                  <h3 className="virsa-disp text-xl text-charcoal mb-2">{portal.title}</h3>
-                  <p className="text-xs sm:text-sm text-subdued leading-relaxed">{portal.subtitle}</p>
+                  <h3 className="virsa-disp text-xl text-[#2b251f] mb-2">{portal.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#6a6055] leading-relaxed">{portal.subtitle}</p>
                 </div>
                 <button
                   type="button"
@@ -928,7 +1226,7 @@ export function VirsaHomeExperience({
         <div className="virsa-w grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-14 items-start">
           <div>
             <h2
-              className="virsa-disp text-charcoal"
+              className="virsa-disp virsa-reveal-h2 text-[#2b251f]"
               style={{ fontSize: "clamp(2.1rem, 5.5vw, 4.2rem)" }}
             >
               Common questions
@@ -937,25 +1235,25 @@ export function VirsaHomeExperience({
           <div className="virsa-faq">
             <details open>
               <summary>What is a Craft Passport?</summary>
-              <p className="mt-2 text-sm sm:text-base text-subdued">
+              <p className="mt-2 text-sm sm:text-base text-[#6a6055]">
                 A cryptographic provenance record of a piece’s maker, workshop, district and audit history with a trust state anyone can verify via QR code.
               </p>
             </details>
             <details>
               <summary>Is Verified the same as Self-declared?</summary>
-              <p className="mt-2 text-sm sm:text-base text-subdued">
+              <p className="mt-2 text-sm sm:text-base text-[#6a6055]">
                 No. Independently Verified pieces have passed an external review by a district reviewer. Self-declared reflects the maker’s own claim prior to audit.
               </p>
             </details>
             <details>
               <summary>Can a bulk order overbook a workshop?</summary>
-              <p className="mt-2 text-sm sm:text-base text-subdued">
+              <p className="mt-2 text-sm sm:text-base text-[#6a6055]">
                 No. The deterministic TypeScript allocation engine reads uncommitted weekly capacity from Neon PostgreSQL and reserves a 5-day finishing buffer.
               </p>
             </details>
             <details>
               <summary>Do artisans need a computer?</summary>
-              <p className="mt-2 text-sm sm:text-base text-subdued">
+              <p className="mt-2 text-sm sm:text-base text-[#6a6055]">
                 No. The Artisan Workspace is built mobile-first in Hindi and English, with Gemini AI assisting in bilingual listing creation and buyer message translation.
               </p>
             </details>
