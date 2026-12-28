@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TAANA — Uttar Pradesh Craft Provenance &amp; Wholesale Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest: #173F35;
+      --ink: #172D27;
+      --ivory: #F8F6EF;
+      --linen: #EEE9DE;
+      --terracotta: #A44832;
+      --brass: #A17A48;
+      --charcoal: #202924;
+      --subdued: #626D64;
+      --border: #DCDDD3;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--charcoal);
+      font-family: "Manrope", "Noto Sans Devanagari", system-ui, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .serif {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .hi { font-family: "Noto Sans Devanagari", "Manrope", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1360px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top notice bar */
+    .notice-bar {
+      background: var(--ink);
+      color: var(--ivory);
+      font-size: 12px;
+      padding: 8px 16px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .notice-bar a { color: #E8C794; text-decoration: underline; margin-left: 6px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 246, 239, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Instrument Serif", serif;
+      font-size: 26px;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+    }
+    .brand img { height: 28px; width: 28px; }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--subdued);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--ink); background: var(--linen); }
+    .tab-btn.active {
+      color: var(--ivory);
+      background: var(--forest);
+      border-color: var(--forest);
+    }
+    .lang-toggle {
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Sections */
+    .panel { display: none; padding: 40px 0 72px; }
+    .panel.active { display: block; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 44px;
+      align-items: center;
+      padding: 20px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(44px, 5.4vw, 72px);
+      line-height: 1.02;
+      margin: 0 0 20px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: var(--subdued);
+      max-width: 500px;
+      margin: 0 0 28px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary { background: var(--forest); color: var(--ivory); }
+    .btn-primary:hover { background: var(--ink); }
+    .btn-accent { background: var(--terracotta); color: var(--ivory); }
+    .btn-accent:hover { opacity: 0.92; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--ink); }
+    .btn-outline:hover { background: var(--linen); }
+
+    .hero-media {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--linen);
+    }
+    .hero-media img {
+      width: 100%;
+      height: 490px;
+      object-fit: cover;
+      display: block;
+    }
+    .caption {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(23, 45, 39, 0.86);
+      color: var(--ivory);
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    /* Grids & Cards */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin: 48px 0 24px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { font-size: clamp(30px, 3.2vw, 44px); margin: 0; }
+    .section-head p { color: var(--subdued); margin: 6px 0 0; max-width: 560px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .card-body { padding: 20px; }
+    .craft-img { width: 100%; height: 240px; object-fit: cover; display: block; background: var(--linen); }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--subdued);
+      margin-bottom: 6px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--linen);
+      color: var(--ink);
+    }
+    .badge-verified { background: #E4EFEA; border-color: #B4D2C5; color: var(--forest); }
+    .badge-revoked { background: #F8E6E2; border-color: #E2B4AA; color: var(--terracotta); }
+    .badge-review { background: #F6EFE2; border-color: #DFCCA8; color: #7C5A2B; }
+
+    .price { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .district-pill {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .district-pill.active { background: var(--forest); color: var(--ivory); border-color: var(--forest); }
+    .district-pill small { display: block; opacity: 0.78; font-size: 12px; }
+
+    /* Passport & Timeline */
+    .input-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .text-input, .num-input, select {
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--white);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .text-input { flex: 1; min-width: 240px; }
+    .timeline { border-left: 2px solid var(--border); padding-left: 20px; margin: 18px 0 0 8px; }
+    .tl-item { position: relative; padding-bottom: 18px; }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--forest);
+      border: 2px solid var(--ivory);
+    }
+    .hash-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--subdued);
+      background: var(--linen);
+      padding: 2px 6px;
+      border-radius: 4px;
+      word-break: break-all;
+    }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--subdued); background: var(--linen); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Progress bar */
+    .bar-track { height: 10px; background: var(--linen); border-radius: 6px; overflow: hidden; display: flex; }
+    .bar-done { background: var(--forest); }
+    .bar-qc { background: var(--brass); }
+    .bar-prod { background: var(--terracotta); }
+
+    /* Mobile Artisan Frame */
+    .mobile-shell {
+      max-width: 430px;
+      margin: 0 auto;
+      background: var(--ivory);
+      border: 2px solid var(--ink);
+      border-radius: 22px;
+      padding: 20px;
+    }
+    .artisan-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--linen);
+      padding: 36px 0;
+      font-size: 13px;
+      color: var(--subdued);
+    }
+    .footer-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+
+    @media (max-width: 960px) {
+      .hero, .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; }
+      .hero-media img { height: 340px; }
+      .nav-inner { height: auto; padding: 12px 0; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="notice-bar">
+    TAANA — Hack Uttar Pradesh 2026 (Team QUAD, CAS AKTU Lucknow) · Interactive Static Preview on GitHub Pages.
+    Full Next.js + PostgreSQL + Gemini AI backend on
+    <a href="https://github.com/niishant-ai/taana-hack-up" target="_blank" rel="noopener">GitHub (main)</a>.
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <div class="brand">
+        <img src="./brand/taana-mark.svg" alt="TAANA mark" />
+        <span>TAANA</span>
+      </div>
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button class="tab-btn active" data-tab="explore">Explore Crafts</button>
+        <button class="tab-btn" data-tab="passport">Verify Passport</button>
+        <button class="tab-btn" data-tab="wholesale">Wholesale Planner</button>
+        <button class="tab-btn" data-tab="artisan">Artisan (EN / हिन्दी)</button>
+        <button class="tab-btn" data-tab="order">Order TNA-2026-1001</button>
+      </nav>
+      <button class="lang-toggle" id="globalLangBtn" title="Switch Artisan UI language">हिन्दी / EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: EXPLORE & DISTRICTS -->
+    <section id="tab-explore" class="panel active">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">One District One Product · Uttar Pradesh</div>
+          <h1>Made by hand.<br />Known by name.</h1>
+          <p>
+            Discover the crafts of Uttar Pradesh, meet the people behind them, and trace each piece back to its workshop through verifiable Craft Passports and capacity-aware wholesale fulfilment.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="switchTab('wholesale')">Plan a Wholesale Order</button>
+            <button class="btn btn-outline" onclick="switchTab('passport')">Verify a Craft Passport</button>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="./images/hero-chikankari.webp" alt="Lucknow artisan embroidering white chikankari on sage-green cotton" />
+          <div class="caption">Lucknow Chikankari · Bakhiya &amp; Phanda on Cotton Mulmul · Chowk, Lucknow</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Curated Collection</div>
+          <h2>Verified Workshop Pieces</h2>
+          <p>Every piece carries a unique Craft Passport ID linking stitch technique, workshop provenance, and wholesale capacity.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <img class="craft-img" src="./images/lucknow-chikankari-kurta.webp" alt="Lucknow Chikankari Mulmul Kurta" />
+          <div class="card-body">
+            <div class="meta-row">
+              <span>Lucknow · Chikankari</span>
+              <span class="badge badge-verified">Independently Verified</span>
+            </div>
+            <h3 style="margin: 4px 0 8px; font-size: 24px;">Bakhiya &amp; Phanda Mulmul Kurta</h3>
+            <p style="font-size: 13px; color: var(--subdued); margin: 0 0 14px;">
+              Hand-embroidered by Nazaakat Chikankari Collective, Chowk. 28 hrs handwork.
+            </p>
+            <div class="meta-row">
+              <span class="price">₹2,450 retail · ₹2,150 wholesale</span>
+              <button class="btn btn-outline" style="padding: 6px 11px; font-size: 12px;" onclick="openPassport('LKO-CHK-2026-0042')">Passport</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="craft-img" src="./images/varanasi-banarasi-silk.webp" alt="Varanasi Banarasi Katan Silk Saree" />
+          <div class="card-body">
+            <div class="meta-row">
+              <span>Varanasi · Banarasi Silk</span>
+              <span class="badge badge-verified">Cooperative Reviewed</span>
+            </div>
+            <h3 style="margin: 4px 0 8px; font-size: 24px;">Kadwa Katan Silk Brocade Saree</h3>
+            <p style="font-size: 13px; color: var(--subdued); margin: 0 0 14px;">
+              Handloom mulberry silk woven in Madanpura with pure tested zari motifs.
+            </p>
+            <div class="meta-row">
+              <span class="price">₹18,500 retail · ₹14,800 wholesale</span>
+              <button class="btn btn-outline" style="padding: 6px 11px; font-size: 12px;" onclick="switchTab('wholesale')">Allocate</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="craft-img" src="./images/moradabad-metal-craft.webp" alt="Moradabad Engraved Brass Vessel" />
+          <div class="card-body">
+            <div class="meta-row">
+              <span>Moradabad · Metal Craft</span>
+              <span class="badge badge-verified">Cooperative Reviewed</span>
+            </div>
+            <h3 style="margin: 4px 0 8px; font-size: 24px;">Hand-Chased Brass Urli Bowl</h3>
+            <p style="font-size: 13px; color: var(--subdued); margin: 0 0 14px;">
+              Sand-cast and hand-engraved solid brass with antique matte finish.
+            </p>
+            <div class="meta-row">
+              <span class="price">₹4,200 retail · ₹3,350 wholesale</span>
+              <button class="btn btn-outline" style="padding: 6px 11px; font-size: 12px;" onclick="switchTab('wholesale')">Allocate</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">8 Verified ODOP Districts</div>
+          <h2>Uttar Pradesh Craft Atlas</h2>
+          <p>Select a district to inspect its verified ODOP craft, cluster specialty, and sample workshop metrics.</p>
+        </div>
+      </div>
+
+      <div class="grid-4" id="districtButtons"></div>
+      <div class="card" style="margin-top: 20px;">
+        <div class="grid-2" style="align-items: center;">
+          <img id="districtImg" src="./images/lucknow-chikankari-kurta.webp" alt="District craft" style="width: 100%; height: 320px; object-fit: cover; display: block;" />
+          <div class="card-body" style="padding: 28px;">
+            <div class="eyebrow" id="districtRegion">Central Uttar Pradesh</div>
+            <h3 id="districtTitle" style="font-size: 36px; margin: 0 0 10px;">Lucknow — Chikankari &amp; Zari-Zardozi</h3>
+            <p id="districtDesc" style="color: var(--subdued); margin: 0 0 18px;"></p>
+            <div class="meta-row" style="border-top: 1px solid var(--border); padding-top: 14px;">
+              <span id="districtMeta">4 Seeded Workshops · 82 pcs/week uncommitted capacity</span>
+              <button class="btn btn-primary" onclick="switchTab('wholesale')">Check Capacity</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CRAFT PASSPORT VERIFIER -->
+    <section id="tab-passport" class="panel">
+      <div class="eyebrow">Cryptographic Provenance · SHA-256 Hash Chain + HMAC-SHA256</div>
+      <h2 style="font-size: 44px; margin: 0 0 10px;">Verify a Craft Passport</h2>
+      <p style="color: var(--subdued); max-width: 640px; margin: 0 0 22px;">
+        Enter a Craft Passport ID or select a seeded record below. Public verification enforces strict PII isolation (workshop identity and craft lineage only — never artisan phone numbers or home addresses).
+      </p>
+
+      <div class="input-row">
+        <input id="passportInput" class="text-input" value="LKO-CHK-2026-0042" placeholder="e.g. LKO-CHK-2026-0042" />
+        <button class="btn btn-primary" onclick="renderPassport()">Verify Passport</button>
+      </div>
+      <div class="btn-row" style="margin-bottom: 24px;">
+        <button class="btn btn-outline" style="padding: 7px 12px; font-size: 12px;" onclick="openPassport('LKO-CHK-2026-0042')">LKO-CHK-2026-0042 (Verified)</button>
+        <button class="btn btn-outline" style="padding: 7px 12px; font-size: 12px;" onclick="openPassport('LKO-CHK-2026-0099')">LKO-CHK-2026-0099 (Revoked)</button>
+        <button class="btn btn-outline" style="padding: 7px 12px; font-size: 12px;" onclick="openPassport('LKO-CHK-2026-0050')">LKO-CHK-2026-0050 (Under Review)</button>
+        <button class="btn btn-outline" style="padding: 7px 12px; font-size: 12px;" onclick="openPassport('LKO-CHK-2026-0046')">LKO-CHK-2026-0046 (Self-Declared)</button>
+        <button class="btn btn-outline" style="padding: 7px 12px; font-size: 12px;" onclick="openPassport('FAKE-ID-9999')">FAKE-ID-9999 (Unknown)</button>
+      </div>
+
+      <div id="passportResult" class="card"></div>
+    </section>
+
+    <!-- TAB 3: CAPACITY-AWARE WHOLESALE PLANNER -->
+    <section id="tab-wholesale" class="panel">
+      <div class="eyebrow">Deterministic Multi-Workshop Allocation Engine</div>
+      <h2 style="font-size: 44px; margin: 0 0 10px;">Capacity-Aware Wholesale Planner</h2>
+      <p style="color: var(--subdued); max-width: 680px; margin: 0 0 24px;">
+        Splits large international or domestic wholesale orders across verified Lucknow Chikankari workshops using real uncommitted weekly capacity, finishing buffers, and unit budget constraints — with zero LLM arithmetic.
+      </p>
+
+      <div class="grid-2" style="align-items: start;">
+        <div class="card card-body">
+          <h3 style="font-size: 26px; margin: 0 0 16px;">Order Parameters</h3>
+          <div style="display: grid; gap: 14px;">
+            <label>
+              <div style="font-size: 13px; font-weight: 600; margin-bottom: 5px;">Requested Quantity (pieces): <span id="qtyLabel">60</span></div>
+              <input id="qtyRange" type="range" min="10" max="150" step="5" value="60" style="width: 100%;" oninput="runAllocation()" />
+            </label>
+            <label>
+              <div style="font-size: 13px; font-weight: 600; margin-bottom: 5px;">Delivery Window (days): <span id="daysLabel">30</span></div>
+              <input id="daysRange" type="range" min="14" max="60" step="2" value="30" style="width: 100%;" oninput="runAllocation()" />
+            </label>
+            <label>
+              <div style="font-size: 13px; font-weight: 600; margin-bottom: 5px;">Max Unit Budget (₹ INR): <span id="budgetLabel">2500</span></div>
+              <input id="budgetRange" type="range" min="1900" max="3200" step="50" value="2500" style="width: 100%;" oninput="runAllocation()" />
+            </label>
+            <div style="font-size: 12px; color: var(--subdued); background: var(--linen); padding: 12px; border-radius: 8px;">
+              Finishing &amp; QC buffer: <strong>5 days</strong> deducted from delivery window before computing available production weeks per workshop.
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-body" id="allocationSummary"></div>
+      </div>
+
+      <div class="card" style="margin-top: 22px; overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Workshop (Lucknow Cluster)</th>
+              <th class="num">Uncommitted / wk</th>
+              <th class="num">Window Cap</th>
+              <th class="num">Unit Price (₹)</th>
+              <th class="num">Allocated Qty</th>
+              <th class="num">Subtotal (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="allocationTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: BILINGUAL ARTISAN WORKSPACE -->
+    <section id="tab-artisan" class="panel">
+      <div class="section-head" style="margin-top: 0;">
+        <div>
+          <div class="eyebrow">Mobile-First · Low Digital Literacy Design</div>
+          <h2>Artisan Workspace (English / हिन्दी)</h2>
+          <p>Large, clear action cards for Shabana Begum (Nazaakat Chikankari Collective, Chowk, Lucknow). Switch languages live below.</p>
+        </div>
+        <button class="btn btn-primary" onclick="toggleArtisanLang()" id="artisanLangBtn">हिन्दी में देखें (Switch to Hindi)</button>
+      </div>
+
+      <div class="mobile-shell" id="artisanApp"></div>
+    </section>
+
+    <!-- TAB 5: DISTRIBUTED ORDER & EXPORT INVOICE -->
+    <section id="tab-order" class="panel">
+      <div class="eyebrow">Supply Chain &amp; Order Intelligence</div>
+      <h2 style="font-size: 44px; margin: 0 0 10px;">Distributed Order TNA-2026-1001</h2>
+      <p style="color: var(--subdued); max-width: 680px; margin: 0 0 24px;">
+        Mayfair Atelier (London, UK) · 60 Hand-Embroidered Lucknow Chikankari Mulmul Kurtas split across 4 verified workshops.
+      </p>
+
+      <div class="card card-body" style="margin-bottom: 22px;">
+        <div class="meta-row" style="margin-bottom: 10px;">
+          <strong>Aggregate Fulfilment Progress (60 Pieces)</strong>
+          <span>42 Completed · 12 In Quality Check · 6 Active Production</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-done" style="width: 70%;"></div>
+          <div class="bar-qc" style="width: 20%;"></div>
+          <div class="bar-prod" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="overflow-x: auto;">
+          <div class="card-body" style="padding-bottom: 8px;">
+            <h3 style="font-size: 26px; margin: 0;">Workshop Split Breakdown</h3>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Workshop</th>
+                <th class="num">Assigned</th>
+                <th class="num">Stage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Nazaakat Chikankari Collective</td><td class="num">22 pcs</td><td class="num"><span class="badge badge-verified">Completed</span></td></tr>
+              <tr><td>Amina Zardozi &amp; Chikan Atelier</td><td class="num">20 pcs</td><td class="num"><span class="badge badge-verified">Completed</span></td></tr>
+              <tr><td>Gomti Heritage Handwork Guild</td><td class="num">12 pcs</td><td class="num"><span class="badge badge-review">Quality Check</span></td></tr>
+              <tr><td>Chowk Fine Mulmul Artisans</td><td class="num">6 pcs</td><td class="num"><span class="badge">In Production</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card card-body">
+          <div class="meta-row">
+            <span class="eyebrow" style="margin: 0;">Export Commercial Invoice Preview</span>
+            <span class="badge">HSN 6206 30 00</span>
+          </div>
+          <h3 style="font-size: 26px; margin: 8px 0 14px;">INV-TNA-2026-1001</h3>
+          <div style="font-size: 13px; display: grid; gap: 6px; margin-bottom: 16px;">
+            <div><strong>Exporter:</strong> Lucknow Chikankari Cooperative Federation, Uttar Pradesh, India</div>
+            <div><strong>Consignee:</strong> Mayfair Atelier Ltd., London, United Kingdom</div>
+            <div><strong>Incoterms:</strong> FOB Indira Gandhi International Airport (DEL)</div>
+            <div><strong>Total Value:</strong> ₹1,45,300 INR (~$1,729 USD est.)</div>
+            <div><strong>Provenance Batch:</strong> 60 QR-tagged Craft Passports (LKO-CHK-2026-0042 series)</div>
+          </div>
+          <div style="font-size: 12px; color: var(--subdued); background: var(--linen); padding: 10px 12px; border-radius: 6px;">
+            Simulated export preview for demonstration. Full printable PDF/HTML invoice and 12-stage state transitions run on the Next.js server in <code>main</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong style="color: var(--ink);">TAANA — Team QUAD</strong><br />
+        Vikki Kharwar · Shivam Shukla · Shubh Rai · Nishant Kumar<br />
+        Centre for Advanced Studies, AKTU Lucknow · Hack Uttar Pradesh 2026
+      </div>
+      <div style="text-align: right;">
+        <a href="https://github.com/niishant-ai/taana-hack-up" target="_blank" rel="noopener" style="text-decoration: underline;">Source Repository on GitHub</a><br />
+        Built with Next.js, TypeScript, Drizzle ORM, PostgreSQL &amp; Google Gemini API
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DISTRICTS = [
+      { id: "lucknow", name: "Lucknow", craft: "Chikankari & Zari-Zardozi", region: "Central Uttar Pradesh", img: "./images/lucknow-chikankari-kurta.webp", desc: "Intricate white-on-white shadow-work embroidery (Bakhiya, Phanda, Murri, Jaali) practiced across Chowk and old Lucknow.", meta: "4 Seeded Workshops · 82 pcs/week capacity" },
+      { id: "varanasi", name: "Varanasi", craft: "Banarasi Silk Saree", region: "Eastern Uttar Pradesh", img: "./images/varanasi-banarasi-silk.webp", desc: "Fine mulberry Katan silk and brocade handloom weaving with intricate kadwa zari motifs.", meta: "2 Seeded Workshops · 18 sarees/week capacity" },
+      { id: "moradabad", name: "Moradabad", craft: "Metal Craft & Brassware", region: "Western Uttar Pradesh", img: "./images/moradabad-metal-craft.webp", desc: "Sand-cast, hand-chased, and engraved brass vessels and architectural metalwork.", meta: "2 Seeded Workshops · 45 units/week capacity" },
+      { id: "bhadohi", name: "Bhadohi", craft: "Hand-Knotted Carpets", region: "Eastern Uttar Pradesh", img: "./images/bhadohi-carpet.webp", desc: "Wool and silk hand-knotted carpets and flatweave dhurries from India's carpet belt.", meta: "1 Seeded Workshop · 12 rugs/month capacity" },
+      { id: "firozabad", name: "Firozabad", craft: "Glassware", region: "Western Uttar Pradesh", img: "./images/firozabad-glassware.webp", desc: "Mouth-blown decorative glass lamps, tableware, and traditional hand-finished bangles.", meta: "1 Seeded Workshop · 120 pieces/week capacity" },
+      { id: "kannauj", name: "Kannauj", craft: "Traditional Attar Perfume", region: "Central Uttar Pradesh", img: "./images/kannauj-perfume.webp", desc: "Hydro-distilled botanical attars crafted in copper deg-bhapka stills over sandalwood base.", meta: "1 Seeded Distillery · 90 flacons/week capacity" },
+      { id: "saharanpur", name: "Saharanpur", craft: "Wood Craft", region: "Western Uttar Pradesh", img: "./images/saharanpur-gorakhpur-craft.webp", desc: "Hand-carved sheesham wood screens, jaali panels, and inlaid heirloom furniture.", meta: "1 Seeded Workshop · 24 pieces/week capacity" },
+      { id: "gorakhpur", name: "Gorakhpur", craft: "Terracotta", region: "Eastern Uttar Pradesh", img: "./images/saharanpur-gorakhpur-craft.webp", desc: "Hand-sculpted clay figures and architectural terracotta baked in traditional village kilns.", meta: "1 Seeded Cluster · 40 pieces/week capacity" }
+    ];
+
+    const PASSPORTS = {
+      "LKO-CHK-2026-0042": {
+        trust: "INDEPENDENTLY_VERIFIED",
+        badgeClass: "badge-verified",
+        label: "Independently Verified",
+        product: "Bakhiya & Phanda Hand-Embroidered Mulmul Kurta",
+        workshop: "Nazaakat Chikankari Collective · Chowk, Lucknow",
+        hashValid: true,
+        events: [
+          { stage: "Material Sourced", actor: "Nazaakat Collective", date: "2026-11-18", hash: "a7c9e21f...901b" },
+          { stage: "Block Printing (Chhapai)", actor: "Master Printer, Chowk", date: "2026-11-20", hash: "4d11b80a...3f22" },
+          { stage: "Hand Embroidery (Bakhiya & Phanda)", actor: "Shabana Begum", date: "2026-11-28", hash: "89ef3c12...71c0" },
+          { stage: "Wash, Starch & Finishing", actor: "Lucknow Craft Finishing Unit", date: "2026-12-03", hash: "c02a66d9...5e44" },
+          { stage: "Cooperative Quality Inspection", actor: "Rafiq Ahmad (Cooperative)", date: "2026-12-06", hash: "7b55f09e...1a8d" },
+          { stage: "Independent Provenance Verification", actor: "Meera Verma (Reviewer)", date: "2026-12-09", hash: "f3812d4a...6b7e" }
+        ]
+      },
+      "LKO-CHK-2026-0099": {
+        trust: "REVOKED",
+        badgeClass: "badge-revoked",
+        label: "Revoked — Do Not Treat As Authentic",
+        product: "White Cotton Kurta (Flagged Machine-Work Discrepancy)",
+        workshop: "Suspended Listing · Lucknow",
+        hashValid: true,
+        revocationReason: "Independent audit identified machine-embroidered panels substituted after initial submission. Passport permanently revoked in append-only ledger.",
+        events: [
+          { stage: "Initial Self-Declaration", actor: "Workshop Submission", date: "2026-11-12", hash: "110fa29c...82d1" },
+          { stage: "Suspicious Scan Flagged", actor: "Buyer Verification Report", date: "2026-12-01", hash: "5e92c44b...0a90" },
+          { stage: "Passport Revoked", actor: "Meera Verma (Reviewer)", date: "2026-12-04", hash: "e771b00f...d319" }
+        ]
+      },
+      "LKO-CHK-2026-0050": {
+        trust: "UNDER_REVIEW",
+        badgeClass: "badge-review",
+        label: "Under Independent Review",
+        product: "Jaali Work Chanderi Dupatta",
+        workshop: "Gomti Heritage Handwork Guild · Lucknow",
+        hashValid: true,
+        events: [
+          { stage: "Material & Loom Logged", actor: "Gomti Heritage Guild", date: "2026-12-02", hash: "33ab891d...4c01" },
+          { stage: "Submitted for Independent Audit", actor: "Rafiq Ahmad (Cooperative)", date: "2026-12-12", hash: "99fe01c3...b208" }
+        ]
+      },
+      "LKO-CHK-2026-0046": {
+        trust: "SELF_DECLARED",
+        badgeClass: "badge",
+        label: "Self-Declared by Artisan",
+        product: "Pastel Cotton Chikankari Tunic",
+        workshop: "Chowk Fine Mulmul Artisans · Lucknow",
+        hashValid: true,
+        events: [
+          { stage: "Artisan Self-Declaration Logged", actor: "Workshop Lead", date: "2026-12-15", hash: "66cd440a...19ef" }
+        ]
+      }
+    };
+
+    const WORKSHOPS = [
+      { name: "Nazaakat Chikankari Collective", weeklyCap: 12, unitPrice: 2150 },
+      { name: "Amina Zardozi & Chikan Atelier", weeklyCap: 10, unitPrice: 2280 },
+      { name: "Gomti Heritage Handwork Guild", weeklyCap: 9, unitPrice: 2420 },
+      { name: "Chowk Fine Mulmul Artisans", weeklyCap: 7, unitPrice: 2650 }
+    ];
+
+    let artisanLang = "hi";
+    let artisanCap = 12;
+    let offerStatus = "pending";
+
+    function switchTab(name) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      document.querySelector(`.tab-btn[data-tab="${name}"]`).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function selectDistrict(id) {
+      const d = DISTRICTS.find(x => x.id === id) || DISTRICTS[0];
+      document.getElementById("districtRegion").textContent = d.region;
+      document.getElementById("districtTitle").textContent = `${d.name} — ${d.craft}`;
+      document.getElementById("districtDesc").textContent = d.desc;
+      document.getElementById("districtMeta").textContent = d.meta;
+      document.getElementById("districtImg").src = d.img;
+      document.querySelectorAll(".district-pill").forEach(el => {
+        el.classList.toggle("active", el.dataset.id === d.id);
+      });
+    }
+
+    function initDistricts() {
+      const wrap = document.getElementById("districtButtons");
+      wrap.innerHTML = DISTRICTS.map(d => `
+        <button class="district-pill" data-id="${d.id}" onclick="selectDistrict('${d.id}')">
+          <strong>${d.name}</strong>
+          <small>${d.craft}</small>
+        </button>
+      `).join("");
+      selectDistrict("lucknow");
+    }
+
+    function openPassport(id) {
+      document.getElementById("passportInput").value = id;
+      switchTab("passport");
+      renderPassport();
+    }
+
+    function renderPassport() {
+      const id = document.getElementById("passportInput").value.trim().toUpperCase();
+      const box = document.getElementById("passportResult");
+      const rec = PASSPORTS[id];
+      if (!rec) {
+        box.innerHTML = `
+          <div class="card-body">
+            <span class="badge badge-revoked">UNKNOWN_IDENTIFIER</span>
+            <h3 style="font-size: 30px; margin: 10px 0 8px;">No Craft Passport found for "${id || "empty"}"</h3>
+            <p style="color: var(--subdued); margin: 0;">Check the printed QR tag ID or report a suspected counterfeit label to the cooperative verification desk.</p>
+          </div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="card-body">
+          <div class="meta-row" style="margin-bottom: 12px;">
+            <span class="badge ${rec.badgeClass}">${rec.label}</span>
+            <span class="hash-code">SHA-256 Chain: INTACT · HMAC-SHA256 Signed · PII Isolated</span>
+          </div>
+          <h3 style="font-size: 32px; margin: 0 0 6px;">${rec.product}</h3>
+          <p style="color: var(--subdued); margin: 0 0 14px;">${rec.workshop} · Passport ID: <strong>${id}</strong></p>
+          ${rec.revocationReason ? `<div style="background:#F8E6E2;border:1px solid #E2B4AA;color:#A44832;padding:12px;border-radius:8px;font-size:13px;margin-bottom:16px;"><strong>Revocation Notice:</strong> ${rec.revocationReason}</div>` : ""}
+          <div class="timeline">
+            ${rec.events.map(ev => `
+              <div class="tl-item">
+                <div style="font-weight: 600;">${ev.stage}</div>
+                <div style="font-size: 13px; color: var(--subdued);">${ev.actor} · ${ev.date}</div>
+                <div style="margin-top: 4px;"><span class="hash-code">sha256:${ev.hash}</span></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>`;
+    }
+
+    function runAllocation() {
+      const qty = Number(document.getElementById("qtyRange").value);
+      const days = Number(document.getElementById("daysRange").value);
+      const maxBudget = Number(document.getElementById("budgetRange").value);
+      document.getElementById("qtyLabel").textContent = qty;
+      document.getElementById("daysLabel").textContent = days;
+      document.getElementById("budgetLabel").textContent = maxBudget.toLocaleString("en-IN");
+
+      const prodWeeks = Math.max(0, (days - 5) / 7);
+      let remaining = qty;
+      let totalCost = 0;
+      let allocatedTotal = 0;
+      let eligibleWeeklySum = 0;
+
+      const rows = WORKSHOPS.map(w => {
+        const eligible = w.unitPrice <= maxBudget;
+        const windowCap = eligible ? Math.floor(w.weeklyCap * prodWeeks) : 0;
+        if (eligible) eligibleWeeklySum += w.weeklyCap;
+        const alloc = eligible ? Math.min(remaining, windowCap) : 0;
+        remaining -= alloc;
+        allocatedTotal += alloc;
+        totalCost += alloc * w.unitPrice;
+        return { ...w, eligible, windowCap, alloc, subtotal: alloc * w.unitPrice };
+      });
+
+      const shortfall = Math.max(0, qty - allocatedTotal);
+      const weightedAvg = allocatedTotal > 0 ? Math.round(totalCost / allocatedTotal) : 0;
+      const earliestDays = eligibleWeeklySum > 0 ? Math.ceil((qty / eligibleWeeklySum) * 7) + 5 : null;
+
+      document.getElementById("allocationSummary").innerHTML = `
+        <div class="meta-row">
+          <span class="eyebrow" style="margin: 0;">Deterministic Plan</span>
+          <span class="badge ${shortfall === 0 ? "badge-verified" : "badge-review"}">${shortfall === 0 ? "Fully Allocatable" : `Shortfall: ${shortfall} pcs`}</span>
+        </div>
+        <h3 style="font-size: 32px; margin: 8px 0 14px;">${allocatedTotal} / ${qty} pieces allocated</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 14px;">
+          <div style="background: var(--linen); padding: 12px; border-radius: 8px;">
+            <div style="font-size: 12px; color: var(--subdued);">Total Estimated Cost</div>
+            <div class="price" style="font-size: 20px;">₹${totalCost.toLocaleString("en-IN")}</div>
+          </div>
+          <div style="background: var(--linen); padding: 12px; border-radius: 8px;">
+            <div style="font-size: 12px; color: var(--subdued);">Weighted Avg / Unit</div>
+            <div class="price" style="font-size: 20px;">₹${weightedAvg.toLocaleString("en-IN")}</div>
+          </div>
+        </div>
+        ${shortfall > 0 ? `<p style="font-size: 13px; color: var(--terracotta); margin: 14px 0 0;">${earliestDays ? `Earliest feasible window at ₹${maxBudget} cap: <strong>${earliestDays} days</strong> (including 5-day QC buffer).` : "No workshops match the current unit budget cap."}</p>` : `<p style="font-size: 13px; color: var(--forest); margin: 14px 0 0;">All ${qty} pieces fit within uncommitted capacity across ${rows.filter(r => r.alloc > 0).length} verified Lucknow workshops.</p>`}
+      `;
+
+      document.getElementById("allocationTable").innerHTML = rows.map(r => `
+        <tr style="${r.eligible ? "" : "opacity:0.45;"}">
+          <td><strong>${r.name}</strong>${r.eligible ? "" : " <small>(Above budget cap)</small>"}</td>
+          <td class="num">${r.weeklyCap}</td>
+          <td class="num">${r.windowCap}</td>
+          <td class="num">₹${r.unitPrice.toLocaleString("en-IN")}</td>
+          <td class="num"><strong>${r.alloc}</strong></td>
+          <td class="num">₹${r.subtotal.toLocaleString("en-IN")}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderArtisan() {
+      const isHi = artisanLang === "hi";
+      document.getElementById("artisanLangBtn").textContent = isHi ? "Switch to English" : "हिन्दी में देखें (Switch to Hindi)";
+      const offerText = offerStatus === "accepted"
+        ? (isHi ? "स्वीकृत — 22 पीस की क्षमता आरक्षित" : "Accepted — 22 pcs capacity reserved")
+        : offerStatus === "countered"
+          ? (isHi ? "प्रस्ताव भेजा गया — 18 पीस / 25 दिन" : "Counteroffer sent — 18 pcs / 25 days")
+          : (isHi ? "लंदन बुटीक से नया थोक अनुरोध (22 कुर्ते · ₹2,150/पीस)" : "New Wholesale Offer from London Boutique (22 Kurtas · ₹2,150/pc)");
+
+      document.getElementById("artisanApp").innerHTML = `
+        <div class="${isHi ? "hi" : ""}">
+          <div class="meta-row" style="margin-bottom: 12px;">
+            <strong style="color: var(--forest);">${isHi ? "नमस्ते, शबाना बेगम" : "Hello, Shabana Begum"}</strong>
+            <span class="badge badge-verified">${isHi ? "सत्यापित कार्यशाला" : "Verified Workshop"}</span>
+          </div>
+
+          <div class="artisan-card">
+            <div style="font-size: 12px; color: var(--subdued);">${isHi ? "साप्ताहिक उत्पादन क्षमता" : "Weekly Production Capacity"}</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+              <strong style="font-size: 24px;">${artisanCap} ${isHi ? "पीस / सप्ताह" : "pcs / week"}</strong>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-outline" style="padding:6px 12px;" onclick="artisanCap=Math.max(4,artisanCap-2);renderArtisan()">-</button>
+                <button class="btn btn-primary" style="padding:6px 12px;" onclick="artisanCap=Math.min(30,artisanCap+2);renderArtisan()">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="artisan-card">
+            <div style="font-size: 12px; color: var(--brass); font-weight: 600;">${isHi ? "थोक ऑर्डर प्रस्ताव" : "Wholesale Allocation Offer"}</div>
+            <div style="margin: 8px 0 12px; font-weight: 600;">${offerText}</div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" style="flex:1; padding:10px;" onclick="offerStatus='accepted';renderArtisan()">${isHi ? "स्वीकार करें" : "Accept Offer"}</button>
+              <button class="btn btn-outline" style="flex:1; padding:10px;" onclick="offerStatus='countered';renderArtisan()">${isHi ? "बदलाव सुझाएँ" : "Counteroffer"}</button>
+            </div>
+          </div>
+
+          <div class="artisan-card" style="margin-bottom: 0;">
+            <div style="font-size: 12px; color: var(--subdued);">${isHi ? "सक्रिय क्राफ्ट पासपोर्ट लेबल" : "Active Craft Passport Labels"}</div>
+            <div style="margin: 6px 0 10px; font-weight: 600;">LKO-CHK-2026-0042 · ${isHi ? "8 सत्यापित चरण" : "8 verified steps"}</div>
+            <button class="btn btn-accent" style="width:100%; padding:10px;" onclick="openPassport('LKO-CHK-2026-0042')">${isHi ? "पासपोर्ट और QR देखें" : "View Passport & QR"}</button>
+          </div>
+        </div>`;
+    }
+
+    function toggleArtisanLang() {
+      artisanLang = artisanLang === "hi" ? "en" : "hi";
+      renderArtisan();
+    }
+    document.getElementById("globalLangBtn").addEventListener("click", () => {
+      switchTab("artisan");
+      toggleArtisanLang();
+    });
+
+    initDistricts();
+    renderPassport();
+    runAllocation();
+    renderArtisan();
+  </script>
+</body>
+</html>
