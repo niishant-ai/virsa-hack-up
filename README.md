@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="public/brand/virsa-banner.svg" alt="VIRSA विरासत — Made by hand. Known by name." width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/virsa-banner-obsidian.png" />
+    <source media="(prefers-color-scheme: light)" srcset="public/brand/virsa-banner-emerald.png" />
+    <img src="public/brand/virsa-banner-emerald.png" alt="VIRSA विरासत — Made by hand. Known by name." width="100%" />
+  </picture>
 </p>
 
 <p align="center">
