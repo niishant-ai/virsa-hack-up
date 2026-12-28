@@ -1,9 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/brand/virsa-banner-obsidian.png" />
-    <source media="(prefers-color-scheme: light)" srcset="public/brand/virsa-banner-emerald.png" />
-    <img src="public/brand/virsa-banner-emerald.png" alt="VIRSA विरासत — Made by hand. Known by name." width="100%" />
-  </picture>
+  <img src="public/brand/virsa-banner-emerald.png" alt="VIRSA विरासत — Made by hand. Known by name." width="100%" />
 </p>
 
 <p align="center">
@@ -44,26 +40,34 @@ Uttar Pradesh's **One District One Product (ODOP)** clusters produce globally so
 
 ## Mobile Experience (`390px` Responsive Views)
 
-<table width="100%">
+<table>
   <tr>
-    <th width="33%" align="center">Editorial Home</th>
-    <th width="33%" align="center">2-Column Marketplace</th>
-    <th width="33%" align="center">Product Detail &amp; Passport</th>
+    <td align="center" width="33.33%">
+      <img src="docs/screenshots/virsa-mobile-home.png" alt="VIRSA Mobile Home" width="260" /><br />
+      <sub><b>Home</b></sub>
+    </td>
+    <td align="center" width="33.33%">
+      <img src="docs/screenshots/virsa-mobile-marketplace.png" alt="VIRSA Mobile Marketplace" width="260" /><br />
+      <sub><b>Catalog</b></sub>
+    </td>
+    <td align="center" width="33.33%">
+      <img src="docs/screenshots/virsa-mobile-product.png" alt="VIRSA Mobile Product" width="260" /><br />
+      <sub><b>Product</b></sub>
+    </td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/virsa-mobile-home.png" alt="VIRSA Mobile Homepage" width="100%" /></td>
-    <td align="center"><img src="docs/screenshots/virsa-mobile-marketplace.png" alt="VIRSA Mobile Marketplace" width="100%" /></td>
-    <td align="center"><img src="docs/screenshots/virsa-mobile-product.png" alt="VIRSA Mobile Product Detail" width="100%" /></td>
-  </tr>
-  <tr>
-    <th width="33%" align="center">Craft Passport Verification</th>
-    <th width="33%" align="center">Wholesale &amp; Gemini AI</th>
-    <th width="33%" align="center">Bilingual हिन्दी Mode</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/screenshots/virsa-mobile-passport.png" alt="VIRSA Mobile Craft Passport" width="100%" /></td>
-    <td align="center"><img src="docs/screenshots/virsa-mobile-wholesale.png" alt="VIRSA Mobile Wholesale Planner" width="100%" /></td>
-    <td align="center"><img src="docs/screenshots/virsa-mobile-hindi.png" alt="VIRSA Mobile Hindi Storefront" width="100%" /></td>
+    <td align="center" width="33.33%">
+      <img src="docs/screenshots/virsa-mobile-passport.png" alt="VIRSA Mobile Passport" width="260" /><br />
+      <sub><b>Passport</b></sub>
+    </td>
+    <td align="center" width="33.33%">
+      <img src="docs/screenshots/virsa-mobile-wholesale.png" alt="VIRSA Mobile Wholesale" width="260" /><br />
+      <sub><b>Wholesale AI</b></sub>
+    </td>
+    <td align="center" width="33.33%">
+      <img src="docs/screenshots/virsa-mobile-hindi.png" alt="VIRSA Mobile Hindi" width="260" /><br />
+      <sub><b>हिन्दी Mode</b></sub>
+    </td>
   </tr>
 </table>
 
