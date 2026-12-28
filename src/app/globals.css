@@ -1,7 +1,31 @@
 :root {
-  --font-instrument-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-manrope: "Manrope", system-ui, -apple-system, sans-serif;
-  --font-noto-devanagari: "Noto Sans Devanagari", "Manrope", sans-serif;
+  color-scheme: light;
+  --font-bricolage: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-instrument-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-noto-devanagari: "Noto Sans Devanagari", "Instrument Sans", sans-serif;
+
+  /* VIRSA Editorial Design Tokens */
+  --cream: #fbf6e9;
+  --butter: #f3e9cf;
+  --paper: #fffdf6;
+  --ink: #2b251f;
+  --mut: #6a6055;
+  --green: #14594a;
+  --gold: #eaa92f;
+  --hairline: #ddcfa9;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Backward-compatible legacy vars */
+  --taana-forest: #14594a;
+  --taana-ink: #0f4539;
+  --taana-ivory: #fbf6e9;
+  --taana-linen: #f3e9cf;
+  --taana-terracotta: #a44832;
+  --taana-brass: #b48324;
+  --taana-charcoal: #2b251f;
+  --taana-subdued: #6a6055;
+  --taana-border: #ddcfa9;
+  --taana-white: #fffdf6;
 }
 
 @tailwind base;
@@ -9,41 +33,29 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --taana-forest: #173F35;
-    --taana-ink: #172D27;
-    --taana-ivory: #F8F6EF;
-    --taana-linen: #EEE9DE;
-    --taana-terracotta: #A44832;
-    --taana-brass: #A17A48;
-    --taana-charcoal: #202924;
-    --taana-subdued: #5B665D;
-    --taana-border: #DCDDD3;
-    --taana-white: #FFFFFF;
-  }
-
   html {
-    background-color: var(--taana-ivory);
-    color: var(--taana-charcoal);
+    background-color: var(--cream);
+    color: var(--ink);
     scroll-behavior: smooth;
     overflow-x: clip;
   }
 
   body {
-    background-color: var(--taana-ivory);
-    color: var(--taana-charcoal);
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-instrument-sans);
     font-feature-settings: "kern" 1, "liga" 1;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: #173F35;
-    color: #F8F6EF;
+    background-color: var(--green);
+    color: var(--paper);
   }
 
   *:focus-visible {
-    outline: 2px solid #173F35;
+    outline: 3px solid var(--gold);
     outline-offset: 2px;
   }
 }
@@ -52,18 +64,24 @@
   font-variant-numeric: tabular-nums;
 }
 
-.font-editorial {
-  font-family: var(--font-instrument-serif), Georgia, serif;
-  letter-spacing: -0.02em;
+.font-editorial,
+.virsa-disp {
+  font-family: var(--font-bricolage);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
 }
 
 /* Devanagari optical adjustment: prevent Latin tight tracking from crowding matras */
 html[lang="hi"] .font-editorial,
-:lang(hi) .font-editorial {
-  font-family: var(--font-noto-devanagari), "Manrope", sans-serif;
+html[lang="hi"] .virsa-disp,
+:lang(hi) .font-editorial,
+:lang(hi) .virsa-disp {
+  font-family: var(--font-noto-devanagari), var(--font-bricolage), sans-serif;
   letter-spacing: 0;
-  line-height: 1.24;
-  font-weight: 600;
+  line-height: 1.2;
+  font-weight: 700;
 }
 
 html[lang="hi"] body {
@@ -79,11 +97,321 @@ html[lang="hi"] body {
   scrollbar-width: none;
 }
 
+/* ============================================================================
+   VIRSA EDITORIAL PATTERN SYSTEM & INTERACTIONS (from GitHub Pages design)
+   ============================================================================ */
+
+.virsa-w {
+  width: min(1240px, 100% - 2.4rem);
+  margin-inline: auto;
+}
+
+/* Floating pill header with smooth scroll-down hide */
+.virsa-pill-header {
+  position: fixed;
+  z-index: 50;
+  top: calc(12px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  width: min(980px, 100% - 1.25rem);
+  background: rgb(255 253 246 / 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgb(221 207 169 / 0.7);
+  border-radius: 99px;
+  box-shadow: 0 8px 30px rgb(80 60 20 / 0.1);
+  transition: transform 0.45s var(--ease-expo), opacity 0.35s var(--ease-expo);
+}
+
+.virsa-pill-header.is-hidden {
+  transform: translateX(-50%) translateY(-220%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Tactile Indian textile background patterns with soft top/bottom fade */
+.virsa-pat {
+  position: relative;
+  isolation: isolate;
+}
+
+.virsa-pat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--pat);
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  pointer-events: none;
+}
+
+.p-booti {
+  --pat: radial-gradient(circle, rgb(169 130 58 / 0.3) 2px, transparent 3px) 0 0 / 34px 34px;
+}
+
+.p-weave {
+  --pat: repeating-linear-gradient(0deg, rgb(20 89 74 / 0.07) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(90deg, rgb(169 130 58 / 0.12) 0 1px, transparent 1px 16px);
+}
+
+.p-jaali {
+  --pat: radial-gradient(circle, transparent 17px, rgb(169 130 58 / 0.2) 18px 19px, transparent 20px) 0 0 / 38px 38px;
+}
+
+.p-brocade {
+  --pat: repeating-linear-gradient(45deg, rgb(169 130 58 / 0.13) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(-45deg, rgb(169 130 58 / 0.13) 0 1px, transparent 1px 26px);
+}
+
+.p-rings {
+  --pat: repeating-radial-gradient(circle at 100% 20%, transparent 0 34px, rgb(20 89 74 / 0.13) 34px 35px);
+}
+
+.p-waves {
+  --pat: repeating-radial-gradient(circle at 50% 100%, transparent 0 11px, rgb(169 130 58 / 0.2) 11px 12px) 0 0 / 76px 38px;
+}
+
+.p-booti::before,
+.p-jaali::before {
+  animation: virsa-pan 60s linear infinite;
+}
+
+@keyframes virsa-pan {
+  to {
+    background-position: 340px 340px;
+  }
+}
+
+/* Pill buttons */
+.virsa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 99px;
+  background: var(--green);
+  color: var(--paper);
+  padding: 0.78rem 1.45rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-expo), background 0.25s ease, color 0.25s ease;
+}
+
+.virsa-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.virsa-btn-alt {
+  background: var(--butter);
+  color: var(--ink);
+}
+
+.virsa-btn-alt:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Butter rounded band */
+.virsa-band {
+  background: var(--butter);
+  border-radius: clamp(24px, 5vw, 56px);
+  margin: 0 clamp(0.5rem, 2vw, 1.5rem);
+}
+
+/* Gold-sweep district row */
+.virsa-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.1rem 1rem;
+  border-bottom: 1px solid var(--hairline);
+  background: linear-gradient(var(--gold), var(--gold)) 0 100% / 100% 0 no-repeat;
+  transition: background-size 0.5s var(--ease-expo), padding 0.5s var(--ease-expo);
+  text-decoration: none;
+}
+
+.virsa-row:hover {
+  background-size: 100% 100%;
+  padding-left: 2rem;
+}
+
+/* Squarish 1:1 top/bottom faded 3-column animated collage */
+.virsa-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.5rem, 1.6vw, 1.25rem);
+  height: clamp(340px, 62vh, 620px);
+  overflow: hidden;
+  margin-top: 2rem;
+  -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+}
+
+.virsa-cols-track {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.6vw, 1.25rem);
+  will-change: transform;
+}
+
+.virsa-cols-track-up {
+  animation: virsa-col-up 28s linear infinite;
+}
+
+.virsa-cols-track-down {
+  animation: virsa-col-down 32s linear infinite;
+}
+
+@keyframes virsa-col-up {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes virsa-col-down {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.virsa-cols figure {
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  flex: none;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--butter);
+}
+
+.virsa-cols figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Smooth craft marquee */
+.virsa-mq {
+  overflow: hidden;
+  white-space: nowrap;
+  border-block: 1px solid var(--hairline);
+  padding: 1rem 0;
+  font-size: clamp(2.2rem, 6.5vw, 5.2rem);
+  color: var(--green);
+}
+
+.virsa-mq-inner {
+  display: inline-block;
+  animation: virsa-marquee 36s linear infinite;
+}
+
+@keyframes virsa-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Forest green 3D passport card */
+.virsa-card {
+  background: var(--green);
+  color: var(--paper);
+  border-radius: 28px;
+  padding: clamp(1.6rem, 4vw, 3rem);
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease;
+  box-shadow: 0 30px 60px rgb(20 89 74 / 0.25);
+}
+
+/* Sticky process stack */
+.virsa-stack article {
+  position: sticky;
+  top: 100px;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 28px;
+  padding: clamp(1.8rem, 4vw, 3rem);
+  min-height: 220px;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 -12px 40px rgb(80 60 20 / 0.08);
+}
+
+.virsa-stack article:nth-of-type(2) {
+  top: 124px;
+}
+.virsa-stack article:nth-of-type(3) {
+  top: 148px;
+}
+.virsa-stack article:nth-of-type(4) {
+  top: 172px;
+}
+
+/* Capacity bar */
+.virsa-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #eadfbd;
+  margin-top: 0.5rem;
+}
+
+.virsa-bar i {
+  display: block;
+  background: var(--green);
+  transition: width 0.7s var(--ease-expo);
+}
+
+.virsa-bar-big {
+  height: 52px;
+  border-radius: 99px;
+  margin: 2rem 0 1rem;
+}
+
+.virsa-bar-big i:nth-child(2) {
+  background: var(--gold);
+}
+
+.virsa-bar-big i:nth-child(3) {
+  background: #b9ab85;
+}
+
+/* Editorial FAQ accordion */
+.virsa-faq details {
+  border-bottom: 1px solid var(--hairline);
+  padding: 1.2rem 0;
+}
+
+.virsa-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .virsa-pat::before,
+  .virsa-cols-track-up,
+  .virsa-cols-track-down,
+  .virsa-mq-inner {
+    animation: none !important;
   }
 }

@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, X, ShoppingBag, ShieldCheck, LogOut, User } from "lucide-react";
+import { Menu, X, ShoppingBag, LogOut, User } from "lucide-react";
 import type { SessionUser } from "@/server/auth";
 import enMessages from "@/i18n/messages/en.json";
 import hiMessages from "@/i18n/messages/hi.json";
@@ -19,8 +19,6 @@ interface SiteHeaderProps {
 export function SiteHeader({
   session,
   locale,
-  runtimeMode,
-  geminiMode,
 }: SiteHeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
@@ -28,8 +26,31 @@ export function SiteHeader({
   const [bagOpen, setBagOpen] = useState(false);
   const [bagCount, setBagCount] = useState(0);
   const [switchingLocale, setSwitchingLocale] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastScrollY = useRef(0);
 
   const t = locale === "hi" ? hiMessages : enMessages;
+
+  // Hide floating pill header smoothly when scrolling down for full-screen feel
+  useEffect(() => {
+    function onScroll() {
+      const y = window.scrollY;
+      if (mobileOpen) {
+        setHidden(false);
+        lastScrollY.current = y;
+        return;
+      }
+      setHidden(y > lastScrollY.current && y > 64);
+      lastScrollY.current = y;
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [mobileOpen]);
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     if (!session) {
@@ -81,50 +102,46 @@ export function SiteHeader({
             : "/buyer";
 
   const navItems = [
-    { href: "/marketplace", label: t.nav.explore },
-    { href: "/districts", label: t.nav.districts },
-    { href: "/artisans/shabana-begum", label: t.nav.artisans },
-    { href: "/wholesale", label: t.nav.wholesale },
-    { href: "/verify", label: t.nav.verify },
+    { href: "/marketplace", label: locale === "hi" ? "शिल्प" : "Crafts" },
+    { href: "/districts", label: locale === "hi" ? "जिले" : "Districts" },
+    { href: "/verify", label: locale === "hi" ? "पासपोर्ट" : "Passport" },
+    { href: "/demo", label: locale === "hi" ? "पोर्टल" : "Portals" },
   ];
+
+  const isHome = pathname === "/";
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-hairline">
-        <div className="max-w-editorial mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-2 sm:gap-4">
-          {/* Left: Original TAANA Wordmark */}
+      <header className={`virsa-pill-header ${hidden ? "is-hidden" : ""}`}>
+        <div className="flex items-center justify-between gap-2 sm:gap-4 px-3.5 sm:px-5 py-2">
+          {/* Left: VIRSA विरासत Wordmark */}
           <Link
             href="/"
-            className="flex items-center gap-2 shrink-0 group min-w-0"
-            aria-label="TAANA Home"
+            className="flex items-baseline gap-2 shrink-0 group min-w-0"
+            aria-label="VIRSA Home"
           >
-            <img
-              src="/brand/taana-mark.svg"
-              alt=""
-              width={24}
-              height={24}
-              className="w-6 h-6 shrink-0"
-            />
-            <span className="font-serif text-xl sm:text-2xl tracking-[0.12em] text-forest group-hover:text-forest-deep transition-colors">
-              TAANA
+            <span className="virsa-disp text-[1.35rem] tracking-[-0.04em] text-charcoal group-hover:text-forest transition-colors">
+              VIRSA
+            </span>
+            <span className="font-devanagari text-xs font-semibold text-forest/85 hidden xs:inline sm:inline">
+              विरासत
             </span>
           </Link>
 
-          {/* Centre Navigation */}
-          <nav className="hidden lg:flex items-center gap-7" aria-label="Primary">
+          {/* Center Navigation (Desktop) */}
+          <nav className="hidden md:flex items-center gap-6 text-[0.92rem]" aria-label="Primary">
             {navItems.map((item) => {
               const active =
                 pathname === item.href ||
-                (item.href !== "/" &&
-                  pathname.startsWith(item.href.split("/").slice(0, 2).join("/")));
+                (item.href !== "/" && pathname.startsWith(item.href));
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-sm transition-colors py-1 ${
+                  className={`whitespace-nowrap transition-colors ${
                     active
-                      ? "text-forest font-semibold border-b border-brass"
-                      : "text-charcoal/75 hover:text-forest"
+                      ? "text-forest font-semibold"
+                      : "text-charcoal/80 hover:text-forest"
                   }`}
                 >
                   {item.label}
@@ -133,26 +150,11 @@ export function SiteHeader({
             })}
           </nav>
 
-          {/* Right Utilities — engineered for zero overflow down to 360px */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            {runtimeMode === "demo" && (
-              <Link
-                href="/demo"
-                title={
-                  geminiMode === "fallback"
-                    ? "Local Demonstration Mode · Embedded PostgreSQL · Deterministic AI Fallback"
-                    : "Local Demonstration Mode · Embedded PostgreSQL"
-                }
-                className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-brass/35 bg-linen/80 text-[11px] font-medium text-forest hover:bg-linen transition-colors"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-brass" aria-hidden="true" />
-                <span>{locale === "hi" ? "डेमो मोड" : "Demo Mode"}</span>
-              </Link>
-            )}
-
+          {/* Right Controls */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Compact Bilingual Switcher */}
             <div
-              className="inline-flex items-center border border-hairline rounded-sm bg-white p-0.5 text-xs"
+              className="hidden sm:inline-flex items-center border border-hairline rounded-full bg-paper p-0.5 text-[11px]"
               role="group"
               aria-label="Language"
             >
@@ -160,38 +162,36 @@ export function SiteHeader({
                 type="button"
                 onClick={() => toggleLocale("en")}
                 disabled={switchingLocale}
-                className={`px-2 py-1 rounded-[4px] transition-colors ${
+                className={`px-2 py-0.5 rounded-full transition-colors ${
                   locale === "en"
-                    ? "bg-forest text-ivory font-medium"
+                    ? "bg-forest text-paper font-semibold"
                     : "text-subdued hover:text-charcoal"
                 }`}
               >
-                <span className="sm:hidden">EN</span>
-                <span className="hidden sm:inline">English</span>
+                EN
               </button>
               <button
                 type="button"
                 onClick={() => toggleLocale("hi")}
                 disabled={switchingLocale}
-                className={`px-2 py-1 rounded-[4px] font-devanagari transition-colors ${
+                className={`px-2 py-0.5 rounded-full font-devanagari transition-colors ${
                   locale === "hi"
-                    ? "bg-forest text-ivory font-medium"
+                    ? "bg-forest text-paper font-semibold"
                     : "text-subdued hover:text-charcoal"
                 }`}
               >
-                <span className="sm:hidden">हि</span>
-                <span className="hidden sm:inline">हिन्दी</span>
+                हि
               </button>
             </div>
 
             {session ? (
-              <div className="hidden sm:flex items-center gap-1.5">
+              <div className="hidden lg:flex items-center gap-1">
                 <Link
                   href={workspaceHref}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-sm border border-forest/25 bg-linen/70 text-forest hover:bg-linen transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-linen text-charcoal hover:bg-forest hover:text-paper transition-colors"
                 >
                   <User className="w-3.5 h-3.5" />
-                  <span className="max-w-[100px] truncate">{session.name.split(" ")[0]}</span>
+                  <span className="max-w-[84px] truncate">{session.name.split(" ")[0]}</span>
                 </Link>
                 <button
                   type="button"
@@ -199,13 +199,13 @@ export function SiteHeader({
                   aria-label="Sign Out"
                   className="p-1.5 text-subdued hover:text-terracotta transition-colors"
                 >
-                  <LogOut className="w-4 h-4" />
+                  <LogOut className="w-3.5 h-3.5" />
                 </button>
               </div>
             ) : (
               <Link
                 href="/login"
-                className="hidden sm:inline-flex items-center text-sm font-medium text-forest hover:text-terracotta transition-colors px-2 py-1"
+                className="hidden lg:inline-flex items-center text-xs font-semibold text-charcoal/80 hover:text-forest transition-colors px-2 py-1"
               >
                 {t.nav.signIn}
               </Link>
@@ -214,22 +214,28 @@ export function SiteHeader({
             <button
               type="button"
               onClick={() => setBagOpen(true)}
-              className="relative inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-sm border border-hairline bg-white text-charcoal hover:text-forest hover:border-forest/30 transition-colors"
+              className="relative inline-flex items-center justify-center w-9 h-9 rounded-full border border-hairline bg-paper text-charcoal hover:text-forest hover:border-forest/40 transition-colors"
               aria-label={t.nav.bag}
             >
               <ShoppingBag className="w-4 h-4" />
-              <span className="hidden md:inline text-xs font-medium">{t.nav.bag}</span>
               {bagCount > 0 && (
-                <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-terracotta text-white text-[11px] font-semibold tabular-nums">
+                <span className="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-charcoal text-[10px] font-bold tabular-nums">
                   {bagCount}
                 </span>
               )}
             </button>
 
+            <Link
+              href="/wholesale"
+              className="virsa-btn text-xs sm:text-[0.88rem] !py-2 !px-3.5 sm:!px-4"
+            >
+              {locale === "hi" ? "थोक ऑर्डर" : "Plan an order"}
+            </Link>
+
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-sm border border-hairline bg-white text-charcoal hover:border-forest/30 transition-colors"
+              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-hairline bg-paper text-charcoal hover:border-forest/40 transition-colors"
               aria-label="Toggle Menu"
               aria-expanded={mobileOpen}
             >
@@ -238,89 +244,74 @@ export function SiteHeader({
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Floating Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-hairline bg-ivory px-4 py-4 space-y-3 shadow-sm">
-            <nav className="flex flex-col gap-1">
-              {navItems.map((item) => {
-                const active =
-                  pathname === item.href ||
-                  (item.href !== "/" &&
-                    pathname.startsWith(item.href.split("/").slice(0, 2).join("/")));
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`py-2.5 px-3 rounded-sm text-sm font-medium transition-colors ${
-                      active
-                        ? "bg-forest text-ivory"
-                        : "text-charcoal hover:bg-linen"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-              <Link
-                href="/demo"
-                onClick={() => setMobileOpen(false)}
-                className="py-2.5 px-3 rounded-sm text-sm font-medium text-forest bg-linen/70 hover:bg-linen flex items-center justify-between"
-              >
-                <span className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-brass" />
-                  {t.nav.demo}
-                </span>
-                {runtimeMode === "demo" && (
-                  <span className="text-[11px] text-subdued">
-                    {locale === "hi" ? "स्थानीय डेमो" : "Local Demo"}
-                  </span>
-                )}
-              </Link>
+          <div className="md:hidden border-t border-hairline/70 px-5 py-4 space-y-3 rounded-b-[28px] bg-paper/95">
+            <nav className="grid grid-cols-2 gap-2">
+              {navItems.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="px-3.5 py-2.5 rounded-full bg-linen/70 text-sm font-semibold text-charcoal hover:bg-forest hover:text-paper transition-colors text-center"
+                >
+                  {item.label}
+                </Link>
+              ))}
             </nav>
-            <div className="pt-3 border-t border-hairline flex items-center justify-between">
+
+            <div className="flex items-center justify-between pt-2 border-t border-hairline/60">
+              <div className="inline-flex items-center border border-hairline rounded-full bg-ivory p-0.5 text-xs">
+                <button
+                  type="button"
+                  onClick={() => toggleLocale("en")}
+                  className={`px-2.5 py-1 rounded-full ${
+                    locale === "en" ? "bg-forest text-paper font-semibold" : "text-subdued"
+                  }`}
+                >
+                  English
+                </button>
+                <button
+                  type="button"
+                  onClick={() => toggleLocale("hi")}
+                  className={`px-2.5 py-1 rounded-full font-devanagari ${
+                    locale === "hi" ? "bg-forest text-paper font-semibold" : "text-subdued"
+                  }`}
+                >
+                  हिन्दी
+                </button>
+              </div>
+
               {session ? (
-                <>
+                <div className="flex items-center gap-2">
                   <Link
                     href={workspaceHref}
-                    onClick={() => setMobileOpen(false)}
-                    className="text-sm font-medium text-forest underline underline-offset-4"
+                    className="px-3 py-1.5 rounded-full bg-forest text-paper text-xs font-semibold"
                   >
-                    {session.name} ({session.role})
+                    {session.name.split(" ")[0]}
                   </Link>
                   <button
                     type="button"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      handleLogout();
-                    }}
-                    className="text-sm text-terracotta font-medium"
+                    onClick={handleLogout}
+                    className="text-xs font-semibold text-terracotta px-2 py-1"
                   >
-                    Sign Out
+                    Sign out
                   </button>
-                </>
-              ) : (
-                <div className="flex gap-5">
-                  <Link
-                    href="/login"
-                    onClick={() => setMobileOpen(false)}
-                    className="text-sm font-medium text-forest"
-                  >
-                    {t.nav.signIn}
-                  </Link>
-                  <Link
-                    href="/register"
-                    onClick={() => setMobileOpen(false)}
-                    className="text-sm text-subdued"
-                  >
-                    Register
-                  </Link>
                 </div>
+              ) : (
+                <Link
+                  href="/login"
+                  className="px-3.5 py-1.5 rounded-full bg-linen text-charcoal text-xs font-semibold"
+                >
+                  {t.nav.signIn}
+                </Link>
               )}
             </div>
           </div>
         )}
       </header>
+
+      {/* Top clearance spacer on non-home routes so fixed pill header never overlaps headings */}
+      {!isHome && <div className="h-20 sm:h-24" aria-hidden="true" />}
 
       <BagDrawer open={bagOpen} onClose={() => setBagOpen(false)} />
     </>
