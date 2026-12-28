@@ -434,15 +434,16 @@ export function VirsaHomeExperience({
 
   // Live Gemini wholesale brief parser
   async function runAiParse(briefText: string) {
-    if (briefText.trim().length < 6 || aiLoading) return;
-    setAiBrief(briefText);
+    const queryText = briefText.trim() || QUICK_AI_PROMPTS[0] || "";
+    if (queryText.length < 3 || aiLoading) return;
+    setAiBrief(queryText);
     setAiLoading(true);
     setAiNote(null);
     try {
       const res = await fetch("/api/ai/wholesale-interpret", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: briefText.trim() }),
+        body: JSON.stringify({ text: queryText }),
       });
       const json = await res.json();
       if (json.ok && json.data) {
@@ -934,7 +935,7 @@ export function VirsaHomeExperience({
                 </div>
                 <button
                   type="submit"
-                  disabled={aiLoading || aiBrief.trim().length < 6}
+                  disabled={aiLoading}
                   className="virsa-btn text-xs !py-2 !px-4 w-full sm:w-auto disabled:opacity-60"
                 >
                   {aiLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}

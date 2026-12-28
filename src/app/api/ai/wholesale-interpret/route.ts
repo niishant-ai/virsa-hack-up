@@ -3,7 +3,7 @@ import { z } from "zod";
 import { interpretWholesaleRequest } from "@/server/gemini";
 
 const InputSchema = z.object({
-  text: z.string().min(6).max(1200),
+  text: z.string().min(3).max(1200),
 });
 
 export async function POST(request: Request) {

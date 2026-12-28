@@ -60,7 +60,7 @@ export interface AiServiceEnvelope<T> {
   warning?: string;
 }
 
-const DEFAULT_GEMINI_MODEL = "gemini-flash-latest";
+const DEFAULT_GEMINI_MODEL = "gemini-flash-lite-latest";
 
 function getGeminiClient(): { client: GoogleGenAI; model: string } | null {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
@@ -81,41 +81,59 @@ async function callGeminiJson<T>(
     return { ok: false, error: "GEMINI_API_KEY not configured." };
   }
 
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 14_000);
+  const candidateModels = Array.from(
+    new Set([
+      cfg.model,
+      "gemini-flash-lite-latest",
+      "gemini-3.5-flash-lite",
+      "gemini-flash-latest",
+    ])
+  );
 
-    const response = await cfg.client.models.generateContent({
-      model: cfg.model,
-      contents: prompt,
-      config: {
-        responseMimeType: "application/json",
-        temperature: 0.2,
-      },
-    });
-    clearTimeout(timeout);
+  let lastError = "Gemini request failed.";
 
-    const rawText = response.text?.trim() ?? "";
-    if (!rawText) {
-      return { ok: false, error: "Empty response from Gemini." };
+  for (const model of candidateModels) {
+    try {
+      const response = await Promise.race([
+        cfg.client.models.generateContent({
+          model,
+          contents: prompt,
+          config: {
+            responseMimeType: "application/json",
+            temperature: 0.2,
+          },
+        }),
+        new Promise<never>((_, reject) =>
+          setTimeout(() => reject(new Error("Gemini request timed out.")), 12_000)
+        ),
+      ]);
+
+      const rawText = response.text?.trim() ?? "";
+      if (!rawText) {
+        lastError = "Empty response from Gemini.";
+        continue;
+      }
+
+      const cleaned = rawText
+        .replace(/^\`\`\`json\s*/i, "")
+        .replace(/^\`\`\`\s*/i, "")
+        .replace(/\s*\`\`\`$/, "")
+        .trim();
+
+      const parsedJson = JSON.parse(cleaned);
+      const validated = schema.safeParse(parsedJson);
+      if (!validated.success) {
+        lastError = `Structured output validation failed: ${validated.error.issues[0]?.message ?? "invalid shape"}`;
+        continue;
+      }
+
+      return { ok: true, data: validated.data, model: "Gemini" };
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : "Gemini request failed.";
     }
-
-    const parsedJson = JSON.parse(rawText);
-    const validated = schema.safeParse(parsedJson);
-    if (!validated.success) {
-      return {
-        ok: false,
-        error: `Structured output validation failed: ${validated.error.issues[0]?.message ?? "invalid shape"}`,
-      };
-    }
-
-    return { ok: true, data: validated.data, model: cfg.model };
-  } catch (err) {
-    return {
-      ok: false,
-      error: err instanceof Error ? err.message : "Gemini request failed.",
-    };
   }
+
+  return { ok: false, error: lastError };
 }
 
 // ============================================================================
