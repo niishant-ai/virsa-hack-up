@@ -3,673 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>VIRSA (विरासत): Made by hand, known by name</title>
-<meta name="description" content="VIRSA (विरासत) — Meet the workshops behind Uttar Pradesh's crafts, verify each piece's Craft Passport, and order what artisans can really make.">
-<link rel="canonical" href="https://niishant-ai.github.io/virsa-hack-up/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<title>VIRSA: Made by hand, known by name</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  color-scheme:light;
-  --cream:#fbf6e9;
-  --butter:#f3e9cf;
-  --paper:#fffdf6;
-  --ink:#2b251f;
-  --mut:#6a6055;
-  --green:#14594a;
-  --gold:#eaa92f;
-  --sage:#b9ab85;
-  --rule:rgba(43,37,31,.1);
-  --e:cubic-bezier(.16,1,.3,1);
-}
+:root{color-scheme:light;--cream:#fbf6e9;--butter:#f3e9cf;--paper:#fffdf6;--ink:#2b251f;--mut:#6a6055;--green:#14594a;--gold:#eaa92f;--e:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0}
-html{background:var(--cream);overflow-x:clip}
-body{background:var(--cream);color:var(--ink);font:400 1.05rem/1.6 "Instrument Sans",sans-serif;overflow-x:clip}
-::selection{background:var(--gold);color:var(--ink)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-
-/* Typography */
-h1,h2,h3,.disp{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.045em;line-height:.95;text-wrap:balance}
-h1{font-size:clamp(3.5rem,10vw,9rem);letter-spacing:-.055em}
-h2{font-size:clamp(2.3rem,5.8vw,4.7rem);margin-bottom:1.15rem}
-h3{font-size:clamp(1.45rem,2.4vw,1.9rem);line-height:1.05}
+body{background:var(--cream);color:var(--ink);font:400 1.05rem/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(3.2rem,11vw,9.5rem);text-align:center}
+h2{font-size:clamp(2.3rem,6vw,4.8rem);margin-bottom:1.2rem}
+h3{font-size:1.6rem}
 p{color:var(--mut);max-width:56ch}
 a{color:inherit}
 img{display:block;width:100%;height:100%;object-fit:cover;background:var(--butter)}
-button,input{font:inherit}
-.num{font-variant-numeric:tabular-nums}
-.hi{font-family:"Tiro Devanagari Hindi",serif;font-weight:400;letter-spacing:0}
-.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:1.1rem}
-
-/* Paper grain overlay */
-.grain{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.04;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-/* Layout */
 .w{width:min(1240px,100% - 2.4rem);margin-inline:auto}
-section{padding:clamp(4.5rem,9.5vw,8.5rem) 0}
-.sec-cream{background:var(--cream)}
-.sec-butter{background:var(--butter)}
-.sec-paper{background:var(--paper)}
-
-/* Header pill */
-header{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(820px,100% - 1.5rem);display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem .5rem .5rem 1.3rem;background:rgba(255,253,246,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(43,37,31,.08);border-radius:99px;transition:transform .55s var(--e)}
-header.hide{transform:translateY(-160%)}
-.brand{display:inline-flex;align-items:baseline;gap:.45rem;text-decoration:none;white-space:nowrap}
-.brand b{font-size:1.3rem;letter-spacing:-.04em}
-.brand span{font-size:.9rem;color:var(--green)}
-nav{display:flex;gap:1.55rem;font-size:.93rem;font-weight:600;color:var(--mut)}
-nav a{text-decoration:none;white-space:nowrap;transition:color .25s}
-nav a:hover{color:var(--green)}
-
-/* Buttons */
-.btn{display:inline-block;white-space:nowrap;border:1px solid transparent;border-radius:99px;background:var(--green);color:var(--paper);padding:.78rem 1.45rem;font-weight:600;font-size:.93rem;text-decoration:none;cursor:pointer;transition:translate .25s var(--e),background .25s,color .25s,border-color .25s}
-.btn:hover{background:var(--ink)}
-.ghost{background:transparent;color:var(--ink);border-color:rgba(43,37,31,.24)}
-.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-
-/* Pattern system (.pat) */
-.pat{position:relative;isolation:isolate}
-.pat::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--pat);opacity:var(--po,.07);-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
-.p-booti{--pat:radial-gradient(circle,var(--green) 1.8px,transparent 2.4px) 0 0/34px 34px;--po:.06}
-.p-weave{--pat:repeating-linear-gradient(0deg,var(--green) 0 1px,transparent 1px 18px),repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 18px);--po:.05}
-.p-jaali{--pat:radial-gradient(circle,transparent 17px,var(--ink) 18px 19px,transparent 20px) 0 0/38px 38px;--po:.065}
-.p-brocade{--pat:repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 26px),repeating-linear-gradient(-45deg,var(--ink) 0 1px,transparent 1px 26px);--po:.055}
-.p-rings{--pat:repeating-radial-gradient(circle at 92% 18%,transparent 0 30px,var(--gold) 30px 31px);--po:.14}
-.p-rings::before{-webkit-mask-image:none;mask-image:none}
-.p-waves{--pat:repeating-radial-gradient(circle at 50% 100%,transparent 0 12px,var(--green) 12px 13px) 0 0/76px 38px;--po:.065}
-.p-booti::before,.p-jaali::before{animation:pan 60s linear infinite}
-@keyframes pan{to{background-position:340px 340px}}
-
-/* 1. Hero — asymmetric, left-aligned */
-.hero{padding-top:clamp(7.5rem,13vw,10.5rem);padding-bottom:clamp(3.5rem,6vw,5rem)}
-.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem}
-.hero-head{grid-column:1/-1}
-.ln{display:block;overflow:hidden;padding-bottom:.08em}
-.ln-in{margin-left:clamp(1rem,6vw,6rem);color:var(--green)}
-.wm{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
-.wm span{display:inline-block}
-.hero-foot{grid-column:2/8;margin-top:clamp(1.8rem,4vw,3rem)}
-.hero-foot p{max-width:46ch;margin-bottom:1.6rem}
-.act{display:flex;gap:.75rem;flex-wrap:wrap}
-@media(max-width:820px){.hero-foot{grid-column:1/-1}}
-
-/* 2. Full-bleed image */
-.expand{height:clamp(420px,86vh,860px);overflow:hidden;position:relative;background:var(--ink)}
+section{padding:clamp(4.5rem,10vw,9rem) 0}
+header{position:fixed;z-index:9;top:calc(12px + env(safe-area-inset-top));left:50%;translate:-50% 0;width:min(820px,100% - 1.5rem);display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem .5rem .5rem 1.3rem;background:rgb(255 253 246/.86);backdrop-filter:blur(14px);border-radius:99px;box-shadow:0 8px 30px rgb(80 60 20/.1);transition:transform .45s var(--e),opacity .35s var(--e)}
+header.hide{transform:translateY(-200%);opacity:0;pointer-events:none}
+header>b{font-size:1.35rem}
+nav{display:flex;gap:1.6rem;font-size:.95rem}nav a{text-decoration:none;white-space:nowrap}nav a:hover{color:var(--green)}
+button,input{font:inherit}
+.btn{display:inline-block;white-space:nowrap;border:0;border-radius:99px;background:var(--green);color:var(--paper);padding:.8rem 1.5rem;font-weight:600;text-decoration:none;cursor:pointer;transition:translate .25s var(--e),background .25s}
+.btn:hover{background:var(--ink)}.alt{background:var(--butter);color:var(--ink)}.alt:hover{color:var(--paper)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{padding-top:9rem;padding-bottom:3rem;text-align:center}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}.ln span{display:inline-block}
+.hero p{margin:1.6rem auto}.act{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+.expand{height:clamp(420px,90vh,860px);overflow:hidden;position:relative}
 .expand img{height:118%}
-.cap{position:absolute;left:clamp(1.2rem,3.5vw,2.8rem);bottom:clamp(1.2rem,3vw,2.4rem);padding:.55rem 1rem;border-radius:99px;background:rgba(43,37,31,.72);color:var(--cream);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(251,246,233,.2)}
-
-/* 3. Manifesto */
-.say{font-size:clamp(2rem,5vw,4rem);line-height:1.12;letter-spacing:-.04em;max-width:22ch;margin:auto;text-align:center}
-.say span{display:inline-block;margin-right:.24em}
-
-/* 4. Marquee */
-.mq{overflow:hidden;white-space:nowrap;border-block:1px solid #ddcfa9;padding:1.15rem 0;font-size:clamp(2.4rem,7vw,5.5rem);color:var(--green);background:var(--butter)}
-.mq div{display:inline-block;will-change:transform}
-
-/* 5. Craft carousel */
-#crafts{overflow:hidden;padding:clamp(5rem,8vw,6.5rem) 0 2rem}
-.crafts-head{display:grid;grid-template-columns:repeat(12,1fr);gap:1.2rem;align-items:end}
-.crafts-head>div:first-child{grid-column:1/8}
-.crafts-head>p{grid-column:8/13;justify-self:end}
-@media(max-width:820px){.crafts-head>div:first-child,.crafts-head>p{grid-column:1/-1;justify-self:start}}
-.track{display:flex;gap:1.5rem;padding:0 max(1.2rem,(100vw - 1240px)/2) 1.5rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:2.2rem;scrollbar-width:none}
-.track::-webkit-scrollbar{display:none}
-.craft-card{flex:0 0 min(420px,82vw);height:min(68vh,580px);min-height:460px;scroll-snap-align:center;background:var(--cream);border:1px solid var(--rule);border-radius:26px;padding:12px;display:flex;flex-direction:column}
-.pic{position:relative;height:65%;border-radius:18px;overflow:hidden;margin-bottom:1rem;flex:none}
-.pic img{transition:scale .9s var(--e)}
-.craft-card:hover .pic img{scale:1.04}
-.badge{position:absolute;top:12px;left:12px;padding:.3rem .75rem;border-radius:99px;background:var(--green);color:var(--paper);font-size:.72rem;font-weight:600;letter-spacing:.06em;overflow:hidden}
-.badge::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,253,246,.38) 50%,transparent 75%);transform:translateX(-120%);transition:transform .7s var(--e)}
-.craft-card:hover .badge::after{transform:translateX(120%)}
-.craft-meta{flex:1;padding:.2rem .55rem .4rem;display:flex;flex-direction:column;justify-content:space-between;gap:.45rem}
-.craft-meta p{font-size:.94rem;line-height:1.45}
-.craft-price{font-size:.9rem;font-weight:600;color:var(--green);padding-top:.6rem;border-top:1px solid var(--rule)}
-
-/* 6. Inside Lucknow chikankari collage */
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.6rem,2vw,1.6rem);height:min(128vh,880px);overflow:hidden;margin-top:2.2rem}
-.cols>div{display:flex;flex-direction:column;gap:clamp(.6rem,2vw,1.6rem)}
-.cols figure{margin:0;position:relative;aspect-ratio:3/4;flex:none;border-radius:200px 200px 18px 18px;overflow:hidden;background:var(--cream)}
-.cols figure img{transition:scale .85s var(--e)}
-.cols figure:hover img{scale:1.04}
-.cols figcaption{position:absolute;inset-inline:0;bottom:0;padding:.75rem 1rem;background:rgba(43,37,31,.76);color:var(--cream);font-size:.78rem;line-height:1.35;transform:translateY(100%);transition:transform .45s var(--e)}
-.cols figure:hover figcaption{transform:translateY(0)}
-
-/* 7. Districts / Atlas */
-.rows{border-top:1px solid var(--rule);margin-top:2rem}
-.row{display:grid;grid-template-columns:46px minmax(190px,1fr) minmax(220px,1fr);align-items:baseline;gap:.6rem 1.5rem;padding:1.15rem 1rem;border-bottom:1px solid var(--rule);background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% 0 no-repeat;transition:background-size .6s var(--e),padding-left .6s var(--e)}
-.row:hover{background-size:100% 100%;padding-left:2rem}
-.row .idx{font-size:.76rem;font-weight:600;letter-spacing:.1em;color:var(--green)}
-.row b{font-size:clamp(1.9rem,5.5vw,4.2rem);letter-spacing:-.045em}
-.row span:last-child{color:var(--mut);transition:color .35s}
-.row:hover span:last-child,.row:hover .idx{color:var(--ink)}
-@media(max-width:820px){.row{grid-template-columns:34px 1fr;padding:1rem .5rem}.row span:last-child{grid-column:2/-1}}
-
-/* 8. Verify / Craft Passport */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
-.two>*{min-width:0}
-.band{background:var(--butter);border-radius:clamp(24px,5vw,52px);margin:0 clamp(.5rem,2vw,1.5rem)}
-.band-green{background:var(--green);color:var(--cream);border-radius:clamp(24px,5vw,52px);margin:0 clamp(.5rem,2vw,1.5rem)}
-.band-green p{color:rgba(251,246,233,.78)}
-.band-green .eyebrow{color:var(--gold)}
-
-input[type=text]{width:100%;margin:1.4rem 0 .8rem;padding:.9rem 1.25rem;border:1px solid rgba(43,37,31,.2);border-radius:99px;background:var(--paper);color:var(--ink);font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem}
-.chips .btn{padding:.38rem .85rem;font-size:.8rem;background:var(--paper);color:var(--ink);border:1px solid var(--rule)}
-.chips .btn:hover,.chips .btn.on{background:var(--green);color:var(--paper);border-color:var(--green)}
-
-.card{position:relative;overflow:hidden;background:var(--green);color:var(--paper);border-radius:26px;padding:clamp(1.8rem,4vw,3rem);min-height:330px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s ease-out;border:1px solid rgba(251,246,233,.14)}
-.card p{color:rgba(251,246,233,.82)}
-.card .disp{font-size:clamp(2.6rem,5.8vw,4.4rem);color:var(--gold);transform-origin:left center;display:inline-block}
-.card .pid-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84rem;letter-spacing:.08em;color:var(--paper);margin-top:.5rem;padding-top:.85rem;border-top:1px solid rgba(251,246,233,.16)}
-
-/* 9. Wholesale planner (deep green room) */
-.band-green label{display:block;margin-top:1.35rem;font-size:.94rem;color:rgba(251,246,233,.88)}
-.band-green label b{color:var(--gold)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:var(--butter);margin-top:.55rem;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--green);border:3px solid var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.28)}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--green);border:3px solid var(--paper);box-shadow:0 2px 8px rgba(0,0,0,.28)}
-input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--gold)}
-
-.w8{background:rgba(255,253,246,.08);border:1px solid rgba(251,246,233,.15);border-radius:18px;padding:.95rem 1.2rem;margin-bottom:.65rem}
-.w8 div{display:flex;justify-content:space-between;gap:1rem;font-size:.94rem;color:var(--paper)}
-.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--butter);margin-top:.55rem}
-.bar i{display:block;background:var(--gold);transition:width .4s var(--e)}
-#total{margin-top:1.35rem;font-size:clamp(1.7rem,3.2vw,2.5rem);color:var(--paper);line-height:1.1}
-#total.short{color:var(--gold)}
-
-/* 10. Order / Segmented lozenge bar */
-.order-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:1rem;padding-bottom:1.25rem;border-bottom:1px solid var(--rule)}
-.inv-val{font-size:clamp(2.2rem,5vw,4rem);color:var(--ink)}
-.segbar{display:flex;gap:8px;height:24px;margin:2rem 0 1.2rem}
-.segbar i{display:block;height:100%;border-radius:99px;transform-origin:left center}
-.segbar i:nth-child(1){flex:70;background:var(--green)}
-.segbar i:nth-child(2){flex:20;background:var(--gold)}
-.segbar i:nth-child(3){flex:10;background:var(--sage)}
-
-/* 11. Process stack */
-.stack-wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2rem,4vw,4rem);align-items:start}
-.stack-intro{grid-column:1/5;position:sticky;top:110px}
-.stack{grid-column:6/13}
-@media(max-width:820px){.stack-intro{grid-column:1/-1;position:static}.stack{grid-column:1/-1}}
-.stack article{position:sticky;top:110px;background:var(--cream);border:1px solid var(--rule);border-radius:24px;padding:clamp(1.8rem,4vw,3rem);min-height:230px;margin-bottom:2.2rem;overflow:hidden;transform-origin:center top}
-.stack article:nth-child(2){top:134px;background:var(--butter)}
-.stack article:nth-child(3){top:158px;background:var(--paper)}
-.stack article:nth-child(4){top:182px;background:var(--green);color:var(--paper)}
-.stack article:nth-child(4) p{color:rgba(251,246,233,.82)}
-.stack article:nth-child(4) .step-bg{color:var(--paper)}
-.step-bg{position:absolute;right:1.4rem;top:-.12em;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(5.5rem,11vw,9rem);line-height:1;letter-spacing:-.06em;opacity:.08;pointer-events:none;user-select:none}
-.stack h3{font-size:clamp(1.9rem,3.6vw,3rem);margin-bottom:.75rem}
-
-/* 12. FAQ */
-details{border-bottom:1px solid var(--rule);padding:1.25rem 0}
-details:first-child{border-top:1px solid var(--rule)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.2rem;font-weight:600;font-size:1.22rem;line-height:1.3}
-summary::-webkit-details-marker{display:none}
-.plus{position:relative;width:20px;height:20px;flex:none;transition:transform .35s var(--e)}
-.plus::before,.plus::after{content:"";position:absolute;background:var(--green);border-radius:2px}
-.plus::before{top:50%;left:0;right:0;height:2px;translate:0 -50%}
-.plus::after{left:50%;top:0;bottom:0;width:2px;translate:-50% 0}
-details[open] .plus{transform:rotate(45deg)}
-details p{margin-top:.85rem;font-size:.98rem}
-
-/* 13. Footer */
-footer{overflow:hidden;text-align:center;padding:clamp(3.5rem,7vw,5.5rem) 1rem env(safe-area-inset-bottom);background:var(--cream);border-top:1px solid var(--rule)}
-footer p{margin:auto}
-.foot-hi{display:block;font-size:clamp(1.1rem,2.4vw,1.9rem);color:var(--green);margin-top:2.2rem;opacity:.85}
-footer .disp{font-size:24vw;color:var(--green);line-height:.8;margin-top:.2rem;letter-spacing:-.06em;will-change:transform}
-
-/* Scroll progress thread */
-#thread{position:fixed;left:8px;top:0;width:24px;height:100vh;pointer-events:none;z-index:15;clip-path:inset(0 0 100% 0)}
-@media(max-width:1319px){#thread{display:none}}
-
-/* Responsive */
-@media(max-width:820px){
-  nav{display:none}
-  .two{grid-template-columns:1fr}
-  .cols{height:auto;grid-template-columns:1fr}
-  .cols figcaption{transform:translateY(0)}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none!important;animation:none!important}
-}
+.track{display:flex;gap:1.5rem;padding:0 max(1.2rem,(100vw - 1240px)/2) 1rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:2rem}
+article{flex:0 0 min(620px,84vw);scroll-snap-align:center;background:var(--paper);border-radius:28px;padding:12px 12px 1.4rem}
+.pic{height:min(46vh,430px);border-radius:20px;overflow:hidden;margin-bottom:1rem}.pic img{transition:scale 1s var(--e)}article:hover img{scale:1.07}
+article h3,article p{padding:0 .6rem}article p b{display:block;color:var(--green);margin-top:.6rem}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;padding:1.1rem 1rem;border-bottom:1px solid #ddcfa9;background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% 0 no-repeat;transition:background-size .5s var(--e),padding .5s var(--e)}
+.row:hover{background-size:100% 100%;padding-left:2rem}.row b{font-size:clamp(1.9rem,5.5vw,4.2rem)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}.two>*{min-width:0}
+input[type=text]{width:100%;margin:1.5rem 0 .8rem;padding:.9rem 1.3rem;border:1px solid #d6c69a;border-radius:99px;background:var(--paper);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}.chips .btn{padding:.35rem .8rem;font-size:.8rem}
+.card{background:var(--green);color:var(--paper);border-radius:28px;padding:clamp(1.6rem,4vw,3rem);min-height:300px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s;box-shadow:0 30px 60px rgb(20 89 74/.25)}
+.card p{color:#d9e8df}.card .disp{font-size:clamp(2.5rem,6vw,4.5rem);color:var(--gold)}
+.band{background:var(--butter);border-radius:clamp(24px,5vw,56px);margin:0 clamp(.5rem,2vw,1.5rem)}
+label{display:block;margin-top:1.3rem}input[type=range]{width:100%;accent-color:var(--green)}
+.w8{background:var(--paper);border-radius:18px;padding:.9rem 1.2rem;margin-bottom:.6rem}.w8 div{display:flex;justify-content:space-between;gap:1rem}
+.bar{display:flex;height:10px;border-radius:9px;overflow:hidden;background:#eadfbd;margin-top:.5rem}.bar i{display:block;background:var(--green);transition:width .8s var(--e)}
+.big{height:56px;border-radius:99px;margin:2rem 0 1rem}.big i:nth-child(2){background:var(--gold)}.big i:nth-child(3){background:#b9ab85}
+footer{overflow:hidden;text-align:center;padding:3rem 1rem env(safe-area-inset-bottom)}footer p{margin:auto}
+footer .disp{font-size:24vw;color:var(--green);line-height:.8;margin-top:2rem}
+@media(max-width:820px){nav{display:none}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.pat{position:relative;isolation:isolate}
+.pat::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--pat);-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.p-booti{--pat:radial-gradient(circle,rgb(169 130 58/.3) 2px,transparent 3px) 0 0/34px 34px}
+.p-weave{--pat:repeating-linear-gradient(0deg,rgb(20 89 74/.07) 0 1px,transparent 1px 16px),repeating-linear-gradient(90deg,rgb(169 130 58/.12) 0 1px,transparent 1px 16px)}
+.p-jaali{--pat:radial-gradient(circle,transparent 17px,rgb(169 130 58/.2) 18px 19px,transparent 20px) 0 0/38px 38px}
+.p-brocade{--pat:repeating-linear-gradient(45deg,rgb(169 130 58/.13) 0 1px,transparent 1px 26px),repeating-linear-gradient(-45deg,rgb(169 130 58/.13) 0 1px,transparent 1px 26px)}
+.p-rings{--pat:repeating-radial-gradient(circle at 100% 20%,transparent 0 34px,rgb(20 89 74/.13) 34px 35px)}
+.p-waves{--pat:repeating-radial-gradient(circle at 50% 100%,transparent 0 11px,rgb(169 130 58/.2) 11px 12px) 0 0/76px 38px}
+.p-booti::before,.p-jaali::before{animation:pan 60s linear infinite}@keyframes pan{to{background-position:340px 340px}}
+.say{font-size:clamp(2rem,5vw,4rem);line-height:1.15;max-width:22ch;margin:auto;text-align:center}
+.mq{overflow:hidden;white-space:nowrap;border-block:1px solid #ddcfa9;padding:1rem 0;font-size:clamp(2.4rem,7vw,5.5rem);color:var(--green)}.mq div{display:inline-block}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,1.6vw,1.25rem);height:clamp(340px,62vh,620px);overflow:hidden;margin-top:2rem;-webkit-mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+.cols>div{display:flex;flex-direction:column;gap:clamp(.5rem,1.6vw,1.25rem)}.cols figure{margin:0;aspect-ratio:1/1;flex:none;border-radius:18px;overflow:hidden}
+.stack article{position:sticky;top:110px;max-width:none;background:var(--paper);border:1px solid #ddcfa9;padding:clamp(1.8rem,4vw,3rem);min-height:250px;margin-bottom:3rem;box-shadow:0 -12px 40px rgb(80 60 20/.08)}
+.stack article:nth-child(2){top:134px}.stack article:nth-child(3){top:158px}.stack article:nth-child(4){top:182px}.stack h3{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:.8rem}
+details{border-bottom:1px solid #ddcfa9;padding:1.2rem 0}summary{cursor:pointer;font-weight:600;font-size:1.25rem}
+#thread{position:fixed;left:4px;top:0;width:24px;height:100vh;pointer-events:none;z-index:5;clip-path:inset(0 0 100% 0)}
+@media(max-width:1320px){#thread{display:none}}
+@media(prefers-reduced-motion:reduce){.pat::before{animation:none!important}}
 </style>
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
-<svg id="thread" viewBox="0 0 24 900" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#c28a22" stroke-width="2" stroke-dasharray="11 7" d="M12 0Q22 75 12 150T12 300T12 450T12 600T12 750T12 900"/></svg>
+<header><b class="disp">VIRSA</b><nav><a href="#crafts">Crafts</a><a href="#atlas">Districts</a><a href="#verify">Passport</a><a href="#order">Orders</a></nav><a class="btn" href="#wholesale">Plan an order</a></header>
+<main>
+<section class="hero pat p-booti"><div class="w"><h1><span class="ln"><span>Made by hand.</span></span><span class="ln"><span>Known by name.</span></span></h1>
+<p>Meet the workshops behind Uttar Pradesh’s crafts, check each piece’s passport and order what artisans can really make.</p>
+<div class="act"><a class="btn" href="#crafts">Explore crafts</a><a class="btn alt" href="#verify">Verify a product</a></div></div></section>
+<div class="expand"><img src="https://niishant-ai.github.io/virsa-hack-up/images/hero-chikankari.webp" alt="Lucknow artisan embroidering white chikankari on sage-green cotton"></div>
 
-<header>
-  <a href="#top" class="brand" aria-label="VIRSA (विरासत)">
-    <b class="disp">VIRSA</b>
-    <span class="hi">विरासत</span>
-  </a>
-  <nav aria-label="Primary">
-    <a href="#crafts">Crafts</a>
-    <a href="#atlas">Districts</a>
-    <a href="#verify">Passport</a>
-    <a href="#order">Orders</a>
-  </nav>
-  <a class="btn mag" href="#wholesale">Plan an order</a>
-</header>
+<section class="pat p-jaali"><div class="w"><h2 class="say" id="say">Every piece has a maker. VIRSA keeps the name, the workshop and the history together, from the first stitch to your door.</h2></div></section>
+<div class="mq disp"><div id="mq">Chikankari, Banarasi silk, brass, carpets, glass, attar, wood carving, terracotta, chikankari, Banarasi silk, brass</div></div>
+<section class="pat p-weave" id="crafts" style="overflow:hidden;padding:6rem 0 1rem"><div class="w"><h2>From the workshop floor</h2><p>Each piece carries its maker’s name, a retail price and a wholesale price.</p></div><div class="track" id="track"></div></section>
 
-<main id="top">
-  <!-- 1. Hero (cream) -->
-  <section class="hero sec-cream pat p-booti">
-    <div class="w hero-grid">
-      <div class="hero-head">
-        <p class="eyebrow">VIRSA &middot; UTTAR PRADESH &middot; SINCE 2026</p>
-        <h1 id="heroTitle">
-          <span class="ln">Made by hand.</span>
-          <span class="ln ln-in">Known by name.</span>
-        </h1>
-      </div>
-      <div class="hero-foot">
-        <p class="hfade">Meet the workshops behind Uttar Pradesh&rsquo;s crafts, check each piece&rsquo;s Craft Passport, and order what artisans can really make.</p>
-        <div class="act hfade">
-          <a class="btn mag" href="#crafts">Explore crafts</a>
-          <a class="btn ghost" href="#verify">Verify a product</a>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="pat p-jaali"><div class="w"><h2>Inside Lucknow chikankari</h2><p>Bakhiya works from the reverse to leave a soft shadow, phanda builds small raised knots, and jaali opens the weave into a lattice.</p><div class="cols" id="cols"><div></div><div></div><div></div></div></div></section>
+<section id="atlas" class="pat p-brocade"><div class="w"><h2>Eight districts, eight crafts</h2><div id="rows"></div></div></section>
 
-  <!-- 2. Full-bleed image -->
-  <div class="expand">
-    <img id="heroImg" alt="Lucknow artisan embroidering white chikankari on sage-green cotton for VIRSA">
-    <span class="cap" id="heroCap">Chikankari, Lucknow &mdash; 28 hours of shadow work.</span>
-  </div>
+<section id="verify" class="pat p-rings"><div class="w two"><div><h2>Who made this?</h2><p>Enter a passport ID to see its trust state. Public checks hide phone numbers and home addresses.</p>
+<input type="text" id="pid" value="LKO-CHK-2026-0042" aria-label="Passport ID"><button class="btn" id="check">Verify passport</button><div class="chips" id="chips"></div></div>
+<div class="card" id="card" aria-live="polite"></div></div></section>
 
-  <!-- 3. Manifesto (cream) -->
-  <section class="sec-cream pat p-jaali">
-    <div class="w">
-      <h2 class="say" id="say">Every piece has a maker. VIRSA keeps the name, the workshop and the history together, from the first stitch to your door.</h2>
-    </div>
-  </section>
+<section id="wholesale" class="band pat p-booti"><div class="w two"><div><h2>Order what can be made</h2><p>Five days are reserved for finishing and quality checks. Capacity and prices in this planner are sample figures.</p>
+<label>Quantity: <b id="qv"></b> pieces<input type="range" id="q" min="10" max="150" value="60"></label>
+<label>Delivery window: <b id="dv"></b> days<input type="range" id="d" min="10" max="60" value="30"></label>
+<label>Maximum unit price: ₹<b id="bv"></b><input type="range" id="b" min="2100" max="2600" step="50" value="2500"></label></div>
+<div><div id="split"></div><h3 id="total" aria-live="polite" style="margin-top:1.2rem"></h3></div></div></section>
 
-  <!-- 4. Marquee (butter) -->
-  <div class="mq disp" aria-label="Uttar Pradesh craft lineages">
-    <div id="mq">Chikankari, Banarasi silk, brass, carpets, glass, attar, wood carving, terracotta, chikankari, Banarasi silk, brass, carpets</div>
-  </div>
+<section id="order" class="pat p-waves"><div class="w"><h2>One order, four workshops</h2><p>VRS-2026-1001: 60 chikankari kurtas for Mayfair Atelier, London. Invoice value ₹1,45,300.</p>
+<div class="bar big"><i style="width:70%"></i><i style="width:20%"></i><i style="width:10%"></i></div><p>42 completed, 12 in quality check, 6 in production</p></div></section>
 
-  <!-- 5. Craft carousel (paper) -->
-  <section class="sec-paper pat p-weave" id="crafts">
-    <div class="w crafts-head">
-      <div>
-        <p class="eyebrow">Verified Archive</p>
-        <h2>From the workshop floor</h2>
-      </div>
-      <p>Each piece carries its maker&rsquo;s name, a retail price and a wholesale price.</p>
-    </div>
-    <div class="track" id="track"></div>
-  </section>
-
-  <!-- 6. Inside Lucknow chikankari collage (butter) -->
-  <section class="sec-butter">
-    <div class="w">
-      <p class="eyebrow">Chowk, Lucknow</p>
-      <h2>Inside Lucknow chikankari</h2>
-      <p>Bakhiya works from the reverse to leave a soft shadow, phanda builds small raised knots, and jaali opens the weave into a lattice.</p>
-      <div class="cols" id="cols"><div></div><div></div><div></div></div>
-    </div>
-  </section>
-
-  <!-- 7. Districts / Atlas (cream) -->
-  <section id="atlas" class="sec-cream pat p-brocade">
-    <div class="w">
-      <p class="eyebrow">Uttar Pradesh &middot; ODOP Atlas</p>
-      <h2>Eight districts, eight crafts</h2>
-      <div class="rows" id="rows"></div>
-    </div>
-  </section>
-
-  <!-- 8. Verify / Passport (butter rounded band) -->
-  <section class="sec-cream" style="padding:1rem 0 2.5rem">
-    <div id="verify" class="band pat p-jaali" style="padding:clamp(3rem,7vw,6rem) 0">
-      <div class="w two">
-        <div>
-          <p class="eyebrow">Craft Passport</p>
-          <h2>Who made this?</h2>
-          <p>Enter a passport ID to see its trust state. Public checks hide phone numbers and home addresses.</p>
-          <input type="text" id="pid" value="LKO-CHK-2026-0042" aria-label="Passport ID">
-          <button class="btn" id="check" type="button">Verify passport</button>
-          <div class="chips" id="chips"></div>
-        </div>
-        <div class="card pat p-rings" id="card" aria-live="polite"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. Wholesale planner (deep green rounded band) -->
-  <section class="sec-cream" style="padding:1rem 0 3.5rem">
-    <div id="wholesale" class="band-green pat p-booti" style="padding:clamp(3.2rem,7vw,6rem) 0">
-      <div class="w two">
-        <div>
-          <p class="eyebrow">Capacity-Aware Wholesale</p>
-          <h2>Order what can be made</h2>
-          <p>Five days are reserved for finishing and quality checks. Capacity and prices in this planner are sample figures.</p>
-          <label>Quantity: <b id="qv" class="num"></b> pieces
-            <input type="range" id="q" min="10" max="150" value="60">
-          </label>
-          <label>Delivery window: <b id="dv" class="num"></b> days
-            <input type="range" id="d" min="10" max="60" value="30">
-          </label>
-          <label>Maximum unit price: &#8377;<b id="bv" class="num"></b>
-            <input type="range" id="b" min="2100" max="2600" step="50" value="2500">
-          </label>
-        </div>
-        <div>
-          <div id="split"></div>
-          <h3 id="total" class="disp num" aria-live="polite"></h3>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. Order / invoice (cream) -->
-  <section id="order" class="sec-cream pat p-waves">
-    <div class="w">
-      <p class="eyebrow">Distributed Fulfilment</p>
-      <div class="order-head">
-        <div>
-          <h2>One order, four workshops</h2>
-          <p class="num">VRS-2026-1001: 60 chikankari kurtas for Mayfair Atelier, London.</p>
-        </div>
-        <div style="text-align:right">
-          <span class="eyebrow" style="display:block;margin-bottom:.25rem">Invoice value</span>
-          <span class="disp inv-val num">&#8377;1,45,300</span>
-        </div>
-      </div>
-      <div class="segbar" id="segbar" role="img" aria-label="42 completed, 12 in quality check, 6 in production">
-        <i></i><i></i><i></i>
-      </div>
-      <p class="num">42 completed, 12 in quality check, 6 in production.</p>
-    </div>
-  </section>
-
-  <!-- 11. Process stack (paper) -->
-  <section class="sec-paper pat p-weave">
-    <div class="w stack-wrap">
-      <div class="stack-intro">
-        <p class="eyebrow">How VIRSA Works</p>
-        <h2>From workshop to your door</h2>
-        <p>Built for master artisans on basic phones, cooperatives coordinating clusters, and buyers who ask for proof.</p>
-      </div>
-      <div class="stack" id="stack">
-        <article><span class="step-bg" aria-hidden="true">01</span><h3>Listed</h3><p>A workshop adds a piece and its weekly capacity.</p></article>
-        <article><span class="step-bg" aria-hidden="true">02</span><h3>Recorded</h3><p>Each event joins the passport&rsquo;s append-only hash chain.</p></article>
-        <article><span class="step-bg" aria-hidden="true">03</span><h3>Allocated</h3><p>Bulk orders are split across workshops that have room.</p></article>
-        <article><span class="step-bg" aria-hidden="true">04</span><h3>Checked and sent</h3><p>Every batch passes quality inspection before dispatch.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Artisan mobile note (butter band) -->
-  <section class="sec-butter">
-    <div class="w">
-      <p class="eyebrow">Bilingual Mobile Workspace</p>
-      <h2>Run from the artisan&rsquo;s phone</h2>
-      <p>Master artisans such as Shabana Begum manage capacity, answer wholesale offers and print passport QR labels in Hindi or English.</p>
-    </div>
-  </section>
-
-  <!-- 12. FAQ (cream) -->
-  <section class="sec-cream pat p-brocade">
-    <div class="w two" style="align-items:start">
-      <div>
-        <p class="eyebrow">Reference</p>
-        <h2>Common questions</h2>
-      </div>
-      <div>
-        <details><summary><span>What is a Craft Passport?</span><span class="plus" aria-hidden="true"></span></summary><p>A record of a piece&rsquo;s maker history with a trust state anyone can check.</p></details>
-        <details><summary><span>Is Verified the same as Self-declared?</span><span class="plus" aria-hidden="true"></span></summary><p>No. Verified has had an independent check. Self-declared is the maker&rsquo;s own claim.</p></details>
-        <details><summary><span>Can a bulk order overbook a workshop?</span><span class="plus" aria-hidden="true"></span></summary><p>The planner allocates only uncommitted capacity.</p></details>
-        <details><summary><span>Do artisans need a computer?</span><span class="plus" aria-hidden="true"></span></summary><p>No. The workspace is designed for a phone, in Hindi or English.</p></details>
-      </div>
-    </div>
-  </section>
+<section class="pat p-weave"><div class="w stack"><h2>From workshop to your door</h2>
+<article><h3>Listed</h3><p>A workshop adds a piece and its weekly capacity.</p></article><article><h3>Recorded</h3><p>Each event joins the passport’s append-only hash chain.</p></article><article><h3>Allocated</h3><p>Bulk orders are split across workshops that have room.</p></article><article><h3>Checked and sent</h3><p>Every batch passes quality inspection before dispatch.</p></article></div></section>
+<section class="band"><div class="w"><h2>Run from the artisan’s phone</h2><p>Master artisans such as Shabana Begum manage capacity, answer wholesale offers and print passport QR labels in Hindi or English.</p></div></section>
+<section class="pat p-brocade"><div class="w two"><div><h2>Common questions</h2></div><div>
+<details><summary>What is a Craft Passport?</summary><p>A record of a piece’s maker history with a trust state anyone can check.</p></details>
+<details><summary>Is Verified the same as Self-declared?</summary><p>No. Verified has had an independent check. Self-declared is the maker’s own claim.</p></details>
+<details><summary>Can a bulk order overbook a workshop?</summary><p>The planner allocates only uncommitted capacity.</p></details>
+<details><summary>Do artisans need a computer?</summary><p>No. The workspace is designed for a phone, in Hindi or English.</p></details></div></div></section>
 </main>
-
-<!-- 13. Footer (cream + giant green wordmark) -->
-<footer>
-  <p>Team QUAD: Vikki Kharwar, Shivam Shukla, Shubh Rai, Nishant Kumar. CAS, AKTU Lucknow.<br>
-    <a href="https://github.com/niishant-ai/virsa-hack-up">Code on GitHub</a>
-  </p>
-  <p style="font-size:.8rem;margin-top:1rem">
-    Chikankari reference photos from Wikimedia Commons, cropped. They do not show the listed workshops. <span id="credits"></span>
-  </p>
-  <span class="foot-hi hi">विरासत</span>
-  <div class="disp" id="footWord">VIRSA</div>
-</footer>
+<footer><p>Team QUAD: Vikki Kharwar, Shivam Shukla, Shubh Rai, Nishant Kumar. CAS, AKTU Lucknow.<br><a href="https://github.com/niishant-ai/virsa-hack-up">Code on GitHub</a></p><p style="font-size:.8rem;margin-top:1rem">Chikankari reference photos from Wikimedia Commons, cropped. They do not show the listed workshops. <span id="credits"></span></p><div class="disp">VIRSA</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const I='https://niishant-ai.github.io/virsa-hack-up/images/';
-const OLD_I='https://niishant-ai.github.io/taana-hack-up/images/';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],I='https://niishant-ai.github.io/virsa-hack-up/images/';
+$('#track').innerHTML=[['lucknow-chikankari-kurta','Mulmul chikankari kurta','Nazaakat Collective, Chowk. 28 hours of shadow work. Independently verified.','₹2,450, wholesale ₹2,150'],['varanasi-banarasi-silk','Kadwa katan silk saree','Handloom mulberry silk with zari florals, Madanpura. Cooperative reviewed.','₹18,500, wholesale ₹14,800'],['moradabad-metal-craft','Hand-chased brass urli','Sand-cast and hand-engraved in Moradabad. Cooperative reviewed.','₹4,200, wholesale ₹3,350']].map(p=>`<article><div class="pic"><img src="${I+p[0]}.webp" alt="${p[1]}"></div><h3>${p[1]}</h3><p>${p[2]}<b>${p[3]}</b></p></article>`).join('');
+$('#rows').innerHTML=[['Lucknow','Chikankari and zardozi, stitched by hand'],['Varanasi','Silk brocade woven with zari'],['Moradabad','Brass, cast and engraved'],['Bhadohi','Carpets, built knot by knot'],['Firozabad','Glass, from bangles to chandeliers'],['Kannauj','Attar, distilled from flowers'],['Saharanpur','Carved wood, often sheesham'],['Gorakhpur','Terracotta horses and figures']].map(d=>`<div class="row"><b class="disp">${d[0]}</b><span>${d[1]}</span></div>`).join('');
+
+const P={'LKO-CHK-2026-0042':['Verified','Independently checked.'],'LKO-CHK-2026-0099':['Revoked','Withdrawn. Do not rely on this passport.'],'LKO-CHK-2026-0050':['Under review','Checks are still in progress.'],'LKO-CHK-2026-0046':['Self-declared','The maker’s own claim, not yet checked.'],'FAKE-ID-9999':['Unknown','No passport matches this ID.']};
 const anim=window.gsap&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function verify(){const id=$('#pid').value.trim().toUpperCase(),r=P[id]||P['FAKE-ID-9999'],c=$('#card');c.innerHTML='<p>Craft passport</p><div class="disp"></div><div><p></p><p></p></div>';c.children[1].textContent=r[0];const p=c.children[2].children;p[0].textContent=r[1];p[1].textContent=id;if(anim)gsap.from(c.children[1],{scale:1.5,rotate:-7,opacity:0,duration:.6,ease:'expo.out'})}
+Object.keys(P).forEach(k=>{const b=document.createElement('button');b.className='btn alt';b.textContent=k;b.onclick=()=>{$('#pid').value=k;verify()};$('#chips').append(b)});
+$('#check').onclick=verify;$('#pid').onkeydown=e=>e.key=='Enter'&&verify();verify();
 
-function setImgWithFallback(img,file){
-  img.src=I+file;
-  img.onerror=()=>{
-    if(!img.dataset.fb){img.dataset.fb='1';img.src=OLD_I+file;}
-    else{img.style.visibility='hidden';}
-  };
-}
-setImgWithFallback($('#heroImg'),'hero-chikankari.webp');
+const W=[['Nazaakat Chikankari Collective',10,2150],['Amina Zardozi & Chikan Atelier',8,2200],['Gomti Heritage Handwork Guild',6,2300],['Chowk Fine Mulmul Artisans',4,2450]];
+$('#split').innerHTML=W.map(w=>`<div class="w8"><div><span>${w[0]}</span><b></b></div><span class="bar"><i></i></span></div>`).join('');
+function plan(){const q=+$('#q').value,d=+$('#d').value,m=+$('#b').value;$('#qv').textContent=q;$('#dv').textContent=d;$('#bv').textContent=m;let left=q,sum=0;W.forEach((w,i)=>{const cap=w[2]<=m?Math.floor(w[1]*(d-5)/7):0,n=Math.min(cap,left),r=$('#split').children[i];left-=n;sum+=n*w[2];r.querySelector('b').textContent=n;r.querySelector('i').style.width=(cap?n/cap*100:0)+'%'});$('#total').textContent=left?`${left} pieces short. Add days or raise the price.`:`All ${q} allocated for ₹${sum.toLocaleString('en-IN')}`}
+['q','d','b'].forEach(i=>$('#'+i).oninput=plan);plan();
 
-// Craft carousel cards (3 real products)
-const PRODUCTS=[
-  ['lucknow-chikankari-kurta.webp','Mulmul chikankari kurta','Nazaakat Collective, Chowk. 28 hours of shadow work.','Verified','₹2,450 · wholesale ₹2,150'],
-  ['varanasi-banarasi-silk.webp','Kadwa katan silk saree','Handloom mulberry silk with zari florals, Madanpura.','Verified','₹18,500 · wholesale ₹14,800'],
-  ['moradabad-metal-craft.webp','Hand-chased brass urli','Sand-cast and hand-engraved in Moradabad.','Cooperative reviewed','₹4,200 · wholesale ₹3,350']
-];
-$('#track').innerHTML=PRODUCTS.map(p=>`<article class="craft-card"><div class="pic"><img data-file="${p[0]}" alt="${p[1]} — VIRSA"><span class="badge">${p[3]}</span></div><div class="craft-meta"><div><h3>${p[1]}</h3><p>${p[2]}</p></div><div class="craft-price num">${p[4]}</div></div></article>`).join('');
-$$('#track img[data-file]').forEach(img=>setImgWithFallback(img,img.dataset.file));
-
-// Districts / Atlas (8 districts with 01-08 index)
-const DISTRICTS=[
-  ['Lucknow','Chikankari and zardozi, stitched by hand'],
-  ['Varanasi','Silk brocade woven with zari'],
-  ['Moradabad','Brass, cast and engraved'],
-  ['Bhadohi','Carpets, built knot by knot'],
-  ['Firozabad','Glass, from bangles to chandeliers'],
-  ['Kannauj','Attar, distilled from flowers'],
-  ['Saharanpur','Carved wood, often sheesham'],
-  ['Gorakhpur','Terracotta horses and figures']
-];
-$('#rows').innerHTML=DISTRICTS.map((d,i)=>`<div class="row"><span class="idx num">${String(i+1).padStart(2,'0')}</span><b class="disp">${d[0]}</b><span>${d[1]}</span></div>`).join('');
-
-// Wikimedia Commons collage + repo fallbacks
-const C='https://commons.wikimedia.org/wiki/';
-const G=[
-  ['Chikan_embroidery,_Lucknow.jpg','Chikan embroidery by Joey Berzowska, CC BY 2.0'],
-  ['Chikankari_of_lucknow.jpg','Chikankari of Lucknow by Bundleofemotions'],
-  ['Chikan_embroidery_from_the_back,_Lucknow.jpg','Reverse side by Joey Berzowska'],
-  ['Chikan_embroidery_on_a_saree_pallu.jpg','Saree pallu'],
-  ['Chikan_embroidery_pink_and_green.jpg','Pink and green work']
-];
-const COLLAGE=[
-  ...G.map(g=>({url:C+'Special:FilePath/'+g[0]+'?width=800',cap:g[1],local:null})),
-  ...['hero-chikankari.webp','lucknow-chikankari-kurta.webp','varanasi-banarasi-silk.webp','moradabad-metal-craft.webp'].map(n=>({url:I+n,cap:'Craft piece from the VIRSA collection',local:n}))
-];
-COLLAGE.forEach((item,i)=>{
-  const f=document.createElement('figure'),m=new Image(),fc=document.createElement('figcaption');
-  m.alt=item.cap;
-  fc.textContent=item.cap;
-  m.onerror=()=>{
-    if(item.local&&!m.dataset.fb){m.dataset.fb='1';m.src=OLD_I+item.local;}
-    else{f.remove();}
-  };
-  m.src=item.url;
-  f.append(m,fc);
-  $('#cols').children[i%3].append(f);
-});
-$('#credits').innerHTML=G.map(g=>`<a href="${C}File:${g[0]}" target="_blank" rel="noopener noreferrer">${g[1]}</a>. `).join('');
-
-// Craft Passport Verification
-const P={
-  'LKO-CHK-2026-0042':['Verified','Independently checked.'],
-  'LKO-CHK-2026-0099':['Revoked','Withdrawn. Do not rely on this passport.'],
-  'LKO-CHK-2026-0050':['Under review','Checks are still in progress.'],
-  'LKO-CHK-2026-0046':['Self-declared','The maker’s own claim, not yet checked.'],
-  'FAKE-ID-9999':['Unknown','No passport matches this ID.']
-};
-function verify(doAnim){
-  const id=$('#pid').value.trim().toUpperCase(),r=P[id]||P['FAKE-ID-9999'],c=$('#card');
-  c.innerHTML='<p style="font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600">VIRSA &middot; Craft Passport</p><div class="disp"></div><div><p></p><div class="pid-mono num"></div></div>';
-  c.children[1].textContent=r[0];
-  c.children[2].children[0].textContent=r[1];
-  c.children[2].children[1].textContent=id||'UNKNOWN';
-  $$('#chips .btn').forEach(b=>b.classList.toggle('on',b.textContent===id));
-  if(doAnim&&anim)gsap.fromTo(c.children[1],{scale:1.3,rotate:-5,opacity:0},{scale:1,rotate:0,opacity:1,duration:.6,ease:'expo.out'});
-}
-Object.keys(P).forEach(k=>{
-  const b=document.createElement('button');
-  b.type='button';b.className='btn';b.textContent=k;
-  b.onclick=()=>{$('#pid').value=k;verify(true)};
-  $('#chips').append(b);
-});
-$('#check').onclick=()=>verify(true);
-$('#pid').onkeydown=e=>e.key==='Enter'&&verify(true);
-verify(false);
-
-// Wholesale planner + fast count-up
-const W=[
-  ['Nazaakat Chikankari Collective',10,2150],
-  ['Amina Zardozi & Chikan Atelier',8,2200],
-  ['Gomti Heritage Handwork Guild',6,2300],
-  ['Chowk Fine Mulmul Artisans',4,2450]
-];
-$('#split').innerHTML=W.map(w=>`<div class="w8"><div><span>${w[0]}</span><b class="num"></b></div><span class="bar"><i></i></span></div>`).join('');
-let dispSum=0,rafId=0;
-function showTotal(left,q,sum){
-  const el=$('#total');
-  if(left){
-    if(rafId)cancelAnimationFrame(rafId);
-    el.classList.add('short');
-    el.textContent=`${left} pieces short. Add days or raise the price.`;
-    return;
-  }
-  el.classList.remove('short');
-  if(!anim){dispSum=sum;el.textContent=`All ${q} allocated for ₹${sum.toLocaleString('en-IN')}`;return;}
-  if(rafId)cancelAnimationFrame(rafId);
-  const start=dispSum,diff=sum-start,t0=performance.now();
-  const step=now=>{
-    const p=Math.min(1,(now-t0)/240),v=Math.round(start+diff*(1-Math.pow(1-p,3)));
-    el.textContent=`All ${q} allocated for ₹${v.toLocaleString('en-IN')}`;
-    if(p<1)rafId=requestAnimationFrame(step);else dispSum=sum;
-  };
-  rafId=requestAnimationFrame(step);
-}
-function plan(){
-  const q=+$('#q').value,d=+$('#d').value,m=+$('#b').value;
-  $('#qv').textContent=q;$('#dv').textContent=d;$('#bv').textContent=m.toLocaleString('en-IN');
-  let left=q,sum=0;
-  W.forEach((w,i)=>{
-    const cap=w[2]<=m?Math.max(0,Math.floor(w[1]*(d-5)/7)):0;
-    const n=Math.min(cap,left),r=$('#split').children[i];
-    left-=n;sum+=n*w[2];
-    r.querySelector('b').textContent=`${n} pcs`;
-    r.querySelector('i').style.width=(cap?n/cap*100:0)+'%';
-  });
-  showTotal(left,q,sum);
-}
-['q','d','b'].forEach(id=>$('#'+id).oninput=plan);
-plan();
-
-// Header auto-hide & scroll progress thread
 let last=0;
-function onScroll(y){
-  $('header').classList.toggle('hide',y>last&&y>300);
-  last=y;
-  const max=Math.max(1,document.body.scrollHeight-innerHeight);
-  $('#thread').style.clipPath=`inset(0 0 ${100-100*Math.min(1,Math.max(0,y/max))}% 0)`;
-}
-addEventListener('scroll',()=>onScroll(scrollY),{passive:true});
+function onScrollY(y){$('header').classList.toggle('hide',y>last&&y>60);last=y}
+addEventListener('scroll',()=>onScrollY(scrollY),{passive:true});
 
-// GSAP + ScrollTrigger + Lenis
 if(anim){
-  gsap.registerPlugin(ScrollTrigger);
-  if(window.Lenis){
-    const l=new Lenis();
-    l.on('scroll',e=>{ScrollTrigger.update();onScroll(e.scroll)});
-    gsap.ticker.add(t=>l.raf(t*1000));
-    gsap.ticker.lagSmoothing(0);
-    $$('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();l.scrollTo(a.getAttribute('href'),{offset:-60})});
-  }
-
-  // Hero word-split reveal
-  $$('#heroTitle .ln').forEach(ln=>{
-    ln.innerHTML=ln.textContent.trim().split(/\s+/).map(w=>`<span class="wm"><span>${w}</span></span>`).join(' ');
-  });
-  gsap.from('#heroTitle .wm span',{yPercent:110,rotate:2,duration:1.2,stagger:.08,ease:'expo.out'});
-  gsap.from('.hfade',{y:24,opacity:0,delay:.5,duration:1,stagger:.1,ease:'expo.out'});
-
-  // Scroll-driven body tint shift (3 stops)
-  gsap.timeline({scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:true}})
-    .to(document.body,{backgroundColor:'#f3e9cf',ease:'none'})
-    .to(document.body,{backgroundColor:'#fffdf6',ease:'none'});
-
-  // Full-bleed clip-path reveal + parallax + caption
-  gsap.fromTo('.expand',{clipPath:'inset(12% 8% 8% 8% round 200px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'.expand',start:'top 82%',end:'top 10%',scrub:.5}});
-  gsap.fromTo('.expand img',{yPercent:-10},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.expand',scrub:true}});
-  gsap.from('#heroCap',{opacity:0,y:10,duration:.6,ease:'expo.out',scrollTrigger:{trigger:'.expand',start:'top 20%',once:true}});
-
-  // Word-by-word manifesto scrub
-  $('#say').innerHTML=$('#say').textContent.trim().split(/\s+/).map(w=>`<span>${w}</span>`).join(' ');
-  gsap.fromTo('#say span',{opacity:.1},{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:'#say',start:'top 85%',end:'bottom 45%',scrub:true}});
-
-  // Marquee scrubbed
-  gsap.fromTo('#mq',{xPercent:0},{xPercent:-30,ease:'none',scrollTrigger:{trigger:'.mq',start:'top bottom',end:'bottom top',scrub:.5}});
-
-  // Pinned horizontal craft carousel (matchMedia)
-  gsap.matchMedia().add('(min-width:900px) and (min-height:760px)',()=>{
-    const t=$('#track'),d=()=>Math.max(0,t.scrollWidth-innerWidth);
-    t.style.overflow='visible';
-    const tw=gsap.to(t,{x:()=>-d(),ease:'none',scrollTrigger:{trigger:'#crafts',start:'top top',end:()=>'+='+Math.max(300,d()),pin:true,scrub:.6,invalidateOnRefresh:true}});
-    return()=>{tw.kill();t.style.overflow=''};
-  });
-
-  // 3-column arch collage parallax
-  gsap.matchMedia().add('(min-width:821px)',()=>{
-    const tweens=$$('#cols>div').map((col,i)=>gsap.fromTo(col,{y:i%2?-220:40},{y:i%2?0:-240,ease:'none',scrollTrigger:{trigger:'#cols',start:'top bottom',end:'bottom top',scrub:.5}}));
-    return()=>tweens.forEach(tw=>tw.kill());
-  });
-
-  // Segmented order bar reveal
-  gsap.from('#segbar i',{scaleX:0,duration:.85,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'#segbar',start:'top 88%',once:true}});
-
-  // Sticky process cards scale + opacity shift
-  const cards=$$('#stack article');
-  cards.forEach((c,i)=>{
-    gsap.fromTo(c,{scale:.95,opacity:.85},{scale:1,opacity:1,ease:'none',scrollTrigger:{trigger:c,start:'top 85%',end:'top 25%',scrub:true}});
-    if(i<cards.length-1){
-      gsap.to(c,{scale:.96,opacity:.72,ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top 75%',end:'top 25%',scrub:true}});
-    }
-  });
-
-  // Section h2 reveals
-  $$('main h2').forEach(h=>h.id!=='say'&&gsap.from(h,{y:40,opacity:0,duration:.9,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 90%',once:true}}));
-
-  // Footer giant VIRSA wordmark slide-up
-  gsap.fromTo('#footWord',{yPercent:60},{yPercent:0,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:.6}});
-
-  // Magnetic buttons + passport card tilt (fine pointers)
-  if(matchMedia('(pointer:fine)').matches){
-    $$('.mag').forEach(b=>{
-      b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.x-r.width/2)*.2}px ${(e.clientY-r.y-r.height/2)*.3}px`};
-      b.onpointerleave=()=>b.style.translate='';
-    });
-    const c=$('#card');
-    c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(900px) rotateY(${((e.clientX-r.x)/r.width-.5)*10}deg) rotateX(${(.5-(e.clientY-r.y)/r.height)*10}deg)`};
-    c.onpointerleave=()=>c.style.transform='';
-  }
-
-  addEventListener('load',()=>ScrollTrigger.refresh());
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ScrollTrigger.refresh());
+gsap.registerPlugin(ScrollTrigger);
+if(window.Lenis){const l=new Lenis();l.on('scroll',e=>{ScrollTrigger.update();onScrollY(e.scroll)});gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0);
+$$('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();l.scrollTo(a.getAttribute('href'),{offset:-60})})}
+gsap.from('.ln span',{yPercent:110,rotate:3,duration:1.3,stagger:.14,ease:'expo.out'});
+gsap.from('.hero p,.act',{y:24,opacity:0,delay:.5,duration:1,stagger:.1,ease:'expo.out'});
+gsap.fromTo('.expand',{clipPath:'inset(0% 14% 8% 14% round 240px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'.expand',start:'top 70%',end:'top top',scrub:true}});
+gsap.fromTo('.expand img',{yPercent:-12},{yPercent:0,ease:'none',scrollTrigger:{trigger:'.expand',scrub:true}});
+gsap.matchMedia().add('(min-width:900px) and (min-height:760px)',()=>{const t=$('#track'),d=()=>Math.max(0,t.scrollWidth-innerWidth);t.style.overflow='visible';
+gsap.to(t,{x:()=>-d(),ease:'none',scrollTrigger:{trigger:'#crafts',start:'top top',end:()=>'+='+d(),pin:true,scrub:.6,invalidateOnRefresh:true}});return()=>t.style.overflow=''});
+gsap.from('.big i',{width:0,ease:'none',scrollTrigger:{trigger:'.big',start:'top 90%',end:'top 45%',scrub:true}});
+gsap.fromTo('footer .disp',{yPercent:60},{yPercent:0,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+if(matchMedia('(pointer:fine)').matches){
+$$('.act .btn,header .btn').forEach(b=>{b.onpointermove=e=>{const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.x-r.width/2)*.2}px ${(e.clientY-r.y-r.height/2)*.3}px`};b.onpointerleave=()=>b.style.translate=''});
+const c=$('#card');c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(900px) rotateY(${((e.clientX-r.x)/r.width-.5)*10}deg) rotateX(${(.5-(e.clientY-r.y)/r.height)*10}deg)`};c.onpointerleave=()=>c.style.transform=''}
+addEventListener('load',()=>ScrollTrigger.refresh());
+}
+</script>
+<svg id="thread" viewBox="0 0 24 900" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#c28a22" stroke-width="2.5" stroke-dasharray="11 7" d="M12 0Q24 75 12 150T12 300T12 450T12 600T12 750T12 900"/></svg>
+<script>
+const C='https://commons.wikimedia.org/wiki/',G=[['Chikan_embroidery,_Lucknow.jpg','Chikan embroidery by Joey Berzowska, CC BY 2.0'],['Chikankari_of_lucknow.jpg','Chikankari of Lucknow by Bundleofemotions'],['Chikan_embroidery_from_the_back,_Lucknow.jpg','Reverse side by Joey Berzowska'],['Chikan_embroidery_on_a_saree_pallu.jpg','Saree pallu'],['Chikan_embroidery_pink_and_green.jpg','Pink and green work']];
+const src=[...G.map(g=>C+'Special:FilePath/'+g[0]+'?width=800'),...['hero-chikankari','lucknow-chikankari-kurta','varanasi-banarasi-silk','moradabad-metal-craft'].map(n=>I+n+'.webp')];
+src.forEach((u,i)=>{const f=document.createElement('figure'),m=new Image();m.alt=G[i]?G[i][1]:'Craft piece from the VIRSA collection';m.onerror=()=>f.remove();m.src=u;f.append(m);$('#cols').children[i%3].append(f)});
+$('#credits').innerHTML=G.map(g=>`<a href="${C}File:${g[0]}">${g[1]}</a>. `).join('');
+const th=()=>$('#thread').style.clipPath=`inset(0 0 ${100-100*scrollY/(document.body.scrollHeight-innerHeight)}% 0)`;addEventListener('scroll',th,{passive:true});
+if(anim){
+$('#say').innerHTML=$('#say').textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+gsap.from('#say span',{opacity:.12,stagger:.1,ease:'none',scrollTrigger:{trigger:'#say',start:'top 85%',end:'bottom 45%',scrub:true}});
+gsap.fromTo('#mq',{xPercent:0},{xPercent:-45,ease:'none',scrollTrigger:{trigger:'.mq',start:'top bottom',end:'bottom top',scrub:.5}});
+$$('#cols>div').forEach((d,i)=>gsap.fromTo(d,{y:i%2?-140:20},{y:i%2?20:-160,ease:'none',scrollTrigger:{trigger:'#cols',start:'top bottom',end:'bottom top',scrub:.5}}));
+$$('.say,h2').forEach(h=>h.id!='say'&&gsap.from(h,{y:40,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 90%'}}));
+ScrollTrigger.refresh();
 }
 </script>
 </body>
