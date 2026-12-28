@@ -20,17 +20,26 @@ export const ProductListingDraftSchema = z.object({
 
 export type ProductListingDraft = z.infer<typeof ProductListingDraftSchema>;
 
+const nonEmptyStr = (fallback: string, min: number, max: number) =>
+  z.preprocess(
+    (v) => (typeof v === "string" && v.trim().length >= min ? v.trim().slice(0, max) : fallback),
+    z.string().min(min).max(max)
+  );
+
 export const WholesaleInterpretationSchema = z.object({
-  title: z.string().min(3).max(140),
-  craftKeyword: z.string().min(2).max(80),
-  districtKeyword: z.string().min(2).max(80),
-  material: z.string().min(2).max(60),
-  qualityTier: z.enum(["STANDARD", "PREMIUM", "HEIRLOOM"]),
-  requestedQuantity: z.number().int().min(1).max(5000).nullable(),
-  deliveryWindowDays: z.number().int().min(5).max(365).nullable(),
-  maxUnitBudgetInr: z.number().int().min(100).max(500000).nullable(),
-  destinationCountry: z.string().min(2).max(80),
-  missingRequirements: z.array(z.string()).max(8),
+  title: nonEmptyStr("Custom Uttar Pradesh Craft Wholesale Order", 3, 140),
+  craftKeyword: nonEmptyStr("Handmade Craft", 2, 80),
+  districtKeyword: nonEmptyStr("Uttar Pradesh", 2, 80),
+  material: nonEmptyStr("Natural Craft Material", 2, 60),
+  qualityTier: z.preprocess(
+    (v) => (v === "STANDARD" || v === "PREMIUM" || v === "HEIRLOOM" ? v : "PREMIUM"),
+    z.enum(["STANDARD", "PREMIUM", "HEIRLOOM"])
+  ),
+  requestedQuantity: z.number().int().min(1).max(5000).nullable().optional().transform((v) => v ?? null),
+  deliveryWindowDays: z.number().int().min(5).max(365).nullable().optional().transform((v) => v ?? null),
+  maxUnitBudgetInr: z.number().int().min(100).max(500000).nullable().optional().transform((v) => v ?? null),
+  destinationCountry: nonEmptyStr("India", 2, 80),
+  missingRequirements: z.array(z.string()).max(8).optional().default([]),
 });
 
 export type WholesaleInterpretation = z.infer<typeof WholesaleInterpretationSchema>;
@@ -51,7 +60,7 @@ export interface AiServiceEnvelope<T> {
   warning?: string;
 }
 
-const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 function getGeminiClient(): { client: GoogleGenAI; model: string } | null {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
@@ -65,7 +74,7 @@ function getGeminiClient(): { client: GoogleGenAI; model: string } | null {
 
 async function callGeminiJson<T>(
   prompt: string,
-  schema: z.ZodSchema<T>
+  schema: z.ZodType<T, z.ZodTypeDef, unknown>
 ): Promise<{ ok: true; data: T; model: string } | { ok: false; error: string }> {
   const cfg = getGeminiClient();
   if (!cfg) {
