@@ -31,6 +31,7 @@ describe("Gemini AI deterministic fallback & Zod validation", () => {
   it("translates artisan message gracefully in fallback mode", async () => {
     const res = await translateArtisanMessage({
       text: "12 kurtas completed and ready for quality check.",
+      sourceLanguage: "en",
       targetLanguage: "hi",
     });
     expect(res.data.translatedText.length).toBeGreaterThan(0);
