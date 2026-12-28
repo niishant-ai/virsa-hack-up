@@ -1,0 +1,40 @@
+{
+  "nav": {
+    "explore": "Explore Crafts",
+    "districts": "Districts",
+    "artisans": "Artisans",
+    "wholesale": "Wholesale",
+    "verify": "Verify a Product",
+    "signIn": "Sign In",
+    "bag": "Shopping Bag",
+    "demo": "Demo Roles"
+  },
+  "hero": {
+    "headlineLine1": "Made by hand.",
+    "headlineLine2": "Known by name.",
+    "subcopy": "Discover the crafts of Uttar Pradesh, meet the people behind them, and trace each piece back to its workshop.",
+    "primaryCta": "Explore the Collection",
+    "secondaryCta": "Verify a Product",
+    "caption": "Hand-embroidered white Chikankari on sage-green handloom cotton · Lucknow, Uttar Pradesh (Illustrative craft photography)"
+  },
+  "artisan": {
+    "home": "Home",
+    "myProducts": "My Products",
+    "newRequests": "New Requests",
+    "myOrders": "My Orders",
+    "capacity": "Production Capacity",
+    "passports": "QR Passports",
+    "earnings": "Earnings",
+    "profile": "Profile",
+    "todayAttention": "What needs attention today",
+    "arrivedOrders": "New wholesale & retail orders",
+    "approachingDeadline": "Approaching production deadline",
+    "expectedPayments": "Expected payments",
+    "acceptOffer": "Accept Offer",
+    "counterOffer": "Send Counteroffer",
+    "downloadQr": "Download QR Code",
+    "updateStage": "Update Work Status",
+    "setPrice": "Set Price",
+    "aiAssist": "Draft with Hindi Assistant"
+  }
+}

@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --taana-forest: #173F35;
+    --taana-ink: #172D27;
+    --taana-ivory: #F8F6EF;
+    --taana-linen: #EEE9DE;
+    --taana-terracotta: #A44832;
+    --taana-brass: #A17A48;
+    --taana-charcoal: #202924;
+    --taana-subdued: #626D64;
+    --taana-border: #DCDDD3;
+    --taana-white: #FFFFFF;
+  }
+
+  html {
+    background-color: var(--taana-ivory);
+    color: var(--taana-charcoal);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--taana-ivory);
+    color: var(--taana-charcoal);
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #173F35;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-editorial {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
