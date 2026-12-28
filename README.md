@@ -7,154 +7,122 @@
 </p>
 
 <p align="center">
-  <a href="https://niishant-ai.github.io/taana-hack-up/"><img src="https://img.shields.io/badge/Live%20Preview-GitHub%20Pages-173F35?style=for-the-badge" alt="Live Preview on GitHub Pages" /></a>
-  <a href="#-verification--test-results"><img src="https://img.shields.io/badge/Tests-20%20Unit%20%7C%2015%20E2E%20Passed-2E6F5E?style=for-the-badge" alt="Tests Passed" /></a>
-  <a href="#-technology-stack"><img src="https://img.shields.io/badge/Next.js-14%20App%20Router-172D27?style=for-the-badge" alt="Next.js 14" /></a>
-  <a href="#-dual-mode-architecture"><img src="https://img.shields.io/badge/PostgreSQL-Neon%20%2F%20PGlite-A17A48?style=for-the-badge" alt="PostgreSQL" /></a>
-  <a href="#-ai-integration"><img src="https://img.shields.io/badge/AI-Google%20Gemini%20API-A44832?style=for-the-badge" alt="Google Gemini API" /></a>
+  <a href="https://niishant-ai.github.io/taana-hack-up/"><img src="https://img.shields.io/badge/Live%20Preview-GitHub%20Pages-173F35?style=for-the-badge" alt="Live Preview" /></a>
+  <a href="#verification"><img src="https://img.shields.io/badge/Tests-20%20Unit%20%7C%2015%20E2E-2E6F5E?style=for-the-badge" alt="Tests" /></a>
+  <a href="#tech-stack"><img src="https://img.shields.io/badge/Next.js-14%20App%20Router-172D27?style=for-the-badge" alt="Next.js" /></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/PostgreSQL-Neon%20%2F%20PGlite-A17A48?style=for-the-badge" alt="PostgreSQL" /></a>
 </p>
 
 <p align="center">
-  <strong>Hack Uttar Pradesh 2026</strong> · Problem Statement 02 — ODOP &amp; Cultural Heritage Tech<br/>
-  <strong>Team QUAD</strong> · Centre for Advanced Studies, AKTU Lucknow
+  <strong>Hack Uttar Pradesh 2026</strong> · Problem Statement 02 — ODOP &amp; Cultural Heritage Tech · <strong>Team QUAD</strong> (CAS, AKTU Lucknow)
 </p>
 
 ---
 
-## Live Links & Demo
+## Core Capabilities
 
-| Resource | Link | What You Can Explore |
+- **Craft Passport** — Unique IDs (`LKO-CHK-2026-0042`), downloadable PNG/SVG QR codes, append-only SHA-256 hash-chained & HMAC-signed timeline, explicit trust states, revocation audit trail, and strict PII isolation.
+- **Bilingual Artisan Workspace** — Mobile-first English / हिन्दी (`Noto Sans Devanagari`) workspace tailored for low digital literacy with large action cards, weekly capacity controls, and wholesale offer responses.
+- **Capacity-Aware Wholesale Engine** — Deterministic TypeScript multi-workshop allocator (zero LLM arithmetic) splitting bulk orders by uncommitted weekly capacity, 5-day QC buffer, deadline, and budget cap.
+- **Supply Chain & Export Intelligence** — 12-stage order lifecycle tracking distributed fulfilment (`TNA-2026-1001`: 60 kurtas across 4 Lucknow workshops) with Export Commercial Invoice preview.
+
+---
+
+## Mobile Screens (390px Responsive Views)
+
+<table width="100%">
+  <tr>
+    <th width="33%" align="center">Storefront &amp; Craft Atlas</th>
+    <th width="33%" align="center">Craft Passport Verification</th>
+    <th width="33%" align="center">Artisan Workspace (हिन्दी)</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/07-mobile-home.png" alt="TAANA Mobile Storefront" width="100%" /></td>
+    <td align="center"><img src="docs/screenshots/08-mobile-passport.png" alt="TAANA Mobile Craft Passport" width="100%" /></td>
+    <td align="center"><img src="docs/screenshots/09-mobile-artisan-hi.png" alt="TAANA Mobile Artisan Hindi Workspace" width="100%" /></td>
+  </tr>
+</table>
+
+---
+
+## Desktop Screens (Full-Width, Top-Down)
+
+### 1. Editorial Storefront & Hero (`1440px`)
+![TAANA Desktop Homepage](docs/screenshots/01-homepage-desktop.png)
+
+### 2. Curated ODOP Marketplace
+![TAANA Marketplace](docs/screenshots/02-marketplace.png)
+
+### 3. Craft Passport & Hash-Chained Provenance
+![TAANA Craft Passport](docs/screenshots/03-craft-passport.png)
+
+### 4. Capacity-Aware Wholesale Planner
+![TAANA Wholesale Planner](docs/screenshots/04-wholesale-planner.png)
+
+### 5. Distributed Order `TNA-2026-1001` & Export Invoice
+![TAANA Buyer Order and Export Invoice](docs/screenshots/06-buyer-order-invoice.png)
+
+---
+
+## UI Wireframes
+
+### Desktop Application Wireframe
+![Desktop Application Wireframe](docs/wireframes/01-desktop-wireframe.png)
+
+### Mobile Screens Wireframe (Storefront · Passport Verify · Hindi Artisan)
+![Mobile Application Wireframes](docs/wireframes/02-mobile-wireframe.png)
+
+---
+
+## Architecture & System Diagrams
+
+### 1. Deterministic Wholesale Allocation Algorithm
+![Deterministic Wholesale Allocation Flow](docs/diagrams/05-wholesale-allocation-flow.png)
+
+### 2. Full-Stack System Architecture
+![System Architecture](docs/diagrams/01-system-architecture.png)
+
+### 3. Craft Passport Provenance Pipeline
+![Craft Passport Provenance](docs/diagrams/03-craft-passport-provenance.png)
+
+### 4. 33-Table PostgreSQL ER Diagram
+![Database ER Diagram](docs/diagrams/02-database-er-diagram.png)
+
+### 5. 12-Stage Order Lifecycle State Machine
+![Order Lifecycle State Machine](docs/diagrams/06-order-lifecycle-state-machine.png)
+
+### 6. Server-Side Gemini AI & Fallback Architecture
+![Gemini AI Architecture](docs/diagrams/09-gemini-ai-architecture.png)
+
+> Additional diagrams in [`docs/diagrams/`](docs/diagrams/): [Trust State Model](docs/diagrams/04-trust-state-model.png) · [Multi-Workshop Fulfilment](docs/diagrams/07-multi-workshop-fulfilment.png) · [Artisan Low-Literacy Journey](docs/diagrams/08-artisan-low-literacy-journey.png) · [RBAC & PII Privacy](docs/diagrams/10-rbac-security-privacy.png) · [Capacity Reservation Sequence](docs/diagrams/11-capacity-reservation-sequence.png) · [CI/CD Deployment Pipeline](docs/diagrams/12-deployment-ci-pipeline.png)
+
+---
+
+## Verified UP ODOP Districts
+
+| District | Craft | Role |
 | :--- | :--- | :--- |
-| **Interactive Preview (GitHub Pages)** | [niishant-ai.github.io/taana-hack-up](https://niishant-ai.github.io/taana-hack-up/) | Responsive editorial UI, 8-district Craft Atlas, live Craft Passport verifier, deterministic Wholesale Planner, bilingual EN/हिन्दी Artisan Workspace, Order `TNA-2026-1001` |
-| **Full-Stack Repository (`main`)** | [github.com/niishant-ai/taana-hack-up](https://github.com/niishant-ai/taana-hack-up) | 52 Next.js routes, 33-table PostgreSQL schema, RBAC auth, SHA-256 provenance ledger, server-side Gemini AI, Vitest + Playwright tests |
-| **150-Second Pitch Script** | [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) | Step-by-step live hackathon demo choreography |
+| **Lucknow** | Chikankari & Zari-Zardozi | Primary focus — 4 workshops, flagship 60-piece order `TNA-2026-1001` |
+| **Varanasi** | Banarasi Silk Saree | Secondary demo district |
+| **Moradabad** | Metal Craft (Brassware) | Secondary demo district |
+| **Bhadohi** | Hand-Knotted Carpets | Secondary demo district |
+| **Firozabad** | Glassware | Secondary demo district |
+| **Kannauj** | Attar Perfume | Secondary demo district |
+| **Saharanpur** | Wood Craft | Secondary demo district |
+| **Gorakhpur** | Terracotta | Secondary demo district |
 
 ---
 
-## Why TAANA?
+## Tech Stack
 
-Traditional artisans in Uttar Pradesh face five structural barriers when participating in domestic and international wholesale trade:
-
-1. **Untraceable Authorship** — Buyers cannot reliably verify whether a piece was handcrafted by a real workshop or substituted with machine-made stock.
-2. **Invisible Capacity** — Wholesale buyers lack visibility into uncommitted weekly production capacity before committing deadlines.
-3. **Unfulfilled Bulk Orders** — Single small workshops cannot safely accept 60–200 piece export orders alone without collaborative allocation.
-4. **Opaque Supply Chains** — Status updates across cutting, embroidery, washing, finishing, QC, and dispatch are scattered across phone calls.
-5. **Language & Digital Literacy Barriers** — Complex English-only dashboards exclude rural master artisans working primarily on budget Android phones.
-
-### Four Integrated Product Capabilities
-
-| Capability | Key Routes | What It Delivers |
-| :--- | :--- | :--- |
-| **A. Craft Passport** | `/passport/[publicId]`, `/verify`, `/api/passports/[publicId]/qr` | Unique IDs (`LKO-CHK-2026-0042`), downloadable PNG/SVG QR labels, append-only SHA-256 hash-chained & HMAC-SHA256-signed timeline, explicit trust states, revocation workflow, strict PII isolation. |
-| **B. Artisan Workspace** | `/artisan/*` | Mobile-first bilingual workspace (English / हिन्दी with `Noto Sans Devanagari`) with large action cards, weekly capacity editor, wholesale offer accept/counteroffer, stage updates, and QR label downloads. |
-| **C. Capacity-Aware Wholesale** | `/wholesale`, `/cooperative/allocation`, `/buyer/quotes/*` | Deterministic, unit-tested multi-workshop allocation engine (never LLM arithmetic) matching craft, material, finishing buffer, deadline, and budget with transactional double-booking prevention. |
-| **D. Supply Chain Intelligence** | `/buyer/orders/[id]`, `/cooperative/*`, `/admin/*` | 12-stage role-governed order lifecycle, distributed multi-workshop tracking (`TNA-2026-1001`: 60 pieces across 4 Lucknow workshops), simulated checkout, and Export Commercial Invoice preview. |
+- **Frontend**: Next.js 14 App Router, TypeScript (strict), Tailwind CSS, Lucide icons, bilingual EN/हिन्दी (`Instrument Serif`, `Manrope`, `Noto Sans Devanagari`).
+- **Backend & Database**: Next.js Route Handlers & Server Actions, Drizzle ORM, dual-mode PostgreSQL (**Neon Serverless** in Connected Mode / embedded **PGlite** in zero-credential Demo Mode).
+- **AI**: `@google/genai` server-side only (`GEMINI_API_KEY`, `GEMINI_MODEL`, default `gemini-2.5-flash`) with strict Zod validation and deterministic offline fallbacks.
+- **Security**: Server-enforced RBAC across 5 roles, SHA-256 hash chain + HMAC-SHA256 provenance signatures, public PII stripping.
 
 ---
 
-## Application Screenshots (Live Rendered Views)
-
-| Editorial Storefront (Desktop 1440px) | Curated ODOP Marketplace |
-| :---: | :---: |
-| ![TAANA Homepage](docs/screenshots/01-homepage-desktop.png) | ![TAANA Marketplace](docs/screenshots/02-marketplace.png) |
-
-| Craft Passport & Hash-Chained Provenance | Capacity-Aware Wholesale Planner |
-| :---: | :---: |
-| ![Craft Passport](docs/screenshots/03-craft-passport.png) | ![Wholesale Planner](docs/screenshots/04-wholesale-planner.png) |
-
-| Distributed Order & Export Invoice | Mobile-First Hindi Artisan Workspace (390px) |
-| :---: | :---: |
-| ![Buyer Order & Export Invoice](docs/screenshots/06-buyer-order-invoice.png) | ![Artisan Mobile Hindi](docs/screenshots/05-artisan-mobile-hi.png) |
-
----
-
-## Architecture, Wireframes & System Diagrams
-
-All 12 diagrams below were authored in Mermaid (`.mmd`), styled to the TAANA palette (`#173F35` forest green, `#F8F6EF` warm ivory, `#A44832` terracotta, `#A17A48` brass), and rendered to both vector (`.svg`) and high-DPI PNG (`.png`) inside [`docs/diagrams/`](docs/diagrams/).
-
-### 1. System Architecture & Data Model
-
-| Full-Stack System Architecture | 33-Table PostgreSQL ER Diagram |
-| :---: | :---: |
-| ![System Architecture](docs/diagrams/01-system-architecture.png) | ![Database ER Diagram](docs/diagrams/02-database-er-diagram.png) |
-| [`source (.mmd)`](docs/diagrams/01-system-architecture.mmd) · [`vector (.svg)`](docs/diagrams/01-system-architecture.svg) | [`source (.mmd)`](docs/diagrams/02-database-er-diagram.mmd) · [`vector (.svg)`](docs/diagrams/02-database-er-diagram.svg) |
-
-### 2. Craft Passport Provenance & Trust Model
-
-| Hash-Chained Provenance Pipeline | Verification Trust State Machine |
-| :---: | :---: |
-| ![Craft Passport Provenance](docs/diagrams/03-craft-passport-provenance.png) | ![Trust State Model](docs/diagrams/04-trust-state-model.png) |
-| [`source (.mmd)`](docs/diagrams/03-craft-passport-provenance.mmd) · [`vector (.svg)`](docs/diagrams/03-craft-passport-provenance.svg) | [`source (.mmd)`](docs/diagrams/04-trust-state-model.mmd) · [`vector (.svg)`](docs/diagrams/04-trust-state-model.svg) |
-
-### 3. Wholesale Allocation Engine & Concurrency Control
-
-| Multi-Workshop Allocation Flow | Transactional Capacity Reservation Sequence |
-| :---: | :---: |
-| ![Wholesale Allocation Flow](docs/diagrams/05-wholesale-allocation-flow.png) | ![Capacity Reservation Sequence](docs/diagrams/11-capacity-reservation-sequence.png) |
-| [`source (.mmd)`](docs/diagrams/05-wholesale-allocation-flow.mmd) · [`vector (.svg)`](docs/diagrams/05-wholesale-allocation-flow.svg) | [`source (.mmd)`](docs/diagrams/11-capacity-reservation-sequence.mmd) · [`vector (.svg)`](docs/diagrams/11-capacity-reservation-sequence.svg) |
-
-### 4. Order Lifecycle & Distributed Fulfilment
-
-| 12-Stage Order Lifecycle State Machine | Multi-Workshop Fulfilment (60-Piece Order) |
-| :---: | :---: |
-| ![Order Lifecycle State Machine](docs/diagrams/06-order-lifecycle-state-machine.png) | ![Multi-Workshop Fulfilment](docs/diagrams/07-multi-workshop-fulfilment.png) |
-| [`source (.mmd)`](docs/diagrams/06-order-lifecycle-state-machine.mmd) · [`vector (.svg)`](docs/diagrams/06-order-lifecycle-state-machine.svg) | [`source (.mmd)`](docs/diagrams/07-multi-workshop-fulfilment.mmd) · [`vector (.svg)`](docs/diagrams/07-multi-workshop-fulfilment.svg) |
-
-### 5. UX Journey Wireframe & Server-Side AI Architecture
-
-| Low-Literacy Bilingual Artisan Journey | Gemini AI + Deterministic Fallback Architecture |
-| :---: | :---: |
-| ![Artisan Low-Literacy Journey](docs/diagrams/08-artisan-low-literacy-journey.png) | ![Gemini AI Architecture](docs/diagrams/09-gemini-ai-architecture.png) |
-| [`source (.mmd)`](docs/diagrams/08-artisan-low-literacy-journey.mmd) · [`vector (.svg)`](docs/diagrams/08-artisan-low-literacy-journey.svg) | [`source (.mmd)`](docs/diagrams/09-gemini-ai-architecture.mmd) · [`vector (.svg)`](docs/diagrams/09-gemini-ai-architecture.svg) |
-
-### 6. Security, RBAC & CI/CD Deployment Pipeline
-
-| RBAC Security & Public PII Isolation | Vercel + Neon + GitHub Actions CI Pipeline |
-| :---: | :---: |
-| ![RBAC Security and Privacy](docs/diagrams/10-rbac-security-privacy.png) | ![Deployment CI Pipeline](docs/diagrams/12-deployment-ci-pipeline.png) |
-| [`source (.mmd)`](docs/diagrams/10-rbac-security-privacy.mmd) · [`vector (.svg)`](docs/diagrams/10-rbac-security-privacy.svg) | [`source (.mmd)`](docs/diagrams/12-deployment-ci-pipeline.mmd) · [`vector (.svg)`](docs/diagrams/12-deployment-ci-pipeline.svg) |
-
----
-
-## Verified Uttar Pradesh ODOP Craft Districts
-
-All 8 district–product associations were cross-checked against official UP ODOP documentation (see [`docs/REFERENCES.md`](docs/REFERENCES.md)).
-
-| District | Verified ODOP Craft | Demonstration Role | Preview |
-| :--- | :--- | :--- | :---: |
-| **Lucknow** | Chikankari & Zari-Zardozi | Primary focus — 4 workshops, flagship 60-piece order `TNA-2026-1001` | <img src="public/images/lucknow-chikankari-kurta.webp" width="90" alt="Lucknow Chikankari" /> |
-| **Varanasi** | Banarasi Silk Saree | Secondary district — handloom Katan silk & zari | <img src="public/images/varanasi-banarasi-silk.webp" width="90" alt="Varanasi Banarasi Silk" /> |
-| **Moradabad** | Metal Craft (Brassware) | Secondary district — sand-cast & hand-chased brass | <img src="public/images/moradabad-metal-craft.webp" width="90" alt="Moradabad Brassware" /> |
-| **Bhadohi** | Carpets (Kaleen / Dari) | Secondary district — hand-knotted wool & silk carpets | <img src="public/images/bhadohi-carpet.webp" width="90" alt="Bhadohi Carpet" /> |
-| **Firozabad** | Glassware | Secondary district — mouth-blown lamps & craft glass | <img src="public/images/firozabad-glassware.webp" width="90" alt="Firozabad Glassware" /> |
-| **Kannauj** | Perfume (Attar) | Secondary district — copper deg-bhapka hydro-distillation | <img src="public/images/kannauj-perfume.webp" width="90" alt="Kannauj Attar" /> |
-| **Saharanpur** | Wood Craft | Secondary district — carved sheesham & jaali panels | <img src="public/images/saharanpur-gorakhpur-craft.webp" width="90" alt="Saharanpur Wood Craft" /> |
-| **Gorakhpur** | Terracotta | Secondary district — kiln-fired clay sculpture | <img src="public/images/saharanpur-gorakhpur-craft.webp" width="90" alt="Gorakhpur Terracotta" /> |
-
----
-
-## Technology Stack
-
-- **Frontend**: Next.js 14 (App Router), TypeScript (strict mode), React, Tailwind CSS, customized UI primitives, Lucide icons, `next-intl`-compatible EN/हिन्दी i18n (`Instrument Serif`, `Manrope`, `Noto Sans Devanagari`).
-- **Backend & Database**: Next.js Route Handlers & Server Actions, Drizzle ORM, version-controlled SQL migrations (`drizzle/0000_init_taana_schema.sql`), **dual-mode PostgreSQL** (Neon Serverless PostgreSQL in Connected Mode; embedded PGlite PostgreSQL in zero-credential Local Demo Mode).
-- **Security & Provenance**: Server-enforced RBAC across 5 roles, SHA-256 hash-chained append-only provenance ledger, HMAC-SHA256 signatures, public PII stripping on QR verification routes.
-- **AI Integration**: Official `@google/genai` SDK strictly server-side (`GEMINI_API_KEY`, `GEMINI_MODEL`, default `gemini-2.5-flash`), Zod schema validation, and deterministic offline fallback when no API key is configured.
-- **Quality & Ops**: Vitest unit tests, Playwright E2E suites, GitHub Actions CI (`.github/workflows/ci.yml`), Vercel configuration (`vercel.json`).
-
----
-
-## Dual-Mode Architecture
-
-TAANA explicitly distinguishes **Local Demonstration Mode** and **Connected Production Mode** (never silently faking data when a configured production service fails):
-
-| Mode | Trigger | Database | AI Layer |
-| :--- | :--- | :--- | :--- |
-| **Local Demo Mode** | No `DATABASE_URL` set | Embedded PGlite (`.taana-demo-pg/`) | Deterministic structured fallbacks |
-| **Connected Mode** | `DATABASE_URL` (+ optional `GEMINI_API_KEY`) set | Neon Serverless PostgreSQL | Live Google Gemini API (`@google/genai`) |
-
----
-
-## Quickstart (Run Full-Stack Locally)
+## Quick Start
 
 ```bash
 git clone https://github.com/niishant-ai/taana-hack-up.git
@@ -164,87 +132,35 @@ npm run db:seed
 npm run dev
 ```
 
-Open `http://localhost:3000` (or `http://localhost:3000/demo` for one-click role switching).
+Open `http://localhost:3000` (or `/demo` for one-click role switching). All seeded demo accounts use password `TaanaDemo2026!`:
 
-### Deploying to Vercel + Neon
-
-1. Import `niishant-ai/taana-hack-up` (`main` branch) into **Vercel**.
-2. Create a free **Neon** PostgreSQL database and copy its `DATABASE_URL`.
-3. Add environment variables in Vercel (see [`.env.example`](.env.example)): `DATABASE_URL`, `AUTH_SECRET`, `PROVENANCE_HMAC_SECRET`, and optionally `GEMINI_API_KEY` + `GEMINI_MODEL=gemini-2.5-flash`.
-4. Seed your Neon database once:
-   ```bash
-   DATABASE_URL="your-neon-connection-string" npm run db:seed
-   ```
-
----
-
-## Seeded Demo Accounts & Flagship IDs
-
-Password for all seeded accounts: `TaanaDemo2026!`
-
-| Role | Email | Key Workflow |
-| :--- | :--- | :--- |
-| **Buyer** | `buyer@mayfair-atelier.example` | Wholesale planner, distributed order `TNA-2026-1001`, Export Invoice |
-| **Artisan** | `shabana@nazaakat.example` | Mobile Hindi workspace, capacity editor, offer response, QR labels |
-| **Cooperative** | `rafiq@lucknow-coop.example` | Multi-workshop allocation & verification queue |
-| **Reviewer** | `meera.verma@taana-review.example` | Independent Craft Passport verification & revocation |
-| **Admin** | `admin@taana.example` | Platform oversight (intentionally excluded from `/demo` quick-switch) |
-
-**Craft Passport Verification IDs**: `LKO-CHK-2026-0042` (`INDEPENDENTLY_VERIFIED`), `LKO-CHK-2026-0099` (`REVOKED`), `LKO-CHK-2026-0050` (`UNDER_REVIEW`), `LKO-CHK-2026-0046` (`SELF_DECLARED`).
-
----
-
-## Verification & Test Results
-
-All checks run on the committed `main` branch:
-
-- **`npm run typecheck`** (`tsc --noEmit`): **0 errors**
-- **`npm run lint`** (`next lint`): **0 errors**
-- **`npm run build`**: **Exit 0 — 52/52 routes compiled** (`87.4 kB` shared first-load JS)
-- **`npm test`** (Vitest): **20/20 passed** across 4 suites (`allocation-engine`, `provenance`, `order-state-machine`, `gemini-fallback`)
-- **Live Production E2E** (`tests/e2e/http-e2e.spec.ts`): **15/15 scenarios passed** against live `next start`
-
----
-
-## Documentation Index
-
-| Document | Topic |
+| Role | Email |
 | :--- | :--- |
-| [`docs/PROJECT_PROPOSAL.md`](docs/PROJECT_PROPOSAL.md) | Executive pitch, scope, and hackathon alignment |
-| [`docs/PROBLEM_RESEARCH.md`](docs/PROBLEM_RESEARCH.md) | Field challenges & ODOP supply-chain findings |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Full-stack architecture, dual-mode design, and security model |
-| [`docs/DATABASE.md`](docs/DATABASE.md) | 33-table PostgreSQL schema & migration strategy |
-| [`docs/API.md`](docs/API.md) | Complete REST/Route Handler contract |
-| [`docs/ALLOCATION_ENGINE.md`](docs/ALLOCATION_ENGINE.md) | Deterministic multi-workshop math & concurrency guarantees |
-| [`docs/PROVENANCE.md`](docs/PROVENANCE.md) | SHA-256 hash chain, HMAC signatures, and PII isolation |
-| [`docs/AI_INTEGRATION.md`](docs/AI_INTEGRATION.md) | Server-only Gemini API, Zod validation, and fallback policy |
-| [`docs/TESTING.md`](docs/TESTING.md) | Unit & E2E verification strategy |
-| [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) | 150-second live hackathon pitch script |
-| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Vercel + Neon deployment guide |
-| [`docs/PILOT_PLAN.md`](docs/PILOT_PLAN.md) | Lucknow Chikankari cooperative pilot rollout |
-| [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) | Honest scope boundaries & simulated components |
-| [`docs/REFERENCES.md`](docs/REFERENCES.md) | Verified UP ODOP portal & research citations |
+| Buyer | `buyer@mayfair-atelier.example` |
+| Artisan | `shabana@nazaakat.example` |
+| Cooperative | `rafiq@lucknow-coop.example` |
+| Reviewer | `meera.verma@taana-review.example` |
+
+**Key Passport IDs**: `LKO-CHK-2026-0042` (`INDEPENDENTLY_VERIFIED`), `LKO-CHK-2026-0099` (`REVOKED`), `LKO-CHK-2026-0050` (`UNDER_REVIEW`), `LKO-CHK-2026-0046` (`SELF_DECLARED`).
+
+**Deploy Full-Stack**: Import `niishant-ai/taana-hack-up` into **Vercel**, attach a free **Neon** PostgreSQL database (`DATABASE_URL`), add `AUTH_SECRET` and `PROVENANCE_HMAC_SECRET`, and run `DATABASE_URL="<url>" npm run db:seed` once.
 
 ---
 
-## Transparency & Non-Claims
+## Verification
 
-- **Not a public blockchain**: Provenance uses a server-side append-only SHA-256 hash chain and HMAC-SHA256 signatures for tamper-evidence without gas fees or wallet friction.
-- **Simulated payments**: Retail and wholesale checkout flows are clearly labelled demonstrations; no real funds are processed.
-- **No unauthorized government affiliation**: TAANA references publicly documented UP ODOP district–product mappings for demonstration without claiming official government endorsement or GI certification authority.
-- **Illustrative imagery**: Craft photographs in `public/images/` are curated/generated illustrative editorial visuals representing Uttar Pradesh crafts.
+- `npm run typecheck` — **0 errors**
+- `npm run lint` — **0 errors**
+- `npm run build` — **52/52 routes compiled**
+- `npm test` (Vitest) — **20/20 passed**
+- Live Production E2E (`tests/e2e/http-e2e.spec.ts`) — **15/15 passed**
 
 ---
 
-## Team QUAD
+## Team QUAD & Docs
 
-**Institution**: Centre for Advanced Studies, Dr. A.P.J. Abdul Kalam Technical University (AKTU), Lucknow
+**Centre for Advanced Studies, AKTU Lucknow** — Vikki Kharwar (Team Leader & Product) · Shivam Shukla (Backend & Architecture) · Shubh Rai (Frontend & UX) · Nishant Kumar (Quality Engineering & Deployment).
 
-| Member | Role |
-| :--- | :--- |
-| **Vikki Kharwar** | Team Leader & Product |
-| **Shivam Shukla** | Backend & Architecture |
-| **Shubh Rai** | Frontend & User Experience |
-| **Nishant Kumar** | Quality Engineering & Deployment |
+**Key Docs**: [`ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`DATABASE.md`](docs/DATABASE.md) · [`ALLOCATION_ENGINE.md`](docs/ALLOCATION_ENGINE.md) · [`PROVENANCE.md`](docs/PROVENANCE.md) · [`DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) · [`LIMITATIONS.md`](docs/LIMITATIONS.md) · [`REFERENCES.md`](docs/REFERENCES.md)
 
-Licensed under MIT. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), and [`CHANGELOG.md`](CHANGELOG.md) for details.
+*Note: Provenance uses a server-side SHA-256 hash chain + HMAC signatures (not a public blockchain), and checkout flows are simulated demonstrations.*
