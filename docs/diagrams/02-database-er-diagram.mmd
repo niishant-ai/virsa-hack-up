@@ -1,0 +1,15 @@
+erDiagram
+  DISTRICTS ||--o{ CRAFTS : hosts
+  DISTRICTS ||--o{ WORKSHOPS : contains
+  CRAFTS ||--o{ WORKSHOPS : specializes_in
+  WORKSHOPS ||--o{ ARTISANS : employs
+  WORKSHOPS ||--o{ PRODUCTS : produces
+  WORKSHOPS ||--o{ WORKSHOP_CAPACITY : schedules
+  PRODUCTS ||--o{ CRAFT_PASSPORTS : certifies
+  CRAFT_PASSPORTS ||--o{ PROVENANCE_EVENTS : chains
+  CRAFT_PASSPORTS ||--o{ QR_SCAN_EVENTS : logs
+  USERS ||--o{ WHOLESALE_REQUESTS : submits
+  WHOLESALE_REQUESTS ||--o{ ORDER_ALLOCATIONS : splits_into
+  WORKSHOPS ||--o{ ORDER_ALLOCATIONS : fulfills
+  ORDERS ||--o{ ORDER_ALLOCATIONS : tracks
+  ORDERS ||--o{ PRODUCTION_UPDATES : audits

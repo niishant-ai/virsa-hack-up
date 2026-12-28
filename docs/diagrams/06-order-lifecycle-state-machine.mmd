@@ -1,0 +1,13 @@
+stateDiagram-v2
+  DRAFT --> REQUESTED : Buyer
+  REQUESTED --> UNDER_REVIEW : Cooperative
+  UNDER_REVIEW --> QUOTED : Cooperative
+  QUOTED --> ACCEPTED : Buyer / Cooperative
+  ACCEPTED --> IN_PRODUCTION : Artisan
+  IN_PRODUCTION --> QUALITY_CHECK : Artisan / Reviewer
+  QUALITY_CHECK --> PACKED : Artisan / Cooperative
+  PACKED --> DISPATCHED : Artisan / Cooperative
+  DISPATCHED --> DELIVERED : Cooperative
+  REQUESTED --> CANCELLED : Buyer / Cooperative
+  ACCEPTED --> CANCELLED : Cooperative (Releases Capacity)
+  DISPATCHED --> DISPUTED : Buyer / Reviewer

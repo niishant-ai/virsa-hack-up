@@ -1,0 +1,8 @@
+flowchart TD
+  CLIENT["Client Form (Hindi Note / Wholesale Brief / Stage Message)"] --> ROUTE["Next.js Server Route (/api/ai/*)"]
+  ROUTE --> KEY{"GEMINI_API_KEY<br/>Configured?"}
+  KEY -->|Yes| SDK["@google/genai SDK<br/>Model: GEMINI_MODEL (gemini-2.5-flash)"]
+  SDK --> ZOD["Strict Zod Schema Validation<br/>Zero Hallucinated Pricing/Capacity"]
+  KEY -->|No| FB["Deterministic Rule-Based Fallback<br/>Explicit fallback Badge in UI"]
+  ZOD -->|Valid| OUT["Structured JSON Envelope"]
+  ZOD -->|Parse Failure| FB --> OUT

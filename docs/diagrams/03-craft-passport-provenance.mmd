@@ -1,0 +1,7 @@
+flowchart LR
+  G["Genesis Hash (0000...0000)"] --> E1["Event 1: Fabric Received<br/>SHA-256 + HMAC"]
+  E1 --> E2["Event 2: Hand Block Printing<br/>PrevHash = H(E1)"]
+  E2 --> E3["Event 3: Hand Embroidery<br/>PrevHash = H(E2)"]
+  E3 --> E4["Event 4: Cooperative QC<br/>PrevHash = H(E3)"]
+  E4 --> E5["Event 5: Packed & Dispatched<br/>PrevHash = H(E4)"]
+  E5 --> V["Public QR Scan (/passport/[publicId])<br/>Recomputes SHA-256 & HMAC + Isolates Private PII"]

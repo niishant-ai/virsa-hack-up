@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant Coop as Cooperative
+  participant Engine as Allocation Engine
+  participant Artisan as Artisan Workshop
+  participant DB as PostgreSQL (Transaction)
+
+  Coop->>Engine: Compute split for 60 kurtas
+  Engine-->>Coop: 4-workshop weekly plan
+  Coop->>DB: Create PROPOSED allocations
+  Artisan->>DB: POST /api/allocations/[id]/respond (ACCEPT)
+  DB->>DB: BEGIN TX -> Check committed + qty <= total
+  DB->>DB: Increment committed_units & insert capacity_reservations
+  DB-->>Artisan: COMMIT (Double-booking prevented)
+  Note over Coop,DB: If Order Cancelled -> Release capacity_reservations & decrement committed_units
