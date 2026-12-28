@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/brand/virsa-banner-emerald.png" alt="VIRSA विरासत — Made by hand. Known by name." width="100%" />
+  <img src="public/brand/virsa-banner-uhd.png" alt="VIRSA विरासत — Made by hand. Known by name." width="100%" />
 </p>
 
 <p align="center">
