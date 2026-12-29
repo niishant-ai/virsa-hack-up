@@ -1,8 +1,8 @@
 {
-  "name": "taana",
+  "name": "virsa",
   "version": "1.0.0",
   "private": true,
-  "description": "TAANA — Craft provenance, artisan workspace, and capacity-aware wholesale platform for Uttar Pradesh ODOP crafts.",
+  "description": "VIRSA (विरासत) — Craft provenance, artisan workspace, and capacity-aware wholesale platform for Uttar Pradesh ODOP crafts.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
