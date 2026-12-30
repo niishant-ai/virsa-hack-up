@@ -24,15 +24,21 @@
 
 ### Demo Video
 
-Watch or download the official demo video: [Watch / Download Demo Video (MP4)](submission/VIRSA_HackUP2026_Demo_GitHub.mp4)
+[![Watch VIRSA Hack UP 2026 Demo Video](submission/demo_video_thumb.png)](submission/VIRSA_HackUP2026_Demo.mp4)
 
-### Proposal & Pitch Deck
+[Watch / Download Demo Video (MP4)](submission/VIRSA_HackUP2026_Demo.mp4)
 
-| Document | Link |
-| :--- | :--- |
-| **Project Proposal (PDF — View on GitHub)** | [View Proposal PDF](submission/VIRSA_HackUP2026_Proposal.pdf) |
-| **Pitch Deck (PDF — View All 13 Slides on GitHub)** | [View 13-Slide Deck PDF](submission/VIRSA_HackUP2026_Deck.pdf) |
-| **Pitch Deck (Editable PowerPoint `.pptx`)** | [Download PPTX](submission/VIRSA_HackUP2026_Deck.pptx) |
+### Project Proposal (3-Page PDF)
+
+[![VIRSA Hack UP 2026 Proposal Preview](submission/proposal_preview.png)](submission/VIRSA_HackUP2026_Proposal.pdf)
+
+[Open Full Proposal PDF on GitHub](submission/VIRSA_HackUP2026_Proposal.pdf)
+
+### Pitch Deck (13 Slides)
+
+[![VIRSA Hack UP 2026 Pitch Deck Preview](submission/deck_preview.png)](submission/VIRSA_HackUP2026_Deck.pdf)
+
+[View All 13 Slides (PDF on GitHub)](submission/VIRSA_HackUP2026_Deck.pdf) · [Download Editable Pitch Deck (PPTX)](submission/VIRSA_HackUP2026_Deck.pptx)
 
 ---
 
