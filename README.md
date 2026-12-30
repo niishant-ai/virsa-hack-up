@@ -22,23 +22,29 @@
 
 ## Hack Uttar Pradesh 2026 — Submission Package
 
-### Demo Video
+### Demo Video (Auto-Playing Live Preview)
 
-[![Watch VIRSA Hack UP 2026 Demo Video](submission/demo_video_thumb.png)](submission/VIRSA_HackUP2026_Demo.mp4)
+![VIRSA Hack UP 2026 Demo Video](submission/demo_reel.gif)
 
-[Watch / Download Demo Video (MP4)](submission/VIRSA_HackUP2026_Demo.mp4)
+### Project Proposal — Full 3-Page Reader (Scrollable Inline)
 
-### Project Proposal (3-Page PDF)
+<details open>
+<summary><strong>Proposal Document — All 3 Pages (Click to collapse/expand)</strong></summary>
 
-[![VIRSA Hack UP 2026 Proposal Preview](submission/proposal_preview.png)](submission/VIRSA_HackUP2026_Proposal.pdf)
+![VIRSA Proposal Pages 1-3](submission/proposal_all_pages.jpg)
 
-[Open Full Proposal PDF on GitHub](submission/VIRSA_HackUP2026_Proposal.pdf)
+</details>
 
-### Pitch Deck (13 Slides)
+### Pitch Deck — Full 13-Slide Reader (Scrollable Inline)
 
-[![VIRSA Hack UP 2026 Pitch Deck Preview](submission/deck_preview.png)](submission/VIRSA_HackUP2026_Deck.pdf)
+<details open>
+<summary><strong>Pitch Deck — All 13 Slides (Click to collapse/expand)</strong></summary>
 
-[View All 13 Slides (PDF on GitHub)](submission/VIRSA_HackUP2026_Deck.pdf) · [Download Editable Pitch Deck (PPTX)](submission/VIRSA_HackUP2026_Deck.pptx)
+![VIRSA Pitch Deck Slides 1-4](submission/deck_slides_1_4.jpg)
+![VIRSA Pitch Deck Slides 5-8](submission/deck_slides_5_8.jpg)
+![VIRSA Pitch Deck Slides 9-13](submission/deck_slides_9_13.jpg)
+
+</details>
 
 ---
 
