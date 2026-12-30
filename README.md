@@ -20,6 +20,22 @@
 
 ---
 
+## Hack Uttar Pradesh 2026 — Submission Package
+
+### Demo Video
+
+Watch or download the official demo video: [Watch / Download Demo Video (MP4)](submission/VIRSA_HackUP2026_Demo_GitHub.mp4)
+
+### Proposal & Pitch Deck
+
+| Document | Link |
+| :--- | :--- |
+| **Project Proposal (PDF — View on GitHub)** | [View Proposal PDF](submission/VIRSA_HackUP2026_Proposal.pdf) |
+| **Pitch Deck (PDF — View All 13 Slides on GitHub)** | [View 13-Slide Deck PDF](submission/VIRSA_HackUP2026_Deck.pdf) |
+| **Pitch Deck (Editable PowerPoint `.pptx`)** | [Download PPTX](submission/VIRSA_HackUP2026_Deck.pptx) |
+
+---
+
 ## Why VIRSA (विरासत)
 
 Uttar Pradesh's **One District One Product (ODOP)** clusters produce globally sought-after handmade crafts—yet artisans face two structural bottlenecks: **machine-made counterfeits** eroding buyer trust, and **bulk export inquiries** that exceed any single family workshop's weekly loom capacity.
