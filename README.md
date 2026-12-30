@@ -20,31 +20,28 @@
 
 ---
 
-## Hack Uttar Pradesh 2026 — Submission Package
+## Hack Uttar Pradesh 2026 — Arena 02: ODOP + Cultural Heritage
 
-### Demo Video (Auto-Playing Live Preview)
+### Live Demo Video
 
-![VIRSA Hack UP 2026 Demo Video](submission/demo_video_thumb.png)
+https://github.com/user-attachments/assets/3f49dcd7-fd1d-4a1c-9e56-8fc2d339f39f
 
-### Project Proposal — Full 3-Page Reader (Scrollable Inline)
+### Submission Documents (Interactive GitHub PDF Viewer & Direct Download)
 
-<details open>
-<summary><strong>Proposal Document — All 3 Pages (Click to collapse/expand)</strong></summary>
+| Deliverable | Format | View on GitHub (Scrollable PDF Viewer) | Direct Download | Repo Path |
+| :--- | :--- | :--- | :--- | :--- |
+| **Project Proposal** | PDF · 3 Pages | [Open Proposal PDF](submission/VIRSA_HackUP2026_Proposal.pdf) | [Download PDF](submission/VIRSA_HackUP2026_Proposal.pdf?raw=true) | `submission/VIRSA_HackUP2026_Proposal.pdf` |
+| **Pitch Deck** | PDF · 13 Slides | [Open 13-Slide Deck PDF](submission/VIRSA_HackUP2026_Deck.pdf) | [Download PDF](submission/VIRSA_HackUP2026_Deck.pdf?raw=true) | `submission/VIRSA_HackUP2026_Deck.pdf` |
 
-![VIRSA Proposal Pages 1-3](submission/proposal_all_pages.jpg)
+### 60-Second Judge Walkthrough (Zero Login Required)
 
-</details>
-
-### Pitch Deck — Full 13-Slide Reader (Scrollable Inline)
-
-<details open>
-<summary><strong>Pitch Deck — All 13 Slides (Click to collapse/expand)</strong></summary>
-
-![VIRSA Pitch Deck Slides 1-4](submission/deck_slides_1_4.jpg)
-![VIRSA Pitch Deck Slides 5-8](submission/deck_slides_5_8.jpg)
-![VIRSA Pitch Deck Slides 9-13](submission/deck_slides_9_13.jpg)
-
-</details>
+| Step | Route | What It Proves |
+| :--- | :--- | :--- |
+| **1. Bilingual Storefront** | `/` & `/marketplace` | Live **EN ↔ हिन्दी** toggle across 8 UP ODOP districts & 24 verified crafts |
+| **2. Cryptographic Provenance** | `/passport/LKO-CHK-2026-0042` | Append-only **SHA-256 hash chain + HMAC** signature, zero login, zero artisan PII |
+| **3. Counterfeit Revocation** | `/passport/LKO-CHK-2026-0099` | Instant red public revocation banner when co-op QC flags a counterfeit swap |
+| **4. Gemini + TypeScript Split** | `/wholesale` | Bilingual brief parsed by **Gemini** → deterministic **4-workshop 60-piece split** (`22 + 18 + 12 + 8`) + 5-day QC buffer (zero LLM math) |
+| **5. One-Click Role Switcher** | `/demo` | Switch live between **Buyer**, **Master Artisan (हिन्दी)**, **Cooperative Manager**, and **Verification Reviewer** |
 
 ---
 
