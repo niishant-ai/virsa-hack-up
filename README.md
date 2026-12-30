@@ -24,7 +24,7 @@
 
 ### Demo Video (Auto-Playing Live Preview)
 
-![VIRSA Hack UP 2026 Demo Video](submission/demo_reel.gif)
+![VIRSA Hack UP 2026 Demo Video](submission/demo_video_thumb.png)
 
 ### Project Proposal — Full 3-Page Reader (Scrollable Inline)
 
