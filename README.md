@@ -8,7 +8,6 @@
 
 <p align="center">
   <a href="https://virsa-hack-up.vercel.app"><img src="https://img.shields.io/badge/Live%20App-Vercel%20Production-14594a?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Production App" /></a>
-  <a href="https://niishant-ai.github.io/virsa-hack-up/"><img src="https://img.shields.io/badge/Showcase-GitHub%20Pages-2b251f?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Pages Showcase" /></a>
   <a href="#tech-stack"><img src="https://img.shields.io/badge/Next.js%2014-App%20Router-0d3d33?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 14" /></a>
   <a href="#tech-stack"><img src="https://img.shields.io/badge/Database-Neon%20PostgreSQL-8a6532?style=for-the-badge&logo=postgresql&logoColor=white" alt="Neon PostgreSQL" /></a>
   <a href="#verification"><img src="https://img.shields.io/badge/AI-Gemini%20Powered-eaa92f?style=for-the-badge&logo=googlegemini&logoColor=2b251f" alt="Gemini Powered" /></a>
@@ -24,11 +23,11 @@
 
 ### 1. Project Intro Video
 
-https://github.com/user-attachments/assets/3f49dcd7-fd1d-4a1c-9e56-8fc2d339f39f
+<video src="https://github.com/user-attachments/assets/3f49dcd7-fd1d-4a1c-9e56-8fc2d339f39f" controls width="100%"></video>
 
 ### 2. Full Live Product Demo
 
-https://github.com/user-attachments/assets/1e938d07-a485-447d-99d9-f78243fcf5ca
+<video src="https://github.com/user-attachments/assets/1e938d07-a485-447d-99d9-f78243fcf5ca" controls width="100%"></video>
 
 ### Submission Documents (Interactive Viewers & Downloads)
 
@@ -187,7 +186,7 @@ Every diagram in [`docs/diagrams/`](docs/diagrams/) reflects the implemented cod
 | **Backend & Database** | Next.js Route Handlers & Server Actions, Drizzle ORM, **Neon Serverless PostgreSQL** (production) + embedded **PGlite** (zero-config local demo mode) |
 | **AI Layer** | Server-side **Gemini** via `@google/genai` with Zod schema validation, automatic failover, and deterministic fallbacks |
 | **Security & Provenance** | 5-role server-enforced RBAC (`BUYER`, `ARTISAN`, `COOPERATIVE`, `REVIEWER`, `ADMIN`), SHA-256 hash chains, HMAC-SHA256 provenance signatures, public PII stripping |
-| **Hosting & CI** | **Vercel** (auto-deployed from `main`), **Neon** (managed PostgreSQL + serverless functions), **GitHub Pages** (static editorial showcase on `gh-pages`) |
+| **Hosting & CI** | **Vercel** (auto-deployed from `main`), **Neon** (managed PostgreSQL + serverless functions) |
 
 ---
 
