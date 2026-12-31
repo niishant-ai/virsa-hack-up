@@ -7,30 +7,24 @@
 </p>
 
 <p align="center">
-  <a href="https://virsa-hack-up.vercel.app"><img src="https://img.shields.io/badge/Live_App-virsa--hack--up.vercel.app-14594a?style=flat-square&logo=vercel&logoColor=white" alt="Live Production App" /></a>
-  <a href="https://drive.google.com/file/d/1p8LyOXf-ZCLK0VZIK09if826JHyFy0x_/view?usp=drivesdk"><img src="https://img.shields.io/badge/Watch_Demo-Google_Drive-0f5132?style=flat-square&logo=googledrive&logoColor=white" alt="Main Demo Video" /></a>
-  <a href="#tech-stack"><img src="https://img.shields.io/badge/Next.js_14-App_Router-0d3d33?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 14" /></a>
-  <a href="#tech-stack"><img src="https://img.shields.io/badge/Database-Neon_PostgreSQL-8a6532?style=flat-square&logo=postgresql&logoColor=white" alt="Neon PostgreSQL" /></a>
-  <a href="#verification"><img src="https://img.shields.io/badge/AI-Gemini_Powered-eaa92f?style=flat-square&logo=googlegemini&logoColor=2b251f" alt="Gemini Powered" /></a>
+  <a href="https://virsa-hack-up.vercel.app"><strong>Live App</strong></a> &nbsp;·&nbsp;
+  <a href="https://drive.google.com/file/d/1p8LyOXf-ZCLK0VZIK09if826JHyFy0x_/view?usp=drivesdk"><strong>Demo Video</strong></a> &nbsp;·&nbsp;
+  <a href="submission/VIRSA_HackUP2026_Proposal.pdf"><strong>Proposal PDF</strong></a> &nbsp;·&nbsp;
+  <a href="submission/VIRSA_HackUP2026_Deck.pdf"><strong>Pitch Deck</strong></a>
 </p>
 
 <p align="center">
-  <strong>Hack Uttar Pradesh 2026</strong> · Arena 02: ODOP &amp; Cultural Heritage Tech · <strong>Team QUAD</strong> (CAS, AKTU Lucknow)
+  <sub><strong>Hack Uttar Pradesh 2026</strong> · Arena 02: ODOP &amp; Cultural Heritage · <strong>Team QUAD</strong> (CAS, AKTU Lucknow)</sub><br />
+  <sub>8 UP ODOP Districts · 24 Verified Crafts · SHA-256 + HMAC Provenance · 60-pc → 4-Workshop Split · 33 Neon PG Tables · 20/20 Tests</sub>
 </p>
-
-| Scope | Provenance | Wholesale Engine | Engineering |
-| :--- | :--- | :--- | :--- |
-| **8 UP ODOP Districts** · 24 verified crafts | **SHA-256 + HMAC** hash chain · zero artisan PII | **60-pc → 4-workshop** deterministic split (`22+18+12+8`) | **33 Neon PG tables** · 52 routes · 20/20 tests |
 
 ---
 
-## Submission Documents (Interactive Viewers & Downloads)
+## Submission Documents
 
-| Deliverable | Interactive Viewer | Download |
-| :--- | :--- | :--- |
-| **Project Proposal** *(3 Pages · PDF)* | [GitHub PDF Viewer](submission/VIRSA_HackUP2026_Proposal.pdf) · [Google Viewer](https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Proposal.pdf) | [Download PDF](submission/VIRSA_HackUP2026_Proposal.pdf?raw=true) |
-| **Pitch Deck — PDF** *(13 Slides)* | [GitHub PDF Viewer](submission/VIRSA_HackUP2026_Deck.pdf) · [Google Viewer](https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Deck.pdf) | [Download PDF](submission/VIRSA_HackUP2026_Deck.pdf?raw=true) |
-| **Pitch Deck — PPTX** *(13 Slides)* | [Office Online Slide Viewer](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Deck.pptx) | [Download PPTX](submission/VIRSA_HackUP2026_Deck.pptx?raw=true) |
+- **Project Proposal** *(3 Pages · PDF)* — [GitHub Viewer](submission/VIRSA_HackUP2026_Proposal.pdf) · [Google Viewer](https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Proposal.pdf) · [Download](submission/VIRSA_HackUP2026_Proposal.pdf?raw=true)
+- **Pitch Deck — PDF** *(13 Slides)* — [GitHub Viewer](submission/VIRSA_HackUP2026_Deck.pdf) · [Google Viewer](https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Deck.pdf) · [Download](submission/VIRSA_HackUP2026_Deck.pdf?raw=true)
+- **Pitch Deck — PPTX** *(13 Slides)* — [Office Online Viewer](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Deck.pptx) · [Download](submission/VIRSA_HackUP2026_Deck.pptx?raw=true)
 
 ---
 
@@ -45,12 +39,10 @@
 </p>
 
 <p align="center">
-  <a href="https://drive.google.com/file/d/1p8LyOXf-ZCLK0VZIK09if826JHyFy0x_/view?usp=drivesdk">
-    <img src="https://img.shields.io/badge/%E2%96%B6%20Watch%20Main%20Demo%20Video-Full%20HD%20on%20Google%20Drive-14594a?style=for-the-badge&logo=googledrive&logoColor=white" alt="Watch Main Demo Video" />
-  </a>
+  <a href="https://drive.google.com/file/d/1p8LyOXf-ZCLK0VZIK09if826JHyFy0x_/view?usp=drivesdk"><strong>▶ Watch Main Demo Video (Full HD on Google Drive)</strong></a>
 </p>
 
-### 2. Project Intro Video (1:50 Inline Player)
+### 2. Project Intro Video (1:50)
 
 https://github.com/user-attachments/assets/3f49dcd7-fd1d-4a1c-9e56-8fc2d339f39f
 
@@ -65,13 +57,11 @@ https://github.com/user-attachments/assets/1e938d07-a485-447d-99d9-f78243fcf5ca
 
 ## 60-Second Judge Walkthrough (Zero Login Required)
 
-| Step | Live Route | What It Proves |
-| :--- | :--- | :--- |
-| **1. Bilingual Storefront** | [`/`](https://virsa-hack-up.vercel.app/) · [`/marketplace`](https://virsa-hack-up.vercel.app/marketplace) | Instant **EN ↔ हिन्दी** toggle across 8 UP ODOP districts & 24 verified crafts |
-| **2. Cryptographic Provenance** | [`/passport/LKO-CHK-2026-0042`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0042) | Append-only **SHA-256 hash chain + HMAC** signature, zero login, zero artisan PII |
-| **3. Counterfeit Revocation** | [`/passport/LKO-CHK-2026-0099`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0099) | Instant red public revocation banner when co-op QC flags a counterfeit swap |
-| **4. Gemini + TypeScript Split** | [`/wholesale`](https://virsa-hack-up.vercel.app/wholesale) | Bilingual brief parsed by **Gemini** → deterministic **4-workshop 60-piece split** (`22 + 18 + 12 + 8`) + 5-day QC buffer (zero LLM math) |
-| **5. One-Click Role Switcher** | [`/demo`](https://virsa-hack-up.vercel.app/demo) | Switch live between **Buyer**, **Master Artisan (हिन्दी)**, **Cooperative Manager**, and **Verification Reviewer** |
+1. **[Bilingual Storefront (`/`)](https://virsa-hack-up.vercel.app/) & [ODOP Catalog (`/marketplace`)](https://virsa-hack-up.vercel.app/marketplace)** — Instant **EN ↔ हिन्दी** toggle across 8 UP districts and 24 verified crafts.
+2. **[Cryptographic Passport (`/passport/LKO-CHK-2026-0042`)](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0042)** — Append-only **SHA-256 hash chain + HMAC** signature, zero login, zero artisan PII.
+3. **[Counterfeit Revocation (`/passport/LKO-CHK-2026-0099`)](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0099)** — Instant public red revocation banner when co-op QC flags a swap.
+4. **[Gemini + TypeScript Wholesale (`/wholesale`)](https://virsa-hack-up.vercel.app/wholesale)** — Bilingual brief parsed by **Gemini** → deterministic 4-workshop 60-piece split (`22 + 18 + 12 + 8`) + 5-day QC buffer.
+5. **[One-Click Role Switcher (`/demo`)](https://virsa-hack-up.vercel.app/demo)** — Switch live between Buyer, Master Artisan (हिन्दी), Cooperative Manager, and Verification Reviewer.
 
 ---
 
@@ -81,10 +71,10 @@ Uttar Pradesh's **One District One Product (ODOP)** clusters produce globally so
 
 **VIRSA** solves both in one unified, bilingual platform:
 
-- **Cryptographic Craft Passport & QR Verification** — Every verified piece carries a unique Craft Passport (e.g., `LKO-CHK-2026-0042`), downloadable PNG/SVG QR tags, an append-only **SHA-256 hash-chained & HMAC-signed** provenance timeline, explicit trust states (`INDEPENDENTLY_VERIFIED`, `COOPERATIVE_REVIEWED`, `UNDER_REVIEW`, `SELF_DECLARED`, `REVOKED`), and strict public PII isolation.
+- **Cryptographic Craft Passport & QR Verification** — Unique Craft Passports (`LKO-CHK-2026-0042`), downloadable PNG/SVG QR tags, append-only **SHA-256 hash chains + HMAC-SHA256** signatures, explicit trust states (`INDEPENDENTLY_VERIFIED`, `COOPERATIVE_REVIEWED`, `UNDER_REVIEW`, `SELF_DECLARED`, `REVOKED`), and strict public PII isolation.
 - **Deterministic Capacity-Aware Wholesale Engine** — Splits large B2B/export orders across multiple verified workshops in TypeScript (**zero LLM arithmetic**) by live uncommitted weekly capacity, a 5-day QC buffer, delivery window, and unit budget ceiling.
 - **Live Gemini AI Copilots** — Server-side **Gemini** integration with strict Zod schema validation, automatic failover, and deterministic fallbacks powering bilingual **Wholesale Brief Parsing**, **Artisan Listing Assistance**, and **EN / हिन्दी Translation**.
-- **Bilingual English / हिन्दी Experience** — Instant `EN | हि` toggle in the header, Devanagari-optimized typography (`Noto Sans Devanagari`), and a mobile-first Hindi workspace built for artisans.
+- **Bilingual English / हिन्दी Experience** — Instant `EN | हि` toggle, Devanagari-optimized typography (`Noto Sans Devanagari`), and a mobile-first Hindi workspace built for artisans.
 - **12-Stage Role-Governed Fulfilment & Export Invoice** — Tracks distributed multi-workshop orders (`TNA-2026-1001`: 60 Lucknow Chikankari kurtas across 4 workshops) from acceptance to Export Commercial Invoice preview.
 
 ---
@@ -196,28 +186,26 @@ Uttar Pradesh's **One District One Product (ODOP)** clusters produce globally so
 
 ## Covered Uttar Pradesh ODOP Districts
 
-| District | Signature ODOP Craft | Platform Coverage |
-| :--- | :--- | :--- |
-| **Lucknow** | Chikankari & Zari-Zardozi | Flagship cluster — 4 verified workshops, distributed 60-piece order `TNA-2026-1001` |
-| **Varanasi** | Banarasi Silk Saree | Handloom brocade catalog & workshop provenance |
-| **Moradabad** | Metal Craft (Brassware) | Hand-engraved brassware & export-ready wholesale |
-| **Bhadohi** | Hand-Knotted Carpets | Loom-knotted wool & silk carpets with GI reference notes |
-| **Firozabad** | Glassware | Mouth-blown fluted decanters & studio glassware |
-| **Kannauj** | Attar Perfume | Traditional *deg-bhapka* hydro-distilled attars |
-| **Saharanpur** | Wood Craft | Hand-carved sheesham & heritage woodwork |
-| **Gorakhpur** | Terracotta | Kiln-fired ritual & architectural terracotta pieces |
+| District | Signature ODOP Craft |
+| :--- | :--- |
+| **Lucknow** | Chikankari & Zari-Zardozi *(Flagship 4-workshop cluster)* |
+| **Varanasi** | Banarasi Silk Saree |
+| **Moradabad** | Metal Craft (Brassware) |
+| **Bhadohi** | Hand-Knotted Carpets |
+| **Firozabad** | Glassware |
+| **Kannauj** | Attar Perfume (*deg-bhapka* hydro-distillation) |
+| **Saharanpur** | Wood Craft |
+| **Gorakhpur** | Terracotta |
 
 ---
 
 ## Tech Stack
 
-| Layer | Technology |
-| :--- | :--- |
-| **Frontend & Motion** | Next.js 14 App Router, TypeScript (strict), Tailwind CSS, GSAP + ScrollTrigger, Lenis smooth scroll, Lucide icons, `Bricolage Grotesque`, `Instrument Sans`, `Noto Sans Devanagari` |
-| **Backend & Database** | Next.js Route Handlers & Server Actions, Drizzle ORM, **Neon Serverless PostgreSQL** (production) + embedded **PGlite** (zero-config local demo mode) |
-| **AI Layer** | Server-side **Gemini** via `@google/genai` with Zod schema validation, automatic failover, and deterministic fallbacks |
-| **Security & Provenance** | 5-role server-enforced RBAC (`BUYER`, `ARTISAN`, `COOPERATIVE`, `REVIEWER`, `ADMIN`), SHA-256 hash chains, HMAC-SHA256 provenance signatures, public PII stripping |
-| **Hosting & CI** | **Vercel** (auto-deployed from `main`) and **Neon** (managed PostgreSQL) |
+- **Frontend & Motion:** Next.js 14 App Router, TypeScript (strict), Tailwind CSS, GSAP + ScrollTrigger, Lenis, Lucide icons, `Bricolage Grotesque`, `Instrument Sans`, `Noto Sans Devanagari`
+- **Backend & Database:** Next.js Route Handlers & Server Actions, Drizzle ORM, **Neon Serverless PostgreSQL** (production) + embedded **PGlite** (local zero-config demo)
+- **AI Layer:** Server-side **Gemini** via `@google/genai` with Zod schema validation, automatic failover, and deterministic fallbacks
+- **Security & Provenance:** 5-role RBAC (`BUYER`, `ARTISAN`, `COOPERATIVE`, `REVIEWER`, `ADMIN`), SHA-256 hash chains, HMAC-SHA256 signatures, public PII stripping
+- **Hosting:** **Vercel** (auto-deployed from `main`) and **Neon** (managed PostgreSQL)
 
 ---
 
@@ -233,12 +221,10 @@ npm run dev
 
 Visit **[`/demo`](https://virsa-hack-up.vercel.app/demo)** for one-click role switching, or sign in at `/login` using password `TaanaDemo2026!`:
 
-| Role | Email | Portal |
-| :--- | :--- | :--- |
-| **Buyer** | `buyer@mayfair-atelier.example` | `/buyer` · `/wholesale` |
-| **Artisan** | `shabana@nazaakat.example` | `/artisan` |
-| **Cooperative** | `rafiq@lucknow-coop.example` | `/cooperative` |
-| **Reviewer** | `meera.verma@taana-review.example` | `/reviewer` |
+- **Buyer:** `buyer@mayfair-atelier.example` (`/buyer` · `/wholesale`)
+- **Artisan:** `shabana@nazaakat.example` (`/artisan`)
+- **Cooperative:** `rafiq@lucknow-coop.example` (`/cooperative`)
+- **Reviewer:** `meera.verma@taana-review.example` (`/reviewer`)
 
 **Sample Craft Passports:** [`LKO-CHK-2026-0042`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0042) (`INDEPENDENTLY_VERIFIED`) · [`LKO-CHK-2026-0050`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0050) (`UNDER_REVIEW`) · [`LKO-CHK-2026-0046`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0046) (`SELF_DECLARED`) · [`LKO-CHK-2026-0099`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0099) (`REVOKED`)
 
