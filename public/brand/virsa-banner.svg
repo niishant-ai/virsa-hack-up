@@ -1,34 +1,154 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" fill="none" role="img" aria-label="VIRSA विरासत — Made by hand. Known by name.">
-  <rect width="1200" height="320" rx="12" fill="#173F35"/>
-  <rect x="20" y="20" width="1160" height="280" rx="8" stroke="#A17A48" stroke-opacity="0.45" stroke-width="1"/>
-  <!-- Subtle woven warp-weft grid on right -->
-  <g opacity="0.16" stroke="#F8F6EF" stroke-width="1">
-    <line x1="880" y1="44" x2="880" y2="276"/>
-    <line x1="920" y1="44" x2="920" y2="276"/>
-    <line x1="960" y1="44" x2="960" y2="276"/>
-    <line x1="1000" y1="44" x2="1000" y2="276"/>
-    <line x1="1040" y1="44" x2="1040" y2="276"/>
-    <line x1="1080" y1="44" x2="1080" y2="276"/>
-    <line x1="840" y1="84" x2="1120" y2="84"/>
-    <line x1="840" y1="124" x2="1120" y2="124"/>
-    <line x1="840" y1="164" x2="1120" y2="164"/>
-    <line x1="840" y1="204" x2="1120" y2="204"/>
-    <line x1="840" y1="244" x2="1120" y2="244"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="VIRSA विरासत — Made by hand. Known by name.">
+  <defs>
+    <clipPath id="stage"><rect width="960" height="360" rx="14"/></clipPath>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E261F"/>
+      <stop offset="55%" stop-color="#08110F"/>
+      <stop offset="100%" stop-color="#060908"/>
+    </linearGradient>
+    <linearGradient id="payoffBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17493E"/>
+      <stop offset="55%" stop-color="#0D231E"/>
+      <stop offset="100%" stop-color="#070B0A"/>
+    </linearGradient>
+    <linearGradient id="typeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="50%" stop-color="#EAA92F"/>
+      <stop offset="100%" stop-color="#F6E3B4"/>
+    </linearGradient>
+    <linearGradient id="goldTile" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D99526"/>
+      <stop offset="55%" stop-color="#EAA92F"/>
+      <stop offset="100%" stop-color="#B87318"/>
+    </linearGradient>
+    <linearGradient id="emTile" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F4D3F"/>
+      <stop offset="100%" stop-color="#082821"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="52%" cy="50%" r="65%">
+      <stop offset="35%" stop-color="#060908" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#060908" stop-opacity="0.82"/>
+    </radialGradient>
+    <style>
+      .s { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .r { font-family: Georgia, 'Times New Roman', serif; }
+      .k1 { opacity: 0; transform-origin: 480px 175px; animation: k1 6.4s cubic-bezier(0.22,1,0.36,1) infinite; }
+      .k2 { opacity: 0; transform-origin: 480px 175px; animation: k2 6.4s cubic-bezier(0.22,1,0.36,1) infinite; }
+      .k3 { opacity: 0; transform-origin: 480px 175px; animation: k3 6.4s cubic-bezier(0.22,1,0.36,1) infinite; }
+      .ww { opacity: 0; animation: wf 6.4s ease-in-out infinite; }
+      .wm { animation: wp 6.4s cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+      .pf { opacity: 0; animation: pa 6.4s cubic-bezier(0.22,1,0.36,1) infinite; }
+      @keyframes k1 { 0%{opacity:1;transform:scale(.96)} 9%{opacity:1;transform:scale(1.06)} 10%,100%{opacity:0;transform:scale(1.08)} }
+      @keyframes k2 { 0%,9.5%{opacity:0;transform:scale(.92)} 10.5%{opacity:1;transform:scale(.96)} 19%{opacity:1;transform:scale(1.06)} 20%,100%{opacity:0;transform:scale(1.08)} }
+      @keyframes k3 { 0%,19.5%{opacity:0;transform:scale(.92)} 20.5%{opacity:1;transform:scale(.96)} 29%{opacity:1;transform:scale(1.05)} 31%,100%{opacity:0;transform:scale(1.08)} }
+      @keyframes wf { 0%,28%{opacity:0} 31%,68%{opacity:1} 72%,100%{opacity:0} }
+      @keyframes wp { 0%,28%{transform:translate(50px,36px) rotate(-11deg) skewX(14deg) scale(1.04)} 72%,100%{transform:translate(-210px,-95px) rotate(-11deg) skewX(14deg) scale(1.12)} }
+      @keyframes pa { 0%,69%{opacity:0;transform:translateY(14px)} 74%,96%{opacity:1;transform:translateY(0)} 100%{opacity:0;transform:translateY(0)} }
+    </style>
+  </defs>
+  <g clip-path="url(#stage)">
+    <rect width="960" height="360" fill="url(#bg)"/>
+    <g class="k1">
+      <text x="480" y="255" text-anchor="middle" class="s" font-size="255" font-weight="900" letter-spacing="-12" fill="url(#typeGrad)">08</text>
+      <rect x="330" y="302" width="300" height="28" rx="14" fill="#080B0A" fill-opacity="0.82" stroke="#EAA92F" stroke-opacity="0.45"/>
+      <text x="480" y="320" text-anchor="middle" class="s" font-size="11.5" font-weight="700" letter-spacing="3.5" fill="#F8F6EF">UTTAR PRADESH ODOP DISTRICTS</text>
+    </g>
+    <g class="k2">
+      <text x="480" y="255" text-anchor="middle" class="s" font-size="255" font-weight="900" letter-spacing="-12" fill="url(#typeGrad)">24</text>
+      <rect x="320" y="302" width="320" height="28" rx="14" fill="#080B0A" fill-opacity="0.82" stroke="#EAA92F" stroke-opacity="0.45"/>
+      <text x="480" y="320" text-anchor="middle" class="s" font-size="11.5" font-weight="700" letter-spacing="3.5" fill="#F8F6EF">VERIFIED HERITAGE CRAFTS · SHA-256</text>
+    </g>
+    <g class="k3">
+      <text x="480" y="232" text-anchor="middle" class="s" font-size="195" font-weight="900" letter-spacing="-6" fill="url(#typeGrad)">VIRSA</text>
+      <rect x="295" y="302" width="370" height="28" rx="14" fill="#080B0A" fill-opacity="0.82" stroke="#EAA92F" stroke-opacity="0.45"/>
+      <text x="480" y="320" text-anchor="middle" class="s" font-size="11.5" font-weight="700" letter-spacing="3.2" fill="#F8F6EF">CRYPTOGRAPHIC PROVENANCE · EN / हिन्दी</text>
+    </g>
+    <g class="ww">
+      <rect width="960" height="360" fill="#060908"/>
+      <g class="wm">
+        <g transform="translate(40,12)">
+          <rect width="260" height="152" rx="10" fill="#F8F6EF"/>
+          <text x="18" y="30" class="s" font-size="10" font-weight="800" letter-spacing="2" fill="#14594A">VIRSA · STOREFRONT</text>
+          <text x="18" y="76" class="r" font-size="28" font-weight="700" fill="#0E231E">Made by hand.</text>
+          <text x="18" y="108" class="r" font-size="28" font-weight="700" fill="#14594A">Known by name.</text>
+          <rect x="18" y="122" width="88" height="18" rx="9" fill="#14594A"/>
+          <text x="62" y="134" text-anchor="middle" class="s" font-size="9" font-weight="700" fill="#F8F6EF">8 UP DISTRICTS</text>
+        </g>
+        <g transform="translate(316,12)">
+          <rect width="260" height="152" rx="10" fill="url(#emTile)" stroke="#10B981" stroke-opacity="0.5"/>
+          <text x="18" y="30" class="s" font-size="10" font-weight="800" letter-spacing="2" fill="#A7F3D0">PROVENANCE</text>
+          <text x="18" y="78" class="s" font-size="34" font-weight="900" fill="#F8F6EF">SHA-256</text>
+          <text x="18" y="112" class="s" font-size="30" font-weight="900" fill="#10B981">+ HMAC</text>
+          <text x="18" y="138" class="s" font-size="11" font-weight="600" fill="#D1FAE5">Zero-login QR · Zero PII</text>
+        </g>
+        <g transform="translate(592,12)">
+          <rect width="260" height="152" rx="10" fill="#111916" stroke="#F8F6EF" stroke-opacity="0.16"/>
+          <text x="18" y="30" class="s" font-size="10" font-weight="800" letter-spacing="2" fill="#EAA92F">CRAFT PASSPORT</text>
+          <text x="18" y="68" class="s" font-size="18" font-weight="800" fill="#F8F6EF">LKO-CHK-2026-0042</text>
+          <rect x="18" y="82" width="142" height="22" rx="11" fill="#10B981" fill-opacity="0.2" stroke="#10B981"/>
+          <text x="89" y="96" text-anchor="middle" class="s" font-size="10" font-weight="800" fill="#10B981">INDEPENDENTLY VERIFIED</text>
+          <text x="18" y="134" class="s" font-size="10.5" fill="#9CA3AF">Lucknow Chikankari · 4 Hash Links</text>
+        </g>
+        <g transform="translate(40,180)">
+          <rect width="260" height="152" rx="10" fill="#111916" stroke="#EF4444" stroke-opacity="0.45"/>
+          <text x="18" y="30" class="s" font-size="10" font-weight="800" letter-spacing="2" fill="#FCA5A5">COUNTERFEIT GUARD</text>
+          <text x="18" y="68" class="s" font-size="18" font-weight="800" fill="#F8F6EF">LKO-CHK-2026-0099</text>
+          <rect x="18" y="82" width="118" height="22" rx="11" fill="#EF4444" fill-opacity="0.22" stroke="#EF4444"/>
+          <text x="77" y="96" text-anchor="middle" class="s" font-size="10" font-weight="800" fill="#FCA5A5">REVOKED · PUBLIC</text>
+          <text x="18" y="134" class="s" font-size="10.5" fill="#9CA3AF">Instant Co-op QC Audit Trail</text>
+        </g>
+        <g transform="translate(316,180)">
+          <rect width="260" height="152" rx="10" fill="url(#goldTile)"/>
+          <text x="18" y="30" class="s" font-size="10" font-weight="800" letter-spacing="2" fill="#2A1D08">CAPACITY ENGINE</text>
+          <text x="18" y="78" class="s" font-size="34" font-weight="900" fill="#0B1210">60 PCS →</text>
+          <text x="18" y="112" class="s" font-size="32" font-weight="900" fill="#0B1210">4 LOOMS</text>
+          <text x="18" y="138" class="s" font-size="11" font-weight="700" fill="#1F1607">22+18+12+8 · 5-day QC</text>
+        </g>
+        <g transform="translate(592,180)">
+          <rect width="260" height="152" rx="10" fill="#F8F6EF"/>
+          <text x="18" y="30" class="s" font-size="10" font-weight="800" letter-spacing="2" fill="#14594A">BILINGUAL AI</text>
+          <text x="18" y="84" class="s" font-size="34" font-weight="900" fill="#0E231E">EN ↔ हिन्दी</text>
+          <text x="18" y="134" class="s" font-size="11" font-weight="600" fill="#334E46">Gemini Brief Parser + Copilot</text>
+        </g>
+      </g>
+      <rect width="960" height="360" fill="url(#vig)"/>
+      <rect x="24" y="306" width="388" height="28" rx="14" fill="#080B0A" fill-opacity="0.82" stroke="#EAA92F" stroke-opacity="0.4"/>
+      <circle cx="42" cy="320" r="4.5" fill="#10B981"/>
+      <text x="56" y="324" class="s" font-size="11" font-weight="700" letter-spacing="1.6" fill="#F8F6EF">LIVE FULL-STACK · NEXT.JS · NEON PG · GEMINI</text>
+    </g>
+    <g class="pf">
+      <rect width="960" height="360" fill="url(#payoffBg)"/>
+      <g opacity="0.14" stroke="#F8F6EF" stroke-width="1">
+        <line x1="720" y1="36" x2="720" y2="324"/><line x1="760" y1="36" x2="760" y2="324"/>
+        <line x1="800" y1="36" x2="800" y2="324"/><line x1="840" y1="36" x2="840" y2="324"/>
+        <line x1="880" y1="36" x2="880" y2="324"/>
+        <line x1="680" y1="84" x2="920" y2="84"/><line x1="680" y1="132" x2="920" y2="132"/>
+        <line x1="680" y1="180" x2="920" y2="180"/><line x1="680" y1="228" x2="920" y2="228"/>
+        <line x1="680" y1="276" x2="920" y2="276"/>
+      </g>
+      <g transform="translate(242,102)">
+        <rect x="7" y="4" width="4" height="44" rx="1" fill="#F8F6EF"/>
+        <rect x="23" y="4" width="4" height="44" rx="1" fill="#F8F6EF"/>
+        <rect x="39" y="4" width="4" height="44" rx="1" fill="#F8F6EF"/>
+        <rect x="2" y="13" width="46" height="4" rx="1" fill="#EAA92F"/>
+        <rect x="2" y="35" width="46" height="4" rx="1" fill="#EAA92F"/>
+        <rect x="7" y="13" width="4" height="4" fill="#F8F6EF"/>
+        <rect x="39" y="13" width="4" height="4" fill="#F8F6EF"/>
+        <rect x="23" y="35" width="4" height="4" fill="#F8F6EF"/>
+        <rect x="23" y="24" width="4" height="4" rx="0.5" fill="#10B981"/>
+      </g>
+      <text x="314" y="150" class="r" font-size="68" font-weight="700" letter-spacing="10" fill="#F8F6EF">VIRSA</text>
+      <text x="614" y="146" class="s" font-size="30" font-weight="700" fill="#EAA92F">विरासत</text>
+      <text x="480" y="198" text-anchor="middle" class="r" font-size="24" fill="#EAE4D3">Made by hand. Known by name.</text>
+      <rect x="134" y="232" width="194" height="30" rx="15" fill="#10B981"/>
+      <text x="231" y="251" text-anchor="middle" class="s" font-size="11" font-weight="800" letter-spacing="1.4" fill="#061A15">UP ODOP · HACK UP 2026</text>
+      <rect x="340" y="232" width="160" height="30" rx="15" fill="#080B0A" fill-opacity="0.5" stroke="#EAA92F" stroke-opacity="0.5"/>
+      <text x="420" y="251" text-anchor="middle" class="s" font-size="11" font-weight="700" letter-spacing="1.3" fill="#F6E3B4">CRAFT PASSPORT QR</text>
+      <rect x="512" y="232" width="212" height="30" rx="15" fill="#080B0A" fill-opacity="0.5" stroke="#EAA92F" stroke-opacity="0.5"/>
+      <text x="618" y="251" text-anchor="middle" class="s" font-size="11" font-weight="700" letter-spacing="1.3" fill="#F6E3B4">CAPACITY-AWARE WHOLESALE</text>
+      <rect x="736" y="232" width="90" height="30" rx="15" fill="#080B0A" fill-opacity="0.5" stroke="#EAA92F" stroke-opacity="0.5"/>
+      <text x="781" y="251" text-anchor="middle" class="s" font-size="11" font-weight="700" letter-spacing="1.3" fill="#F6E3B4">EN / हिन्दी</text>
+    </g>
+    <rect x="10" y="10" width="940" height="340" rx="10" fill="none" stroke="#EAA92F" stroke-opacity="0.28"/>
   </g>
-  <!-- Warp-weft emblem -->
-  <g transform="translate(80, 96)">
-    <rect x="7" y="4" width="4" height="44" rx="1" fill="#F8F6EF"/>
-    <rect x="23" y="4" width="4" height="44" rx="1" fill="#F8F6EF"/>
-    <rect x="39" y="4" width="4" height="44" rx="1" fill="#F8F6EF"/>
-    <rect x="2" y="13" width="46" height="4" rx="1" fill="#A17A48"/>
-    <rect x="2" y="35" width="46" height="4" rx="1" fill="#A17A48"/>
-    <rect x="7" y="13" width="4" height="4" fill="#F8F6EF"/>
-    <rect x="39" y="13" width="4" height="4" fill="#F8F6EF"/>
-    <rect x="23" y="35" width="4" height="4" fill="#F8F6EF"/>
-    <rect x="23" y="24" width="4" height="4" rx="0.5" fill="#EAA92F"/>
-  </g>
-  <text x="156" y="140" fill="#F8F6EF" font-family="Georgia, serif" font-size="64" letter-spacing="10">VIRSA</text>
-  <text x="454" y="136" fill="#EAA92F" font-family="'Noto Sans Devanagari', system-ui, sans-serif" font-size="30" opacity="0.92">विरासत</text>
-  <text x="158" y="182" fill="#EEE9DE" font-family="Georgia, serif" font-size="24">Made by hand. Known by name.</text>
-  <text x="158" y="220" fill="#C9A26B" font-family="system-ui, sans-serif" font-size="14" letter-spacing="1.5">CRAFT PROVENANCE · ARTISAN WORKSPACE · CAPACITY-AWARE WHOLESALE — UTTAR PRADESH ODOP</text>
 </svg>
