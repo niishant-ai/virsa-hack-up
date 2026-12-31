@@ -25,7 +25,7 @@ The [chapter player](https://virsa-hack-up.vercel.app/submission/index.html) sta
 
 The recording uses isolated sample schedules. Four workshops take **22 + 18 + 12 + 8 = 60 pieces**, with five days reserved for finishing and quality checks. Live availability varies with dates and bookings. A local API client demonstrates packing after quality review and passport revocation. The public demo grants limited reviewer access.
 
-[PowerPoint viewer](https://virsa-hack-up.vercel.app/submission/index.html#powerpoint) · [Download PPTX](submission/VIRSA_HackUP2026_Deck.pptx) · [Deck PDF · 13 pages](submission/VIRSA_HackUP2026_Deck.pdf) · [Original proposal · 3 pages](submission/VIRSA_HackUP2026_Proposal.pdf) · [Download MP4](https://raw.githubusercontent.com/niishant-ai/virsa-hack-up/main/submission/VIRSA-Demo.mp4) · [English captions](submission/VIRSA-Demo.srt)
+[PowerPoint viewer](https://virsa-hack-up.vercel.app/submission/index.html#powerpoint) · [Download PPTX](submission/VIRSA_HackUP2026_Deck.pptx) · [Deck PDF · 13 pages](submission/VIRSA_HackUP2026_Deck.pdf) · [Original proposal · 3 pages](submission/VIRSA_HackUP2026_Proposal.pdf) · [Download MP4](https://raw.githubusercontent.com/niishant-ai/virsa-hack-up/main/submission/VIRSA-Demo.mp4) · [English captions](submission/VIRSA-Demo.srt) · [Alternate links](submission/README.md#alternate-links)
 
 ## How it works
 
