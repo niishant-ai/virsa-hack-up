@@ -20,7 +20,7 @@ import {
   evidenceFiles,
 } from "@/db";
 import { getLocaleFromCookie } from "@/server/auth";
-import { verifyProvenanceChain } from "@/lib/provenance";
+import { publicPassportStatus, verifyProvenanceChain } from "@/lib/provenance";
 import { formatReadableDate } from "@/lib/utils";
 import { TrustBadge } from "@/components/ui/TrustBadge";
 import { SuspiciousReportForm } from "@/components/passport/SuspiciousReportForm";
@@ -77,7 +77,7 @@ export default async function CraftPassportPage({
               href="/passport/LKO-CHK-2026-0042"
               className="px-4 py-2 rounded-sm border border-hairline bg-ivory text-forest text-sm font-medium"
             >
-              View Valid Sample (LKO-CHK-2026-0042)
+              View Sample (LKO-CHK-2026-0042)
             </Link>
           </div>
         </div>
@@ -180,7 +180,7 @@ export default async function CraftPassportPage({
                     {row.craft.name} · {row.district.name}, Uttar Pradesh
                   </p>
                 </div>
-                <TrustBadge status={row.passport.trustStatus} locale={locale} />
+                <TrustBadge status={publicPassportStatus(row.passport.trustStatus, integrity.intact)} locale={locale} />
               </div>
 
               {/* Prominent Cryptographic Integrity Seal Bar */}

@@ -182,7 +182,7 @@ export default function VerifyPage() {
             <p className="font-mono font-semibold text-forest flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" /> LKO-CHK-2026-0042
             </p>
-            <p className="text-subdued">Independently verified Lucknow Chikankari kurta</p>
+            <p className="text-subdued">Lucknow Chikankari kurta · Check review and integrity</p>
           </Link>
           <Link
             href="/passport/LKO-CHK-2026-0099"

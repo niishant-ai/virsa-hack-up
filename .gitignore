@@ -12,3 +12,9 @@ coverage
 public/uploads/*
 !public/uploads/.gitkeep
 .neon
+
+# Generated from the original submission files
+/public/submission/*.pdf
+/public/submission/*.mp4
+*.env
+/public/submission/*.pptx

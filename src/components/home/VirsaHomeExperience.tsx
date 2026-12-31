@@ -124,9 +124,11 @@ const COLLAGE_COL_3 = [
 
 function formatStateLabel(state?: string): { label: string; summary: string } {
   switch (state) {
+    case "INTEGRITY_WARNING":
+      return { label: "Verification failed", summary: "The signed history could not be verified. Do not rely on this passport." };
     case "INDEPENDENTLY_VERIFIED":
     case "VERIFIED":
-      return { label: "Verified", summary: "Independently checked and logged on Neon PostgreSQL." };
+      return { label: "Verified", summary: "An independent reviewer checked this piece and its signed record is intact." };
     case "COOPERATIVE_REVIEWED":
       return { label: "Cooperative Reviewed", summary: "Audited and endorsed by the district craft cooperative." };
     case "REVOKED":
@@ -157,13 +159,10 @@ export function VirsaHomeExperience({
   const [passportInput, setPassportInput] = useState("LKO-CHK-2026-0042");
   const [verifying, setVerifying] = useState(false);
   const [passportResult, setPassportResult] = useState<PassportVerifyResult>({
-    found: true,
+    found: false,
     publicId: "LKO-CHK-2026-0042",
-    label: "Verified",
-    summary: "Independently checked and logged on Neon PostgreSQL.",
-    workshopName: "Nazaakat Chikankari Collective",
-    districtName: "Lucknow",
-    eventCount: 4,
+    label: "Checking...",
+    summary: "Waiting for the passport history.",
     source: "live",
   });
 
@@ -827,7 +826,7 @@ export function VirsaHomeExperience({
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs uppercase tracking-[0.16em] text-[#d9e8df]">
-                  Live Craft Passport · Neon Ledger
+                  Live Craft Passport
                 </p>
                 <div
                   ref={statusDispRef}

@@ -19,6 +19,7 @@ import {
   computeProvenanceEventHash,
   signProvenanceHash,
   verifyProvenanceChain,
+  publicPassportStatus,
 } from "@/lib/provenance";
 import { requireRole, requireWorkshopAccess, AuthError } from "@/server/auth";
 
@@ -81,12 +82,13 @@ export async function GET(
     .where(eq(evidenceFiles.passportId, row.passport.id));
 
   const integrity = verifyProvenanceChain(row.passport.publicId, events);
+  const status = publicPassportStatus(row.passport.trustStatus, integrity.intact);
 
   await db.insert(qrScanEvents).values({
     id: `scan_${crypto.randomUUID().slice(0, 10)}`,
     publicIdQueried: publicId,
     passportId: row.passport.id,
-    outcome: row.passport.trustStatus === "REVOKED" ? "REVOKED" : "VALID",
+    outcome: status === "REVOKED" ? "REVOKED" : integrity.intact ? "VALID" : "INTEGRITY_WARNING",
   });
 
   // STRICT PRIVACY: Explicitly project ONLY consented public fields (never phone/street address/KYC)
@@ -94,7 +96,7 @@ export async function GET(
     found: true,
     passport: {
       publicId: row.passport.publicId,
-      trustStatus: row.passport.trustStatus,
+      trustStatus: status,
       currentLifecycleStatus: row.passport.currentLifecycleStatus,
       materialSummary: row.passport.materialSummary,
       productionDate: row.passport.productionDate,

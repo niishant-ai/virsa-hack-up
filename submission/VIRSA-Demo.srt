@@ -1,0 +1,143 @@
+1
+00:00:00,600 --> 00:00:04,000
+Can a London boutique source 60 hand-embroidered kurtas
+
+2
+00:00:04,000 --> 00:00:06,500
+from Lucknow in 30 days?
+
+3
+00:00:07,000 --> 00:00:11,300
+Let’s try it in VIRSA with sample orders.
+
+4
+00:00:11,700 --> 00:00:15,100
+One click switches the storefront to Hindi.
+
+5
+00:00:15,500 --> 00:00:19,800
+Buyers can browse 24 products across eight districts.
+
+6
+00:00:20,400 --> 00:00:25,500
+The Gulnaar kurta comes from the Nazaakat workshop in Lucknow.
+
+7
+00:00:26,000 --> 00:00:31,600
+The maker starts with wooden blocks, then embroiders the pattern by hand.
+
+8
+00:00:32,000 --> 00:00:34,900
+One piece costs ₹3,450.
+
+9
+00:00:34,900 --> 00:00:39,300
+For 12 or more, the price drops to ₹2,150 each.
+
+10
+00:00:40,000 --> 00:00:45,100
+The QR tag opens the Craft Passport without a login.
+
+11
+00:00:45,600 --> 00:00:48,500
+The maker agreed to share her name.
+
+12
+00:00:48,500 --> 00:00:51,800
+Her phone number and street address stay private.
+
+13
+00:00:52,300 --> 00:00:55,000
+Each step links to the previous one.
+
+14
+00:00:55,000 --> 00:00:59,300
+The server checks SHA-256 hashes and HMAC signatures.
+
+15
+00:01:00,000 --> 00:01:03,000
+A buyer reported a duplicate tag.
+
+16
+00:01:03,000 --> 00:01:06,800
+The red warning shows the passport was revoked.
+
+17
+00:01:07,300 --> 00:01:13,000
+The buyer can describe the order in Hindi and English.
+
+18
+00:01:13,600 --> 00:01:19,600
+Gemini extracts 60 pieces, 30 days and a ₹2,500 limit per piece.
+
+19
+00:01:20,200 --> 00:01:23,000
+The planner subtracts existing bookings
+
+20
+00:01:23,000 --> 00:01:26,900
+and sets aside five days for finishing and quality checks.
+
+21
+00:01:27,400 --> 00:01:30,100
+Four workshops can cover the order.
+
+22
+00:01:30,100 --> 00:01:34,300
+22 + 18 + 12 + 8 = 60 kurtas
+
+23
+00:01:34,800 --> 00:01:39,600
+For 120 pieces in 14 days, the planner flags a shortfall.
+
+24
+00:01:40,200 --> 00:01:44,500
+Judges can switch roles. Here’s the buyer dashboard.
+
+25
+00:01:44,500 --> 00:01:46,400
+Now let’s step inside the workshop.
+
+26
+00:01:47,000 --> 00:01:52,100
+The artisan can manage the week in Hindi on a phone.
+
+27
+00:01:52,600 --> 00:01:59,400
+She raises weekly capacity from 8 to 10 pieces, then saves the change.
+
+28
+00:02:00,200 --> 00:02:03,500
+She accepts a separate offer for six pieces.
+
+29
+00:02:03,500 --> 00:02:07,400
+VIRSA reserves those slots in the workshop calendar.
+
+30
+00:02:08,000 --> 00:02:13,000
+She can download a printable QR label for a finished piece.
+
+31
+00:02:13,600 --> 00:02:19,600
+The cooperative manager sees production and quality checks across workshops.
+
+32
+00:02:20,200 --> 00:02:25,400
+The local API records quality sign-off for a sample batch.
+
+33
+00:02:26,000 --> 00:02:30,500
+The reviewer can examine evidence and revoke a suspect passport.
+
+34
+00:02:30,500 --> 00:02:32,100
+Watch what happens on the public page.
+
+35
+00:02:32,700 --> 00:02:35,100
+The public warning now includes the reason.
+
+36
+00:02:35,100 --> 00:02:39,300
+Try both order sizes in VIRSA, built by Team QUAD.

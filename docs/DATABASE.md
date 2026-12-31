@@ -1,9 +1,9 @@
 # Database Schema & Migrations
 
-![Database ER Diagram](diagrams/02-database-er-diagram.png)
+![Database ER Diagram](diagrams/02-entity-relationship-diagram.png)
 
 ## Overview
-TAANA uses a normalized **33-table PostgreSQL schema** defined in `src/db/schema.ts` with version-controlled SQL migrations (`drizzle/0000_init_taana_schema.sql`), executed via `npm run db:migrate` and populated idempotently via `npm run db:seed`.
+VIRSA uses a normalized **33-table PostgreSQL schema** defined in `src/db/schema.ts` with version-controlled SQL migrations (`drizzle/0000_init_taana_schema.sql`), executed via `npm run db:migrate` and populated idempotently via `npm run db:seed`.
 
 ## Domain Table Groups
 1. **Identity & Access (`5` tables):** `users`, `accounts`, `sessions`, `profiles`, `workshop_members` — separates public profile fields from strictly private columns (`private_phone`, `private_address`).

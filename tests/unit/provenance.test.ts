@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   GENESIS_HASH,
+  publicPassportStatus,
   computeProvenanceEventHash,
   signProvenanceHash,
   verifyProvenanceChain,
@@ -97,5 +98,17 @@ describe("Craft Passport provenance hash-chain & HMAC integrity", () => {
     const res = verifyProvenanceChain(PUBLIC_ID, chain);
     expect(res.intact).toBe(false);
     expect(res.brokenAtSequence).toBe(2);
+  });
+});
+
+describe("public passport status", () => {
+  it("withholds approval when integrity fails", () => {
+    expect(publicPassportStatus("INDEPENDENTLY_VERIFIED", false)).toBe("INTEGRITY_WARNING");
+  });
+  it("keeps a revocation visible even when integrity fails", () => {
+    expect(publicPassportStatus("REVOKED", false)).toBe("REVOKED");
+  });
+  it("retains the review decision on an intact chain", () => {
+    expect(publicPassportStatus("UNDER_REVIEW", true)).toBe("UNDER_REVIEW");
   });
 });

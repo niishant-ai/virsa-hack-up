@@ -1,14 +1,14 @@
 import { test, expect } from "@playwright/test";
 
-test.describe("TAANA Live Production Server E2E Verification (15 Scenarios)", () => {
+test.describe("VIRSA HTTP E2E Verification (15 Scenarios)", () => {
   test("01. Homepage renders editorial hero, CTAs, and demo mode transparency badge", async ({ request }) => {
     const res = await request.get("/");
     expect(res.status()).toBe(200);
     const html = await res.text();
     expect(html).toContain("Made by hand.");
     expect(html).toContain("Known by name.");
-    expect(html).toContain("Explore the Collection");
-    expect(html).toContain("Verify a Product");
+    expect(html).toContain("Explore crafts");
+    expect(html).toContain("Verify a product");
   });
 
   test("02. Marketplace renders seeded Uttar Pradesh crafts across ODOP districts", async ({ request }) => {

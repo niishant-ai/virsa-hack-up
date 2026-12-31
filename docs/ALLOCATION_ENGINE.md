@@ -1,6 +1,6 @@
 # Capacity-Aware Wholesale Allocation Engine
 
-![Wholesale Allocation Flow](diagrams/05-wholesale-allocation-flow.png)
+![Wholesale Allocation Flow](diagrams/07-capacity-allocation-algorithm.png)
 
 ## Design Principle: Deterministic Math, Never LLM Arithmetic
 All wholesale capacity matching, workshop splits, pricing totals, and delivery date calculations run in pure, unit-tested TypeScript (`src/lib/allocation-engine.ts`). Gemini AI is used strictly to interpret unstructured buyer prose into typed parameters and explain the computed plan in plain language.
@@ -13,4 +13,4 @@ All wholesale capacity matching, workshop splits, pricing totals, and delivery d
 5. **Multi-Workshop Split & Shortfall Detection:** Allocates units greedily across ranked workshops without ever exceeding any week's `freeUnits`. If `allocatedQuantity < requestedQuantity`, sets `feasible: false`, reports exact `capacityShortfall`, and scans forward weeks to compute `earliestFeasibleDate`.
 6. **Transactional Reservation:** When an artisan accepts an allocation via `POST /api/allocations/[id]/respond`, `src/server/capacity-service.ts` increments `committed_units` and inserts `capacity_reservations` atomically, preventing double-booking. Order cancellation releases those exact slots.
 
-![Capacity Reservation Sequence](diagrams/11-capacity-reservation-sequence.png)
+![Distributed Order Fulfilment](diagrams/08-distributed-order-fulfilment.png)

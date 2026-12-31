@@ -5,6 +5,12 @@ const STATUS_STYLES: Record<
   string,
   { label: string; labelHi: string; className: string; icon: React.ComponentType<{ className?: string }> }
 > = {
+  INTEGRITY_WARNING: {
+    label: "Verification failed",
+    labelHi: "सत्यापन विफल",
+    className: "bg-red-50 text-red-900 border-red-300",
+    icon: AlertTriangle,
+  },
   INDEPENDENTLY_VERIFIED: {
     label: "Independently verified",
     labelHi: "स्वतंत्र रूप से सत्यापित",

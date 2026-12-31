@@ -90,6 +90,9 @@ export default function DemoPage() {
         <p className="text-sm text-charcoal/80 leading-relaxed">
           Switch instantly between Buyer, Artisan, Cooperative Manager, and Verification Reviewer without registering. All demo accounts are restricted exclusively to the clearly labelled sample dataset and never expose real administrative privileges.
         </p>
+        <Link href="/submission/index.html" className="inline-block text-forest underline underline-offset-4">
+          Watch the 2:40 demo or open the proposal and pitch deck
+        </Link>
       </div>
 
       {error && (

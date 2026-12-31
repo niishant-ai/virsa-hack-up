@@ -2,10 +2,10 @@ import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 
-const SCREENSHOT_DIR = path.resolve(process.cwd(), "docs/screenshots");
+const SCREENSHOT_DIR = path.resolve(process.cwd(), "test-results/screenshots");
 fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
 
-test.describe("TAANA End-to-End Verification Suite (15 Scenarios)", () => {
+test.describe("VIRSA End-to-End Verification Suite (15 Scenarios)", () => {
   test("01. Editorial Homepage renders cleanly with zero console errors and captures desktop screenshot", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (err) => errors.push(err.message));
@@ -13,14 +13,17 @@ test.describe("TAANA End-to-End Verification Suite (15 Scenarios)", () => {
     await page.goto("/", { waitUntil: "networkidle" });
     await expect(page.getByText("Made by hand.")).toBeVisible();
     await expect(page.getByText("Known by name.")).toBeVisible();
-    await expect(page.getByRole("link", { name: /Explore the Collection/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Explore crafts", exact: true })).toBeVisible();
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "01-homepage-desktop.png"), fullPage: false });
     expect(errors).toEqual([]);
   });
 
   test("02. Marketplace renders seeded crafts and filters by Lucknow district", async ({ page }) => {
     await page.goto("/marketplace", { waitUntil: "networkidle" });
-    await expect(page.getByText(/Chikankari/i).first()).toBeVisible();
+    await page.locator('select:visible:has(option[value="lucknow"])').selectOption("lucknow");
+    await expect(page).toHaveURL(/district=lucknow/);
+    await expect(page.locator('a[href^="/products/"]:visible').first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Crafted across eight districts/i })).toBeVisible();
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "02-marketplace.png"), fullPage: false });
   });
 
@@ -98,7 +101,7 @@ test.describe("TAANA End-to-End Verification Suite (15 Scenarios)", () => {
     // Switch locale to Hindi
     await page.request.post("/api/locale", { data: { locale: "hi" } });
     await page.goto("/artisan", { waitUntil: "networkidle" });
-    await expect(page.getByText("कारीगर कार्यक्षेत्र")).toBeVisible();
+    await expect(page.getByText("कारीगर कार्यक्षेत्र", { exact: true })).toBeVisible();
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "05-artisan-mobile-hi.png"), fullPage: false });
     // Restore English locale
     await page.request.post("/api/locale", { data: { locale: "en" } });

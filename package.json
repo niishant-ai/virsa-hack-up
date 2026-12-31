@@ -4,6 +4,8 @@
   "private": true,
   "description": "VIRSA (विरासत) — Craft provenance, artisan workspace, and capacity-aware wholesale platform for Uttar Pradesh ODOP crafts.",
   "scripts": {
+    "predev": "node scripts/prepare-submission.mjs",
+    "prebuild": "node scripts/prepare-submission.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
