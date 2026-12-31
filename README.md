@@ -22,16 +22,21 @@
 
 ## Hack Uttar Pradesh 2026 — Arena 02: ODOP + Cultural Heritage
 
-### Live Demo Video
+### 1. Project Intro Video
 
 https://github.com/user-attachments/assets/3f49dcd7-fd1d-4a1c-9e56-8fc2d339f39f
 
-### Submission Documents (Interactive GitHub PDF Viewer & Direct Download)
+### 2. Full Live Product Demo
 
-| Deliverable | Format | View on GitHub (Scrollable PDF Viewer) | Direct Download | Repo Path |
+https://github.com/user-attachments/assets/1e938d07-a485-447d-99d9-f78243fcf5ca
+
+### Submission Documents (Interactive Browser Viewers & Direct Downloads)
+
+| Deliverable | Format | Interactive Viewer | Direct Download | Repo Path |
 | :--- | :--- | :--- | :--- | :--- |
-| **Project Proposal** | PDF · 3 Pages | [Open Proposal PDF](submission/VIRSA_HackUP2026_Proposal.pdf) | [Download PDF](submission/VIRSA_HackUP2026_Proposal.pdf?raw=true) | `submission/VIRSA_HackUP2026_Proposal.pdf` |
-| **Pitch Deck** | PDF · 13 Slides | [Open 13-Slide Deck PDF](submission/VIRSA_HackUP2026_Deck.pdf) | [Download PDF](submission/VIRSA_HackUP2026_Deck.pdf?raw=true) | `submission/VIRSA_HackUP2026_Deck.pdf` |
+| **Project Proposal** | PDF · 3 Pages | [GitHub PDF Viewer](submission/VIRSA_HackUP2026_Proposal.pdf) · [Google PDF Viewer](https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Proposal.pdf) | [Download PDF](submission/VIRSA_HackUP2026_Proposal.pdf?raw=true) | `submission/VIRSA_HackUP2026_Proposal.pdf` |
+| **Pitch Deck (PDF)** | PDF · 13 Slides | [GitHub PDF Viewer](submission/VIRSA_HackUP2026_Deck.pdf) · [Google PDF Viewer](https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Deck.pdf) | [Download PDF](submission/VIRSA_HackUP2026_Deck.pdf?raw=true) | `submission/VIRSA_HackUP2026_Deck.pdf` |
+| **Pitch Deck (PowerPoint)** | PPTX · 13 Slides | [Office Online Slide Viewer](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Deck.pptx) | [Download PPTX](submission/VIRSA_HackUP2026_Deck.pptx?raw=true) | `submission/VIRSA_HackUP2026_Deck.pptx` |
 
 ### 60-Second Judge Walkthrough (Zero Login Required)
 
