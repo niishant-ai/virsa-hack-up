@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/brand/virsa-banner-uhd.png" alt="VIRSA विरासत — Made by hand. Known by name." width="100%" />
+  <img src="public/brand/virsa-banner.svg" alt="VIRSA विरासत — Made by hand. Known by name." width="100%" />
 </p>
 
 <p align="center">
@@ -30,23 +30,23 @@ https://github.com/user-attachments/assets/3f49dcd7-fd1d-4a1c-9e56-8fc2d339f39f
 
 https://github.com/user-attachments/assets/1e938d07-a485-447d-99d9-f78243fcf5ca
 
-### Submission Documents (Interactive Browser Viewers & Direct Downloads)
+### Submission Documents (Interactive Viewers & Downloads)
 
-| Deliverable | Format | Interactive Viewer | Direct Download | Repo Path |
-| :--- | :--- | :--- | :--- | :--- |
-| **Project Proposal** | PDF · 3 Pages | [GitHub PDF Viewer](submission/VIRSA_HackUP2026_Proposal.pdf) · [Google PDF Viewer](https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Proposal.pdf) | [Download PDF](submission/VIRSA_HackUP2026_Proposal.pdf?raw=true) | `submission/VIRSA_HackUP2026_Proposal.pdf` |
-| **Pitch Deck (PDF)** | PDF · 13 Slides | [GitHub PDF Viewer](submission/VIRSA_HackUP2026_Deck.pdf) · [Google PDF Viewer](https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Deck.pdf) | [Download PDF](submission/VIRSA_HackUP2026_Deck.pdf?raw=true) | `submission/VIRSA_HackUP2026_Deck.pdf` |
-| **Pitch Deck (PowerPoint)** | PPTX · 13 Slides | [Office Online Slide Viewer](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Deck.pptx) | [Download PPTX](submission/VIRSA_HackUP2026_Deck.pptx?raw=true) | `submission/VIRSA_HackUP2026_Deck.pptx` |
+| Deliverable | Interactive Viewer | Download |
+| :--- | :--- | :--- |
+| **Project Proposal** *(3 Pages · PDF)* | [GitHub PDF Viewer](submission/VIRSA_HackUP2026_Proposal.pdf) · [Google Viewer](https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Proposal.pdf) | [Download PDF](submission/VIRSA_HackUP2026_Proposal.pdf?raw=true) |
+| **Pitch Deck — PDF** *(13 Slides)* | [GitHub PDF Viewer](submission/VIRSA_HackUP2026_Deck.pdf) · [Google Viewer](https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Deck.pdf) | [Download PDF](submission/VIRSA_HackUP2026_Deck.pdf?raw=true) |
+| **Pitch Deck — PPTX** *(13 Slides)* | [Office Online Slide Viewer](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Deck.pptx) | [Download PPTX](submission/VIRSA_HackUP2026_Deck.pptx?raw=true) |
 
 ### 60-Second Judge Walkthrough (Zero Login Required)
 
 | Step | Route | What It Proves |
 | :--- | :--- | :--- |
-| **1. Bilingual Storefront** | `/` & `/marketplace` | Live **EN ↔ हिन्दी** toggle across 8 UP ODOP districts & 24 verified crafts |
-| **2. Cryptographic Provenance** | `/passport/LKO-CHK-2026-0042` | Append-only **SHA-256 hash chain + HMAC** signature, zero login, zero artisan PII |
-| **3. Counterfeit Revocation** | `/passport/LKO-CHK-2026-0099` | Instant red public revocation banner when co-op QC flags a counterfeit swap |
-| **4. Gemini + TypeScript Split** | `/wholesale` | Bilingual brief parsed by **Gemini** → deterministic **4-workshop 60-piece split** (`22 + 18 + 12 + 8`) + 5-day QC buffer (zero LLM math) |
-| **5. One-Click Role Switcher** | `/demo` | Switch live between **Buyer**, **Master Artisan (हिन्दी)**, **Cooperative Manager**, and **Verification Reviewer** |
+| **1. Bilingual Storefront** | [`/`](https://virsa-hack-up.vercel.app/) · [`/marketplace`](https://virsa-hack-up.vercel.app/marketplace) | Live **EN ↔ हिन्दी** toggle across 8 UP ODOP districts & 24 verified crafts |
+| **2. Cryptographic Provenance** | [`/passport/LKO-CHK-2026-0042`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0042) | Append-only **SHA-256 hash chain + HMAC** signature, zero login, zero artisan PII |
+| **3. Counterfeit Revocation** | [`/passport/LKO-CHK-2026-0099`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0099) | Instant red public revocation banner when co-op QC flags a counterfeit swap |
+| **4. Gemini + TypeScript Split** | [`/wholesale`](https://virsa-hack-up.vercel.app/wholesale) | Bilingual brief parsed by **Gemini** → deterministic **4-workshop 60-piece split** (`22 + 18 + 12 + 8`) + 5-day QC buffer (zero LLM math) |
+| **5. One-Click Role Switcher** | [`/demo`](https://virsa-hack-up.vercel.app/demo) | Switch live between **Buyer**, **Master Artisan (हिन्दी)**, **Cooperative Manager**, and **Verification Reviewer** |
 
 ---
 
@@ -218,10 +218,10 @@ Visit **`/demo`** for one-click role switching, or sign in at **`/login`** using
 
 | Passport ID | Status |
 | :--- | :--- |
-| `LKO-CHK-2026-0042` | `INDEPENDENTLY_VERIFIED` |
-| `LKO-CHK-2026-0050` | `UNDER_REVIEW` |
-| `LKO-CHK-2026-0046` | `SELF_DECLARED` |
-| `LKO-CHK-2026-0099` | `REVOKED` (with public revocation audit trail) |
+| [`LKO-CHK-2026-0042`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0042) | `INDEPENDENTLY_VERIFIED` |
+| [`LKO-CHK-2026-0050`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0050) | `UNDER_REVIEW` |
+| [`LKO-CHK-2026-0046`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0046) | `SELF_DECLARED` |
+| [`LKO-CHK-2026-0099`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0099) | `REVOKED` (with public revocation audit trail) |
 
 ---
 
