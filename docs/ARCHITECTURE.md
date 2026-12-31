@@ -16,7 +16,7 @@
    - **Local Demonstration Mode (default when unconfigured):** Runs embedded PostgreSQL (`@electric-sql/pglite` persisted in `.taana-demo-pg`) with identical SQL schema and migrations, wrapped in a lazy Proxy to avoid build-time lock contention.
    - **No Silent Fallback:** Setting `TAANA_RUNTIME_MODE=production` without `DATABASE_URL` throws an explicit startup error rather than silently substituting demo data.
 
-![RBAC & Security Boundaries](diagrams/10-rbac-security-privacy.png)
+![RBAC & Security Boundaries](diagrams/13-data-privacy-and-access-control.png)
 
 ## Enterprise Architecture Diagrams
 

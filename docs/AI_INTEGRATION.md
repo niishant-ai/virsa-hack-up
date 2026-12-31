@@ -1,13 +1,13 @@
 # Google Gemini AI Integration
 
-![Gemini AI Architecture](diagrams/09-gemini-ai-architecture.png)
+![Gemini AI Architecture](diagrams/11-gemini-ai-integration.png)
 
 ## Configuration & Guardrails
 - **SDK:** Official `@google/genai` SDK (`src/server/gemini.ts`), executed strictly on the server.
 - **Environment Variables:** `GEMINI_API_KEY` (server-only) and `GEMINI_MODEL` (defaults to `gemini-2.5-flash`; never hardcodes deprecated models).
 - **Schema Validation:** Every Gemini response is parsed and validated through strict Zod schemas (`ProductListingDraftSchema`, `WholesaleInterpretationSchema`, `TranslationResultSchema`).
 - **Anti-Hallucination Rule:** Gemini never computes wholesale capacity, inventory counts, delivery dates, or pricing totals. Those come exclusively from `src/lib/allocation-engine.ts` and PostgreSQL.
-- **Explicit Fallback:** When `GEMINI_API_KEY` is absent in Local Demonstration Mode, TAANA returns deterministic rule-based outputs tagged with `source: "fallback"` and displays an explicit banner notice.
+- **Explicit Fallback:** When `GEMINI_API_KEY` is absent in Local Demonstration Mode, VIRSA returns deterministic rule-based outputs tagged with `source: "fallback"` and displays an explicit banner notice.
 
 ## Four Connected AI Capabilities
 1. **Hindi-to-Bilingual Product Listing Assistant (`/api/ai/listing-assist`):** Turns a short Hindi artisan description into structured English + Hindi titles, material tags, care instructions, and editorial craft copy inside `/artisan/products/new`.

@@ -466,7 +466,7 @@ export const qrScanEvents = pgTable("qr_scan_events", {
   id: text("id").primaryKey(),
   publicIdQueried: text("public_id_queried").notNull(),
   passportId: text("passport_id").references(() => craftPassports.id),
-  outcome: text("outcome").notNull(), // VALID | UNKNOWN | REVOKED | SUSPICIOUS_REPORTED
+  outcome: text("outcome").notNull(), // VALID | UNKNOWN | REVOKED | INTEGRITY_WARNING | SUSPICIOUS_REPORTED
   suspiciousReportNote: text("suspicious_report_note"),
   reporterLocation: text("reporter_location"),
   scannedAt: timestamp("scanned_at", { withTimezone: true }).defaultNow().notNull(),

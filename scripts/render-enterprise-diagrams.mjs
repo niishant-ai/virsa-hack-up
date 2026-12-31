@@ -1,18 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 
-const REPO = "/working_dir/c_dbafbe89b711e629/taana";
+const REPO = fileURLToPath(new URL("..", import.meta.url));
 const OUT = path.join(REPO, "docs/diagrams");
 
-// Clean out old diagrams so docs/diagrams/ contains the exact 13 enterprise diagrams
-if (fs.existsSync(OUT)) {
-  for (const f of fs.readdirSync(OUT)) {
-    fs.unlinkSync(path.join(OUT, f));
-  }
-} else {
-  fs.mkdirSync(OUT, { recursive: true });
-}
+fs.mkdirSync(OUT, { recursive: true });
 
 // Enterprise Palette (strictly per specification)
 const C = {
@@ -67,7 +61,7 @@ function renderSvg({ w, h, code, title, subtitle, legend = [], lanes = [], nodes
   parts.push(`<rect x="20" y="20" width="${w - 40}" height="${h - 40}" fill="none" stroke="${C.border}" stroke-width="1"/>`);
 
   // Header
-  parts.push(`<text x="48" y="54" class="eyebrow">TAANA TECHNICAL ARCHITECTURE · ${esc(code)}</text>`);
+  parts.push(`<text x="48" y="54" class="eyebrow">VIRSA TECHNICAL ARCHITECTURE · ${esc(code)}</text>`);
   parts.push(`<text x="48" y="88" class="title">${esc(title)}</text>`);
   parts.push(`<text x="48" y="112" class="subtitle">${esc(subtitle)}</text>`);
   parts.push(`<line x1="48" y1="128" x2="${w - 48}" y2="128" stroke="${C.border}" stroke-width="1"/>`);
@@ -186,7 +180,7 @@ function renderSvg({ w, h, code, title, subtitle, legend = [], lanes = [], nodes
   }
 
   // Footer stamp
-  parts.push(`<text x="${w - 48}" y="${h - 38}" text-anchor="end" font-size="10.5" fill="${C.muted}">TAANA · Hack Uttar Pradesh 2026 · Team QUAD</text>`);
+  parts.push(`<text x="${w - 48}" y="${h - 38}" text-anchor="end" font-size="10.5" fill="${C.muted}">VIRSA · Hack Uttar Pradesh 2026 · Team QUAD</text>`);
   parts.push(`</svg>`);
   return parts.join("\n");
 }
@@ -238,7 +232,7 @@ function renderDrawio({ name, w, h, lanes = [], nodes = [], edges = [] }) {
   }
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="app.diagrams.net" modified="2026-12-28T00:00:00.000Z" agent="TAANA" version="24.0.0">
+<mxfile host="app.diagrams.net" modified="2026-12-28T00:00:00.000Z" agent="VIRSA" version="24.0.0">
   <diagram id="taana_${esc(name)}" name="${esc(name)}">
     <mxGraphModel dx="${w}" dy="${h}" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="${w}" pageHeight="${h}" background="${C.canvas}">
       <root>
@@ -252,14 +246,14 @@ function renderDrawio({ name, w, h, lanes = [], nodes = [], edges = [] }) {
 }
 
 // ============================================================
-// ALL 13 ENTERPRISE TAANA DIAGRAMS (100% REPOSITORY-ACCURATE)
+// ENTERPRISE ARCHITECTURE DIAGRAMS
 // ============================================================
 const DIAGRAMS = [
   // 01 — System Architecture
   {
     slug: "01-system-architecture",
     code: "DIAGRAM 01",
-    title: "TAANA System Architecture",
+    title: "VIRSA System Architecture",
     subtitle: "Implemented relationships across roles, Next.js 14 App Router, server modules, dual-mode PostgreSQL, and dashed future integrations.",
     w: 1440,
     h: 860,
@@ -840,7 +834,7 @@ const DIAGRAMS = [
     slug: "12-deployment-architecture",
     code: "DIAGRAM 12",
     title: "CI/CD & Dual-Mode Deployment Architecture",
-    subtitle: "Verified GitHub Actions pipeline (.github/workflows/ci.yml), Vercel region bom1 deployment, GitHub Pages static preview, and Neon/PGlite modes.",
+    subtitle: "GitHub Actions runs repository checks. Vercel hosts the live app and submission materials. Local demos use PGlite.",
     w: 1360,
     h: 640,
     legend: [
@@ -849,15 +843,15 @@ const DIAGRAMS = [
     ],
     lanes: [
       { x: 48, y: 152, w: 340, h: 420, label: "GitHub Repository & CI" },
-      { x: 418, y: 152, w: 410, h: 420, label: "Active Deployment Targets" },
+      { x: 418, y: 152, w: 410, h: 420, label: "App and Submission Hosting" },
       { x: 858, y: 152, w: 454, h: 420, label: "Runtime Data & Future Backing Services" },
     ],
     nodes: [
-      { id: "repo", x: 76, y: 214, w: 284, h: 86, title: "niishant-ai/taana-hack-up", sub: ["main (Next.js App) · gh-pages (Preview)"] },
-      { id: "ci", x: 76, y: 330, w: 284, h: 170, variant: "secondary", title: "GitHub Actions CI (Node 20)", sub: ["1. npm ci", "2. npm run typecheck (0 errors)", "3. npm run lint (0 errors)", "4. npm test (20/20 Vitest)", "5. npm run build (52/52 routes)"] },
+      { id: "repo", x: 76, y: 214, w: 284, h: 86, title: "niishant-ai/virsa-hack-up", sub: ["main · Next.js app"] },
+      { id: "ci", x: 76, y: 330, w: 284, h: 170, variant: "secondary", title: "GitHub Actions CI (Node 20)", sub: ["1. npm ci", "2. npm run typecheck", "3. npm run lint", "4. npm test", "5. npm run build"] },
 
-      { id: "vercel", x: 448, y: 214, w: 350, h: 134, variant: "primary", title: "Vercel (vercel.json · bom1)", sub: ["Full-Stack Next.js 14 Runtime", "Server Actions + 21 API Routes", "Mumbai Edge/Region (bom1)"] },
-      { id: "ghp", x: 448, y: 388, w: 350, h: 112, variant: "secondary", title: "GitHub Pages (gh-pages branch)", sub: ["Static Interactive Showcase", "niishant-ai.github.io/taana-hack-up", "No server / no secrets required"] },
+      { id: "vercel", x: 448, y: 214, w: 350, h: 134, variant: "primary", title: "Vercel (vercel.json · bom1)", sub: ["Full-Stack Next.js 14 Runtime", "App Router pages and API routes", "Mumbai Edge/Region (bom1)"] },
+      { id: "submission", x: 448, y: 388, w: 350, h: 112, variant: "secondary", title: "Submission Materials", sub: ["/submission/index.html", "Walkthrough, proposal and pitch deck"] },
 
       { id: "neon", x: 888, y: 214, w: 394, h: 92, variant: "db", title: "Neon Serverless PostgreSQL", sub: ["Connected Mode via DATABASE_URL", "drizzle-orm/neon-http"] },
       { id: "pglite", x: 888, y: 326, w: 394, h: 78, title: "Local Embedded PGlite", sub: ["Zero-credential Demo Mode (.taana-demo-pg)"] },
@@ -866,17 +860,16 @@ const DIAGRAMS = [
     edges: [
       { pts: [[218, 300], [218, 330]], tone: "primary" },
       { pts: [[360, 415], [404, 415], [404, 281], [448, 281]], tone: "primary", label: "CI Pass" },
-      { pts: [[360, 257], [404, 257], [404, 444], [448, 444]] },
+      { pts: [[623, 348], [623, 388]] },
       { pts: [[798, 260], [888, 260]], tone: "primary" },
-      { pts: [[798, 300], [842, 300], [842, 365], [888, 365]], dashed: true },
       { pts: [[798, 330], [826, 330], [826, 467], [888, 467]], dashed: true, tone: "accent" },
     ],
     mmd: `flowchart LR
-  Repo["GitHub Repo (main / gh-pages)"] --> CI["GitHub Actions CI (typecheck, lint, test, build)"]
+  Repo["niishant-ai/virsa-hack-up (main)"] --> CI["GitHub Actions CI (typecheck, lint, test, build)"]
   CI --> Vercel["Vercel (bom1) — Full-Stack Next.js"]
-  Repo --> GHP["GitHub Pages — Static Interactive Preview"]
+  Vercel --> Submission["Submission Materials (/submission/index.html)"]
   Vercel --> Neon[("Neon Serverless PostgreSQL")]
-  Vercel -.-> PGlite[("Local PGlite Demo Mode")]
+  Repo --> PGlite[("Local PGlite Demo Mode")]
   Vercel -.-> R2["Managed Object Storage (Future)"]`,
   },
 

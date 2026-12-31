@@ -171,3 +171,8 @@ export function verifyProvenanceChain(
     reason: "All append-only provenance event hashes and HMAC signatures verified.",
   };
 }
+
+// A review decision cannot override a failed verification of its record.
+export function publicPassportStatus(status: string, intact: boolean) {
+  return intact || status === "REVOKED" ? status : "INTEGRITY_WARNING";
+}

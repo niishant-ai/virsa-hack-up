@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIRSA | Hack Uttar Pradesh 2026</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1320px;padding:0 4%;background:#fbf6e9;color:#0f4539;font:1rem/1.5 system-ui,sans-serif}
+header,nav,footer,.row,.brand{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:1.15rem 0;font-size:.9rem}
+header{border-bottom:1px solid #ddcfa9}
+.brand{font:bold 1.8rem Georgia;letter-spacing:.1em;gap:.55rem}
+h1,h2{font:normal 1.7rem/1.12 Georgia,serif;margin:0}
+h1{font-size:clamp(2.1rem,4.4vw,3.8rem);letter-spacing:-.04em;margin:1.6rem 0 .5rem;text-wrap:balance}
+p{margin:0;color:#605649}
+a,button{color:inherit;text-underline-offset:.25em}
+a:hover{color:#984025}
+:focus-visible{outline:3px solid #a44832;outline-offset:3px}
+nav{gap:.35rem;margin:1.4rem 0;font-size:.95rem;font-weight:600}
+nav a{padding:.65rem 1.15rem;text-decoration:none;border-radius:2rem;border:1px solid #b8aa85}
+nav a[aria-current]{color:#fffdf6;background:#14594a;border-color:#14594a}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(18rem,27%);gap:1.5rem;align-items:start}
+video,iframe{display:block;background:#103e34;width:100%;border:0;border-radius:.6rem}
+video{aspect-ratio:16/10}
+#introPlayer video{aspect-ratio:16/9;max-height:68vh}
+#slides{margin-top:.8rem}
+#power[hidden]{display:none}
+iframe{height:76vh;margin-top:1rem}
+small{font-size:.85rem;color:#605649}
+aside{padding:.9rem;background:#fffdf6;border:1px solid #ddcfa9;border-radius:.6rem}
+aside .row{margin:0 .45rem .75rem}
+button{display:flex;align-items:center;gap:.85rem;width:100%;min-height:2.85rem;text-align:left;border:none;border-top:1px solid #eee5cd;background:none;font:500 .95rem system-ui;cursor:pointer;padding:.5rem}
+button:hover{background:#f3e9cf}
+button[aria-current]{background:#14594a;color:white;border-radius:.3rem}
+time{font:normal .88rem monospace}
+button[aria-current] time{color:#ffda78}
+footer{border-top:1px solid #ddcfa9;margin-top:1.4rem;justify-content:flex-start;gap:1.5rem}
+[role=status]:not(:empty){padding-top:.7rem}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr;gap:1rem}
+header,footer{gap:.6rem 1rem}
+nav{font-size:.875rem;gap:.25rem}
+nav a{padding:.7rem .65rem}
+aside{padding:.75rem}
+}
+@media(max-width:700px){iframe{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<path d="M20 2 38 20 20 38 2 20Z M10 10H30V30H10Z"/><path fill="#eaa92f" stroke="none" d="M20 12 28 20 20 28 12 20Z"/>
+</svg>VIRSA</div>
+<span>Team QUAD &nbsp; / &nbsp; Hack Uttar Pradesh 2026</span>
+</header>
+<main>
+<h1>Who can make 60 kurtas in 30 days?</h1>
+<p>Follow a Lucknow Chikankari order from a maker’s QR record to a production plan across four workshops.</p>
+<nav aria-label="Submission materials">
+<a href="#demo">Demo</a><a href="#intro">Intro</a><a href="#deck">Pitch deck</a><a href="#proposal">Proposal</a>
+</nav>
+<section id="player" aria-label="Captioned walkthrough">
+<div class="layout">
+<video controls playsinline preload="metadata" poster="poster.webp" aria-label="VIRSA walkthrough with captions" src="VIRSA-Demo.mp4"></video>
+<aside aria-labelledby="chapters">
+<div class="row"><h2 id="chapters">Chapters</h2><small>2:40 · Captioned</small></div>
+<button data-start="0"><time datetime="PT0S">0:00</time>Homepage</button>
+<button data-start="20"><time datetime="PT20S">0:20</time>Product details</button>
+<button data-start="40"><time datetime="PT40S">0:40</time>Product passport</button>
+<button data-start="60"><time datetime="PT60S">1:00</time>Revoked passport</button>
+<button data-start="67"><time datetime="PT67S">1:07</time>Gemini planner</button>
+<button data-start="100"><time datetime="PT100S">1:40</time>User roles</button>
+<button data-start="107"><time datetime="PT107S">1:47</time>Artisan mobile view in Hindi</button>
+<button data-start="133"><time datetime="PT133S">2:13</time>Order review</button>
+</aside>
+</div>
+<p role="status"></p>
+</section>
+<section id="introPlayer" hidden>
+<video controls playsinline preload="none" poster="poster.webp" aria-label="VIRSA introduction" src="VIRSA-Intro.mp4"></video>
+<p>Introduction · 1:50 &nbsp; <a href="#demo">Continue to the product demo →</a></p>
+</section>
+<section id="reader" hidden>
+<div class="row"><h2></h2><a target="_blank" rel="noopener">Open PDF in a new tab ↗</a></div>
+<p id="slides" hidden><a href="#deck">PDF view</a> &nbsp; · &nbsp; <span id="power"><a href="#powerpoint">PowerPoint view</a> &nbsp; · &nbsp;</span> <a download href="VIRSA_HackUP2026_Deck.pptx">Download PowerPoint</a></p>
+<iframe title="PDF viewer"></iframe>
+</section>
+</main>
+<footer aria-label="Direct file links">
+<a href="VIRSA-Demo.mp4">Demo (MP4)</a>
+<a href="VIRSA-Intro.mp4">Intro (MP4)</a>
+<a href="VIRSA_HackUP2026_Deck.pdf">Pitch deck (PDF)</a>
+<a href="VIRSA_HackUP2026_Proposal.pdf">Proposal (PDF)</a>
+</footer>
+<script>
+const video = document.querySelector('video')
+const statusLine = document.querySelector('[role=status]')
+const chapters = [...document.querySelectorAll('button')]
+function highlight() {
+  const current = chapters.filter(button => video.currentTime >= Number(button.dataset.start)).pop()
+  for (const button of chapters) {
+    if (button === current) button.setAttribute('aria-current','time')
+    else button.removeAttribute('aria-current')
+  }
+}
+function playbackError() {
+  statusLine.textContent = 'Playback unavailable. Open the Demo (MP4) link below to use your video player.'
+}
+video.addEventListener('error', playbackError)
+if (video.error) playbackError()
+video.addEventListener('timeupdate', highlight)
+highlight()
+for (const button of chapters) {
+  button.addEventListener('click', async () => {
+    video.currentTime = Number(button.dataset.start)
+    video.scrollIntoView({block:'nearest'})
+    try {
+      await video.play()
+      statusLine.textContent = ''
+    } catch (error) {
+      if (error.name !== 'AbortError') playbackError()
+    }
+  })
+}
+const intro = document.querySelector("#introPlayer video")
+const reader = document.querySelector('#reader')
+const frame = reader.querySelector('iframe')
+const mobile = matchMedia('(max-width:700px)')
+function render() {
+  const view = ['#intro','#deck','#proposal','#powerpoint'].includes(location.hash) ? location.hash : '#demo'
+  const demo = view === '#demo'
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === (view === '#powerpoint' ? '#deck' : view)) link.setAttribute('aria-current','page')
+    else link.removeAttribute('aria-current')
+  }
+  document.querySelector('#player').hidden = !demo
+  const isIntro = view === '#intro'
+  document.querySelector('#introPlayer').hidden = !isIntro
+  reader.hidden = demo || isIntro
+  if (!demo) video.pause()
+  if (!isIntro) intro.pause()
+  if (reader.hidden) return
+  const deck = view !== '#proposal'
+  const online = location.protocol === 'https:' && location.hostname === 'virsa-hack-up.vercel.app'
+  const slides = document.querySelector('#slides')
+  slides.hidden = !deck
+  const power = document.querySelector('#power')
+  power.hidden = !online
+  const ppt = online && view === '#powerpoint'
+  const source = new URL('VIRSA_HackUP2026_Deck.pptx',location.href)
+  const office = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(source.href)
+  const pdf = deck ? 'VIRSA_HackUP2026_Deck.pdf' : 'VIRSA_HackUP2026_Proposal.pdf'
+  const file = ppt ? office : pdf
+  frame.title = deck ? 'Pitch deck' : 'Proposal'
+  reader.querySelector('h2').textContent = frame.title
+  reader.querySelector('a').href = pdf
+  frame.style.display = ppt ? "block" : ""
+  if ((ppt || !mobile.matches) && frame.getAttribute('src') !== file) frame.src = file
+}
+window.addEventListener('hashchange', render)
+mobile.addEventListener('change', render)
+render()
+</script>
+</body>
+</html>
