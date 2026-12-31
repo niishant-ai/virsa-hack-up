@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/brand/virsa-banner.svg" alt="VIRSA विरासत — Made by hand. Known by name." width="100%" />
+  <img src="public/brand/virsa-banner.svg?v=2" alt="VIRSA विरासत — Made by hand. Known by name." width="100%" />
 </p>
 
 <p align="center">
@@ -7,29 +7,23 @@
 </p>
 
 <p align="center">
-  <a href="https://virsa-hack-up.vercel.app"><img src="https://img.shields.io/badge/Live%20App-Vercel%20Production-14594a?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Production App" /></a>
-  <a href="#tech-stack"><img src="https://img.shields.io/badge/Next.js%2014-App%20Router-0d3d33?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 14" /></a>
-  <a href="#tech-stack"><img src="https://img.shields.io/badge/Database-Neon%20PostgreSQL-8a6532?style=for-the-badge&logo=postgresql&logoColor=white" alt="Neon PostgreSQL" /></a>
-  <a href="#verification"><img src="https://img.shields.io/badge/AI-Gemini%20Powered-eaa92f?style=for-the-badge&logo=googlegemini&logoColor=2b251f" alt="Gemini Powered" /></a>
+  <a href="https://virsa-hack-up.vercel.app"><img src="https://img.shields.io/badge/Live_App-virsa--hack--up.vercel.app-14594a?style=flat-square&logo=vercel&logoColor=white" alt="Live Production App" /></a>
+  <a href="#tech-stack"><img src="https://img.shields.io/badge/Next.js_14-App_Router-0d3d33?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 14" /></a>
+  <a href="#tech-stack"><img src="https://img.shields.io/badge/Database-Neon_PostgreSQL-8a6532?style=flat-square&logo=postgresql&logoColor=white" alt="Neon PostgreSQL" /></a>
+  <a href="#verification"><img src="https://img.shields.io/badge/AI-Gemini_Powered-eaa92f?style=flat-square&logo=googlegemini&logoColor=2b251f" alt="Gemini Powered" /></a>
 </p>
 
 <p align="center">
-  <strong>Hack Uttar Pradesh 2026</strong> · Problem Statement 02 — ODOP &amp; Cultural Heritage Tech · <strong>Team QUAD</strong> (CAS, AKTU Lucknow)
+  <strong>Hack Uttar Pradesh 2026</strong> · Arena 02: ODOP &amp; Cultural Heritage Tech · <strong>Team QUAD</strong> (CAS, AKTU Lucknow)
 </p>
+
+| Scope | Provenance | Wholesale Engine | Engineering |
+| :--- | :--- | :--- | :--- |
+| **8 UP ODOP Districts** · 24 verified crafts | **SHA-256 + HMAC** hash chain · zero artisan PII | **60-pc → 4-workshop** deterministic split (`22+18+12+8`) | **33 Neon PG tables** · 52 routes · 20/20 tests |
 
 ---
 
-## Hack Uttar Pradesh 2026 — Arena 02: ODOP + Cultural Heritage
-
-### 1. Project Intro Video
-
-https://github.com/user-attachments/assets/3f49dcd7-fd1d-4a1c-9e56-8fc2d339f39f
-
-### 2. Full Live Product Demo
-
-https://github.com/user-attachments/assets/1e938d07-a485-447d-99d9-f78243fcf5ca
-
-### Submission Documents (Interactive Viewers & Downloads)
+## Submission Documents (Interactive Viewers & Downloads)
 
 | Deliverable | Interactive Viewer | Download |
 | :--- | :--- | :--- |
@@ -37,15 +31,32 @@ https://github.com/user-attachments/assets/1e938d07-a485-447d-99d9-f78243fcf5ca
 | **Pitch Deck — PDF** *(13 Slides)* | [GitHub PDF Viewer](submission/VIRSA_HackUP2026_Deck.pdf) · [Google Viewer](https://docs.google.com/viewer?url=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Deck.pdf) | [Download PDF](submission/VIRSA_HackUP2026_Deck.pdf?raw=true) |
 | **Pitch Deck — PPTX** *(13 Slides)* | [Office Online Slide Viewer](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Fniishant-ai%2Fvirsa-hack-up%2Fmain%2Fsubmission%2FVIRSA_HackUP2026_Deck.pptx) | [Download PPTX](submission/VIRSA_HackUP2026_Deck.pptx?raw=true) |
 
-### 60-Second Judge Walkthrough (Zero Login Required)
+---
 
-| Step | Route | What It Proves |
+## 60-Second Judge Walkthrough (Zero Login Required)
+
+| Step | Live Route | What It Proves |
 | :--- | :--- | :--- |
-| **1. Bilingual Storefront** | [`/`](https://virsa-hack-up.vercel.app/) · [`/marketplace`](https://virsa-hack-up.vercel.app/marketplace) | Live **EN ↔ हिन्दी** toggle across 8 UP ODOP districts & 24 verified crafts |
+| **1. Bilingual Storefront** | [`/`](https://virsa-hack-up.vercel.app/) · [`/marketplace`](https://virsa-hack-up.vercel.app/marketplace) | Instant **EN ↔ हिन्दी** toggle across 8 UP ODOP districts & 24 verified crafts |
 | **2. Cryptographic Provenance** | [`/passport/LKO-CHK-2026-0042`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0042) | Append-only **SHA-256 hash chain + HMAC** signature, zero login, zero artisan PII |
 | **3. Counterfeit Revocation** | [`/passport/LKO-CHK-2026-0099`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0099) | Instant red public revocation banner when co-op QC flags a counterfeit swap |
 | **4. Gemini + TypeScript Split** | [`/wholesale`](https://virsa-hack-up.vercel.app/wholesale) | Bilingual brief parsed by **Gemini** → deterministic **4-workshop 60-piece split** (`22 + 18 + 12 + 8`) + 5-day QC buffer (zero LLM math) |
 | **5. One-Click Role Switcher** | [`/demo`](https://virsa-hack-up.vercel.app/demo) | Switch live between **Buyer**, **Master Artisan (हिन्दी)**, **Cooperative Manager**, and **Verification Reviewer** |
+
+---
+
+## Demo Videos
+
+### 1. Project Intro Video (1:50)
+
+https://github.com/user-attachments/assets/3f49dcd7-fd1d-4a1c-9e56-8fc2d339f39f
+
+<details>
+<summary><strong>2. Watch Full Live Product Demo (2:40 Walkthrough)</strong></summary>
+
+https://github.com/user-attachments/assets/1e938d07-a485-447d-99d9-f78243fcf5ca
+
+</details>
 
 ---
 
@@ -56,107 +67,89 @@ Uttar Pradesh's **One District One Product (ODOP)** clusters produce globally so
 **VIRSA** solves both in one unified, bilingual platform:
 
 - **Cryptographic Craft Passport & QR Verification** — Every verified piece carries a unique Craft Passport (e.g., `LKO-CHK-2026-0042`), downloadable PNG/SVG QR tags, an append-only **SHA-256 hash-chained & HMAC-signed** provenance timeline, explicit trust states (`INDEPENDENTLY_VERIFIED`, `COOPERATIVE_REVIEWED`, `UNDER_REVIEW`, `SELF_DECLARED`, `REVOKED`), and strict public PII isolation.
-- **Editorial ODOP Marketplace** — Curated 24-piece catalog across **8 Uttar Pradesh craft districts**, featuring 2-column responsive product cards, auto-sliding craft galleries, direct `+ Add` cart actions, retail + wholesale pricing, and verified workshop attribution.
 - **Deterministic Capacity-Aware Wholesale Engine** — Splits large B2B/export orders across multiple verified workshops in TypeScript (**zero LLM arithmetic**) by live uncommitted weekly capacity, a 5-day QC buffer, delivery window, and unit budget ceiling.
-- **Live Gemini AI Copilots** — Server-side **Gemini** integration with strict Zod schema validation, automatic failover, and deterministic fallbacks powering:
-  - Natural-language **Wholesale Brief Parsing** (English & Hindi) into structured quantity, craft, deadline, and budget parameters.
-  - **Artisan Listing Assistant** for generating bilingual craft titles, material notes, and care instructions.
-  - **Bilingual EN / हिन्दी Translation** for workshop notes and product copy.
-- **Bilingual English / हिन्दी Experience** — Instant `EN | हि` toggle in the floating pill header, Devanagari-optimized typography (`Noto Sans Devanagari`), and a mobile-first Hindi workspace designed for low-digital-literacy artisans.
+- **Live Gemini AI Copilots** — Server-side **Gemini** integration with strict Zod schema validation, automatic failover, and deterministic fallbacks powering bilingual **Wholesale Brief Parsing**, **Artisan Listing Assistance**, and **EN / हिन्दी Translation**.
+- **Bilingual English / हिन्दी Experience** — Instant `EN | हि` toggle in the header, Devanagari-optimized typography (`Noto Sans Devanagari`), and a mobile-first Hindi workspace built for artisans.
 - **12-Stage Role-Governed Fulfilment & Export Invoice** — Tracks distributed multi-workshop orders (`TNA-2026-1001`: 60 Lucknow Chikankari kurtas across 4 workshops) from acceptance to Export Commercial Invoice preview.
 
 ---
 
-## Mobile Experience (`390px` Responsive Views)
+## Product Experience
 
 <table>
   <tr>
     <td align="center" width="33.33%">
       <img src="docs/screenshots/virsa-mobile-home.png" alt="VIRSA Mobile Home" width="260" /><br />
-      <sub><b>Home</b></sub>
+      <sub><b>Storefront</b></sub>
     </td>
     <td align="center" width="33.33%">
-      <img src="docs/screenshots/virsa-mobile-marketplace.png" alt="VIRSA Mobile Marketplace" width="260" /><br />
-      <sub><b>Catalog</b></sub>
+      <img src="docs/screenshots/virsa-mobile-passport.png" alt="VIRSA Craft Passport" width="260" /><br />
+      <sub><b>Craft Passport QR</b></sub>
     </td>
     <td align="center" width="33.33%">
-      <img src="docs/screenshots/virsa-mobile-product.png" alt="VIRSA Mobile Product" width="260" /><br />
-      <sub><b>Product</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33.33%">
-      <img src="docs/screenshots/virsa-mobile-passport.png" alt="VIRSA Mobile Passport" width="260" /><br />
-      <sub><b>Passport</b></sub>
-    </td>
-    <td align="center" width="33.33%">
-      <img src="docs/screenshots/virsa-mobile-wholesale.png" alt="VIRSA Mobile Wholesale" width="260" /><br />
-      <sub><b>Wholesale AI</b></sub>
-    </td>
-    <td align="center" width="33.33%">
-      <img src="docs/screenshots/virsa-mobile-hindi.png" alt="VIRSA Mobile Hindi" width="260" /><br />
+      <img src="docs/screenshots/virsa-mobile-hindi.png" alt="VIRSA Hindi Workspace" width="260" /><br />
       <sub><b>हिन्दी Mode</b></sub>
     </td>
   </tr>
 </table>
 
----
+<details>
+<summary><strong>View Full Desktop (`1440px`) &amp; Additional Mobile Screenshots</strong></summary>
 
-## Desktop Experience (`1440px` Full-Width)
-
-### 1. Editorial Storefront & GSAP Motion Hero
+#### Desktop — Editorial Storefront
 ![VIRSA Desktop Homepage](docs/screenshots/virsa-desktop-home.png)
 
-### 2. Curated ODOP Marketplace
+#### Desktop — Curated ODOP Marketplace
 ![VIRSA Desktop Marketplace](docs/screenshots/virsa-desktop-marketplace.png)
 
-### 3. Craft Passport & Hash-Chained Provenance
+#### Desktop — Craft Passport & Hash-Chained Provenance
 ![VIRSA Desktop Craft Passport](docs/screenshots/virsa-desktop-passport.png)
 
-### 4. Capacity-Aware Wholesale Planner (Gemini Assisted)
+#### Desktop — Capacity-Aware Wholesale Planner
 ![VIRSA Desktop Wholesale Planner](docs/screenshots/virsa-desktop-wholesale.png)
+
+<table>
+  <tr>
+    <td align="center" width="33.33%">
+      <img src="docs/screenshots/virsa-mobile-marketplace.png" alt="VIRSA Mobile Catalog" width="260" /><br />
+      <sub><b>Catalog</b></sub>
+    </td>
+    <td align="center" width="33.33%">
+      <img src="docs/screenshots/virsa-mobile-product.png" alt="VIRSA Mobile Product" width="260" /><br />
+      <sub><b>Product Detail</b></sub>
+    </td>
+    <td align="center" width="33.33%">
+      <img src="docs/screenshots/virsa-mobile-wholesale.png" alt="VIRSA Mobile Wholesale" width="260" /><br />
+      <sub><b>Wholesale AI</b></sub>
+    </td>
+  </tr>
+</table>
+
+</details>
 
 ---
 
-## System Architecture & Technical Diagrams
+## System Architecture
 
-Every diagram in [`docs/diagrams/`](docs/diagrams/) reflects the implemented codebase and is provided in four formats: **3840px PNG**, **vector SVG**, **Mermaid (`.mmd`)**, and **draw.io XML (`.drawio`)**.
-
-### 01 — Full-Stack System Architecture
 ![01 System Architecture](docs/diagrams/01-system-architecture.png)
-[`mmd`](docs/diagrams/01-system-architecture.mmd) · [`drawio`](docs/diagrams/01-system-architecture.drawio) · [`svg`](docs/diagrams/01-system-architecture.svg)
-
-### 02 — Relational Database Schema (33 Tables)
-![02 Entity Relationship Diagram](docs/diagrams/02-entity-relationship-diagram.png)
-[`mmd`](docs/diagrams/02-entity-relationship-diagram.mmd) · [`drawio`](docs/diagrams/02-entity-relationship-diagram.drawio) · [`svg`](docs/diagrams/02-entity-relationship-diagram.svg)
-
-### 04 — QR Provenance Verification Sequence
-![04 QR Provenance Sequence](docs/diagrams/04-qr-provenance-sequence.png)
-[`mmd`](docs/diagrams/04-qr-provenance-sequence.mmd) · [`drawio`](docs/diagrams/04-qr-provenance-sequence.drawio) · [`svg`](docs/diagrams/04-qr-provenance-sequence.svg)
-
-### 07 — Deterministic Capacity Allocation Algorithm
-![07 Capacity Allocation Algorithm](docs/diagrams/07-capacity-allocation-algorithm.png)
-[`mmd`](docs/diagrams/07-capacity-allocation-algorithm.mmd) · [`drawio`](docs/diagrams/07-capacity-allocation-algorithm.drawio) · [`svg`](docs/diagrams/07-capacity-allocation-algorithm.svg)
-
-### 11 — Server-Side Gemini AI & Deterministic Fallback
-![11 Gemini AI Integration](docs/diagrams/11-gemini-ai-integration.png)
-[`mmd`](docs/diagrams/11-gemini-ai-integration.mmd) · [`drawio`](docs/diagrams/11-gemini-ai-integration.drawio) · [`svg`](docs/diagrams/11-gemini-ai-integration.svg)
-
-### 12 — Production Deployment Architecture (Vercel + Neon)
-![12 Deployment Architecture](docs/diagrams/12-deployment-architecture.png)
-[`mmd`](docs/diagrams/12-deployment-architecture.mmd) · [`drawio`](docs/diagrams/12-deployment-architecture.drawio) · [`svg`](docs/diagrams/12-deployment-architecture.svg)
 
 <details>
-<summary><strong>View All 7 Additional Architecture &amp; Process Diagrams</strong></summary>
+<summary><strong>View All 12 Additional Engineering &amp; Database Diagrams (PNG · SVG · Mermaid · draw.io)</strong></summary>
 
 | Diagram | Formats |
 | :--- | :--- |
+| **01 — Full-Stack System Architecture** | [`png`](docs/diagrams/01-system-architecture.png) · [`svg`](docs/diagrams/01-system-architecture.svg) · [`mmd`](docs/diagrams/01-system-architecture.mmd) · [`drawio`](docs/diagrams/01-system-architecture.drawio) |
+| **02 — Relational Database Schema (33 Tables)** | [`png`](docs/diagrams/02-entity-relationship-diagram.png) · [`svg`](docs/diagrams/02-entity-relationship-diagram.svg) · [`mmd`](docs/diagrams/02-entity-relationship-diagram.mmd) · [`drawio`](docs/diagrams/02-entity-relationship-diagram.drawio) |
 | **03 — Craft Passport Verification & Trust States** | [`png`](docs/diagrams/03-craft-passport-verification.png) · [`svg`](docs/diagrams/03-craft-passport-verification.svg) · [`mmd`](docs/diagrams/03-craft-passport-verification.mmd) · [`drawio`](docs/diagrams/03-craft-passport-verification.drawio) |
+| **04 — QR Provenance Verification Sequence** | [`png`](docs/diagrams/04-qr-provenance-sequence.png) · [`svg`](docs/diagrams/04-qr-provenance-sequence.svg) · [`mmd`](docs/diagrams/04-qr-provenance-sequence.mmd) · [`drawio`](docs/diagrams/04-qr-provenance-sequence.drawio) |
 | **05 — Artisan Onboarding Flow** | [`png`](docs/diagrams/05-artisan-onboarding.png) · [`svg`](docs/diagrams/05-artisan-onboarding.svg) · [`mmd`](docs/diagrams/05-artisan-onboarding.mmd) · [`drawio`](docs/diagrams/05-artisan-onboarding.drawio) |
 | **06 — Buyer Discovery & Checkout Journey** | [`png`](docs/diagrams/06-buyer-journey.png) · [`svg`](docs/diagrams/06-buyer-journey.svg) · [`mmd`](docs/diagrams/06-buyer-journey.mmd) · [`drawio`](docs/diagrams/06-buyer-journey.drawio) |
+| **07 — Deterministic Capacity Allocation Algorithm** | [`png`](docs/diagrams/07-capacity-allocation-algorithm.png) · [`svg`](docs/diagrams/07-capacity-allocation-algorithm.svg) · [`mmd`](docs/diagrams/07-capacity-allocation-algorithm.mmd) · [`drawio`](docs/diagrams/07-capacity-allocation-algorithm.drawio) |
 | **08 — Distributed Multi-Workshop Fulfilment (`TNA-2026-1001`)** | [`png`](docs/diagrams/08-distributed-order-fulfilment.png) · [`svg`](docs/diagrams/08-distributed-order-fulfilment.svg) · [`mmd`](docs/diagrams/08-distributed-order-fulfilment.mmd) · [`drawio`](docs/diagrams/08-distributed-order-fulfilment.drawio) |
 | **09 — Production Lifecycle** | [`png`](docs/diagrams/09-production-lifecycle.png) · [`svg`](docs/diagrams/09-production-lifecycle.svg) · [`mmd`](docs/diagrams/09-production-lifecycle.mmd) · [`drawio`](docs/diagrams/09-production-lifecycle.drawio) |
 | **10 — 12-Stage Role-Governed Order State Machine** | [`png`](docs/diagrams/10-order-state-machine.png) · [`svg`](docs/diagrams/10-order-state-machine.svg) · [`mmd`](docs/diagrams/10-order-state-machine.mmd) · [`drawio`](docs/diagrams/10-order-state-machine.drawio) |
+| **11 — Server-Side Gemini AI & Deterministic Fallback** | [`png`](docs/diagrams/11-gemini-ai-integration.png) · [`svg`](docs/diagrams/11-gemini-ai-integration.svg) · [`mmd`](docs/diagrams/11-gemini-ai-integration.mmd) · [`drawio`](docs/diagrams/11-gemini-ai-integration.drawio) |
+| **12 — Production Deployment Architecture (Vercel + Neon)** | [`png`](docs/diagrams/12-deployment-architecture.png) · [`svg`](docs/diagrams/12-deployment-architecture.svg) · [`mmd`](docs/diagrams/12-deployment-architecture.mmd) · [`drawio`](docs/diagrams/12-deployment-architecture.drawio) |
 | **13 — Data Privacy, RBAC Matrix & Public PII Isolation** | [`png`](docs/diagrams/13-data-privacy-and-access-control.png) · [`svg`](docs/diagrams/13-data-privacy-and-access-control.svg) · [`mmd`](docs/diagrams/13-data-privacy-and-access-control.mmd) · [`drawio`](docs/diagrams/13-data-privacy-and-access-control.drawio) |
 
 </details>
@@ -186,11 +179,11 @@ Every diagram in [`docs/diagrams/`](docs/diagrams/) reflects the implemented cod
 | **Backend & Database** | Next.js Route Handlers & Server Actions, Drizzle ORM, **Neon Serverless PostgreSQL** (production) + embedded **PGlite** (zero-config local demo mode) |
 | **AI Layer** | Server-side **Gemini** via `@google/genai` with Zod schema validation, automatic failover, and deterministic fallbacks |
 | **Security & Provenance** | 5-role server-enforced RBAC (`BUYER`, `ARTISAN`, `COOPERATIVE`, `REVIEWER`, `ADMIN`), SHA-256 hash chains, HMAC-SHA256 provenance signatures, public PII stripping |
-| **Hosting & CI** | **Vercel** (auto-deployed from `main`), **Neon** (managed PostgreSQL + serverless functions) |
+| **Hosting & CI** | **Vercel** (auto-deployed from `main`) and **Neon** (managed PostgreSQL) |
 
 ---
 
-## Quick Start
+## Quick Start & Demo Credentials
 
 ```bash
 git clone https://github.com/niishant-ai/virsa-hack-up.git
@@ -200,11 +193,7 @@ npm run db:seed
 npm run dev
 ```
 
-Open `http://localhost:3000` (or visit the live production deployment at **[virsa-hack-up.vercel.app](https://virsa-hack-up.vercel.app)**).
-
-### Demo Accounts & Role Switching
-
-Visit **`/demo`** for one-click role switching, or sign in at **`/login`** using password `TaanaDemo2026!`:
+Visit **[`/demo`](https://virsa-hack-up.vercel.app/demo)** for one-click role switching, or sign in at `/login` using password `TaanaDemo2026!`:
 
 | Role | Email | Portal |
 | :--- | :--- | :--- |
@@ -213,25 +202,16 @@ Visit **`/demo`** for one-click role switching, or sign in at **`/login`** using
 | **Cooperative** | `rafiq@lucknow-coop.example` | `/cooperative` |
 | **Reviewer** | `meera.verma@taana-review.example` | `/reviewer` |
 
-### Sample Craft Passports to Verify (`/passport`)
-
-| Passport ID | Status |
-| :--- | :--- |
-| [`LKO-CHK-2026-0042`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0042) | `INDEPENDENTLY_VERIFIED` |
-| [`LKO-CHK-2026-0050`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0050) | `UNDER_REVIEW` |
-| [`LKO-CHK-2026-0046`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0046) | `SELF_DECLARED` |
-| [`LKO-CHK-2026-0099`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0099) | `REVOKED` (with public revocation audit trail) |
+**Sample Craft Passports:** [`LKO-CHK-2026-0042`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0042) (`INDEPENDENTLY_VERIFIED`) · [`LKO-CHK-2026-0050`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0050) (`UNDER_REVIEW`) · [`LKO-CHK-2026-0046`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0046) (`SELF_DECLARED`) · [`LKO-CHK-2026-0099`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0099) (`REVOKED`)
 
 ---
 
 ## Verification
 
-All checks verified against both local builds and the live Vercel + Neon production deployment:
-
 - **TypeScript (`npm run typecheck`)** — 0 errors
 - **Production Build (`npm run build`)** — 52/52 routes compiled cleanly
-- **Unit Test Suite (`npm test`, Vitest)** — 20/20 passed (allocator math, provenance hashing, RBAC, PII isolation)
-- **Live Production Gemini AI Benchmarks (`https://virsa-hack-up.vercel.app`)** — 4/4 endpoints passing (`wholesale-interpret` EN/HI, `translate` EN→HI, authenticated `listing-assist`)
+- **Unit Tests (`npm test`, Vitest)** — 20/20 passed (allocator math, provenance hashing, RBAC, PII isolation)
+- **Live Production Gemini AI (`https://virsa-hack-up.vercel.app`)** — 4/4 endpoints passing (`wholesale-interpret` EN/HI, `translate` EN→HI, authenticated `listing-assist`)
 
 ---
 
@@ -244,6 +224,6 @@ Built by **Team QUAD** — *Centre for Advanced Studies, AKTU Lucknow*:
 - **Shubh Rai** — Frontend & UX
 - **Nishant Kumar** — Quality Engineering & Deployment
 
-**Technical Docs**: [`ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`DATABASE.md`](docs/DATABASE.md) · [`ALLOCATION_ENGINE.md`](docs/ALLOCATION_ENGINE.md) · [`PROVENANCE.md`](docs/PROVENANCE.md) · [`DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) · [`LIMITATIONS.md`](docs/LIMITATIONS.md) · [`REFERENCES.md`](docs/REFERENCES.md)
+**Technical Docs:** [`ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`DATABASE.md`](docs/DATABASE.md) · [`ALLOCATION_ENGINE.md`](docs/ALLOCATION_ENGINE.md) · [`PROVENANCE.md`](docs/PROVENANCE.md) · [`DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) · [`LIMITATIONS.md`](docs/LIMITATIONS.md) · [`REFERENCES.md`](docs/REFERENCES.md)
 
 *Note: Craft provenance is secured via server-side SHA-256 hash chains and HMAC-SHA256 signatures (not a public blockchain), and checkout flows are simulated demonstrations for hackathon evaluation.*
