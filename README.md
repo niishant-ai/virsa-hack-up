@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://virsa-hack-up.vercel.app"><img src="https://img.shields.io/badge/Live_App-virsa--hack--up.vercel.app-14594a?style=flat-square&logo=vercel&logoColor=white" alt="Live Production App" /></a>
+  <a href="https://drive.google.com/file/d/1p8LyOXf-ZCLK0VZIK09if826JHyFy0x_/view?usp=drivesdk"><img src="https://img.shields.io/badge/Watch_Demo-Google_Drive-0f5132?style=flat-square&logo=googledrive&logoColor=white" alt="Main Demo Video" /></a>
   <a href="#tech-stack"><img src="https://img.shields.io/badge/Next.js_14-App_Router-0d3d33?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 14" /></a>
   <a href="#tech-stack"><img src="https://img.shields.io/badge/Database-Neon_PostgreSQL-8a6532?style=flat-square&logo=postgresql&logoColor=white" alt="Neon PostgreSQL" /></a>
   <a href="#verification"><img src="https://img.shields.io/badge/AI-Gemini_Powered-eaa92f?style=flat-square&logo=googlegemini&logoColor=2b251f" alt="Gemini Powered" /></a>
@@ -33,6 +34,35 @@
 
 ---
 
+## Demo Videos
+
+### 1. Main Demo Video (Full HD)
+
+<p align="center">
+  <a href="https://drive.google.com/file/d/1p8LyOXf-ZCLK0VZIK09if826JHyFy0x_/view?usp=drivesdk">
+    <img src="docs/screenshots/virsa-desktop-home.png" alt="Watch VIRSA Main Demo Video" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://drive.google.com/file/d/1p8LyOXf-ZCLK0VZIK09if826JHyFy0x_/view?usp=drivesdk">
+    <img src="https://img.shields.io/badge/%E2%96%B6%20Watch%20Main%20Demo%20Video-Full%20HD%20on%20Google%20Drive-14594a?style=for-the-badge&logo=googledrive&logoColor=white" alt="Watch Main Demo Video" />
+  </a>
+</p>
+
+### 2. Project Intro Video (1:50 Inline Player)
+
+https://github.com/user-attachments/assets/3f49dcd7-fd1d-4a1c-9e56-8fc2d339f39f
+
+<details>
+<summary><strong>Extended Walkthrough Video (2:40 Live Feature Recording)</strong></summary>
+
+https://github.com/user-attachments/assets/1e938d07-a485-447d-99d9-f78243fcf5ca
+
+</details>
+
+---
+
 ## 60-Second Judge Walkthrough (Zero Login Required)
 
 | Step | Live Route | What It Proves |
@@ -42,21 +72,6 @@
 | **3. Counterfeit Revocation** | [`/passport/LKO-CHK-2026-0099`](https://virsa-hack-up.vercel.app/passport/LKO-CHK-2026-0099) | Instant red public revocation banner when co-op QC flags a counterfeit swap |
 | **4. Gemini + TypeScript Split** | [`/wholesale`](https://virsa-hack-up.vercel.app/wholesale) | Bilingual brief parsed by **Gemini** → deterministic **4-workshop 60-piece split** (`22 + 18 + 12 + 8`) + 5-day QC buffer (zero LLM math) |
 | **5. One-Click Role Switcher** | [`/demo`](https://virsa-hack-up.vercel.app/demo) | Switch live between **Buyer**, **Master Artisan (हिन्दी)**, **Cooperative Manager**, and **Verification Reviewer** |
-
----
-
-## Demo Videos
-
-### 1. Project Intro Video (1:50)
-
-https://github.com/user-attachments/assets/3f49dcd7-fd1d-4a1c-9e56-8fc2d339f39f
-
-<details>
-<summary><strong>2. Watch Full Live Product Demo (2:40 Walkthrough)</strong></summary>
-
-https://github.com/user-attachments/assets/1e938d07-a485-447d-99d9-f78243fcf5ca
-
-</details>
 
 ---
 
@@ -74,67 +89,90 @@ Uttar Pradesh's **One District One Product (ODOP)** clusters produce globally so
 
 ---
 
-## Product Experience
+## Product Screenshots
+
+### Mobile Experience (6 Views)
 
 <table>
   <tr>
     <td align="center" width="33.33%">
-      <img src="docs/screenshots/virsa-mobile-home.png" alt="VIRSA Mobile Home" width="260" /><br />
+      <img src="docs/screenshots/virsa-mobile-home.png" alt="VIRSA Mobile Home" width="240" /><br />
       <sub><b>Storefront</b></sub>
     </td>
     <td align="center" width="33.33%">
-      <img src="docs/screenshots/virsa-mobile-passport.png" alt="VIRSA Craft Passport" width="260" /><br />
+      <img src="docs/screenshots/virsa-mobile-marketplace.png" alt="VIRSA Mobile Catalog" width="240" /><br />
+      <sub><b>ODOP Catalog</b></sub>
+    </td>
+    <td align="center" width="33.33%">
+      <img src="docs/screenshots/virsa-mobile-product.png" alt="VIRSA Mobile Product" width="240" /><br />
+      <sub><b>Product Detail</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33.33%">
+      <img src="docs/screenshots/virsa-mobile-passport.png" alt="VIRSA Craft Passport" width="240" /><br />
       <sub><b>Craft Passport QR</b></sub>
     </td>
     <td align="center" width="33.33%">
-      <img src="docs/screenshots/virsa-mobile-hindi.png" alt="VIRSA Hindi Workspace" width="260" /><br />
+      <img src="docs/screenshots/virsa-mobile-wholesale.png" alt="VIRSA Wholesale AI" width="240" /><br />
+      <sub><b>Wholesale AI</b></sub>
+    </td>
+    <td align="center" width="33.33%">
+      <img src="docs/screenshots/virsa-mobile-hindi.png" alt="VIRSA Hindi Mode" width="240" /><br />
       <sub><b>हिन्दी Mode</b></sub>
     </td>
   </tr>
 </table>
 
-<details>
-<summary><strong>View Full Desktop (`1440px`) &amp; Additional Mobile Screenshots</strong></summary>
-
-#### Desktop — Editorial Storefront
-![VIRSA Desktop Homepage](docs/screenshots/virsa-desktop-home.png)
-
-#### Desktop — Curated ODOP Marketplace
-![VIRSA Desktop Marketplace](docs/screenshots/virsa-desktop-marketplace.png)
-
-#### Desktop — Craft Passport & Hash-Chained Provenance
-![VIRSA Desktop Craft Passport](docs/screenshots/virsa-desktop-passport.png)
-
-#### Desktop — Capacity-Aware Wholesale Planner
-![VIRSA Desktop Wholesale Planner](docs/screenshots/virsa-desktop-wholesale.png)
+### Desktop Experience (4 Core Pages)
 
 <table>
   <tr>
-    <td align="center" width="33.33%">
-      <img src="docs/screenshots/virsa-mobile-marketplace.png" alt="VIRSA Mobile Catalog" width="260" /><br />
-      <sub><b>Catalog</b></sub>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/virsa-desktop-home.png" alt="VIRSA Desktop Storefront" width="100%" /><br />
+      <sub><b>Editorial Storefront &amp; Motion Hero</b></sub>
     </td>
-    <td align="center" width="33.33%">
-      <img src="docs/screenshots/virsa-mobile-product.png" alt="VIRSA Mobile Product" width="260" /><br />
-      <sub><b>Product Detail</b></sub>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/virsa-desktop-marketplace.png" alt="VIRSA Desktop Marketplace" width="100%" /><br />
+      <sub><b>Curated ODOP Marketplace</b></sub>
     </td>
-    <td align="center" width="33.33%">
-      <img src="docs/screenshots/virsa-mobile-wholesale.png" alt="VIRSA Mobile Wholesale" width="260" /><br />
-      <sub><b>Wholesale AI</b></sub>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/virsa-desktop-passport.png" alt="VIRSA Desktop Craft Passport" width="100%" /><br />
+      <sub><b>Craft Passport &amp; SHA-256 Provenance</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/virsa-desktop-wholesale.png" alt="VIRSA Desktop Wholesale Planner" width="100%" /><br />
+      <sub><b>Capacity-Aware Wholesale Planner</b></sub>
     </td>
   </tr>
 </table>
 
-</details>
-
 ---
 
-## System Architecture
+## System Architecture & Engineering Diagrams
 
+### 1. Full-Stack System Architecture
 ![01 System Architecture](docs/diagrams/01-system-architecture.png)
 
+### 2. Relational Database Schema (33 Tables)
+![02 Entity Relationship Diagram](docs/diagrams/02-entity-relationship-diagram.png)
+
+### 3. Deterministic Capacity Allocation Algorithm
+![07 Capacity Allocation Algorithm](docs/diagrams/07-capacity-allocation-algorithm.png)
+
 <details>
-<summary><strong>View All 12 Additional Engineering &amp; Database Diagrams (PNG · SVG · Mermaid · draw.io)</strong></summary>
+<summary><strong>More Architecture, Provenance &amp; Workflow Diagrams (10 Additional Charts)</strong></summary>
+
+#### QR Provenance Verification Sequence
+![04 QR Provenance Sequence](docs/diagrams/04-qr-provenance-sequence.png)
+
+#### Server-Side Gemini AI & Deterministic Fallback
+![11 Gemini AI Integration](docs/diagrams/11-gemini-ai-integration.png)
+
+#### Production Deployment Architecture (Vercel + Neon)
+![12 Deployment Architecture](docs/diagrams/12-deployment-architecture.png)
 
 | Diagram | Formats |
 | :--- | :--- |
