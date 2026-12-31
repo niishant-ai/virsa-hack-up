@@ -23,11 +23,11 @@
 
 ### 1. Project Intro Video
 
-<video src="https://github.com/user-attachments/assets/3f49dcd7-fd1d-4a1c-9e56-8fc2d339f39f" controls width="100%"></video>
+https://github.com/user-attachments/assets/3f49dcd7-fd1d-4a1c-9e56-8fc2d339f39f
 
 ### 2. Full Live Product Demo
 
-<video src="https://github.com/user-attachments/assets/1e938d07-a485-447d-99d9-f78243fcf5ca" controls width="100%"></video>
+https://github.com/user-attachments/assets/1e938d07-a485-447d-99d9-f78243fcf5ca
 
 ### Submission Documents (Interactive Viewers & Downloads)
 
